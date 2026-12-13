@@ -1,6 +1,6 @@
 const m=document.querySelector('.menu'),n=document.querySelector('nav');
-m.addEventListener('click',()=>{const o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)});
-n.addEventListener('click',e=>{if(e.target.tagName==='A')n.classList.remove('open')});
+if(m&&n)m.addEventListener('click',()=>{const o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)});
+if(n)n.addEventListener('click',e=>{if(e.target.tagName==='A')n.classList.remove('open')});
 const jenis=document.getElementById('c-jenis'),luas=document.getElementById('c-luas'),
 hasil=document.getElementById('c-hasil'),rumus=document.getElementById('c-rumus'),
 label=document.getElementById('c-label'),wa=document.getElementById('c-wa');
@@ -17,4 +17,4 @@ function hitung(){
   wa.href='https://wa.me/6281210347751?text='+encodeURIComponent(
    'Halo Jago Tukang, saya mencoba kalkulator website.\nKebutuhan: '+nama+'\nLuas bangunan: '+L+' m²\nEstimasi awal: '+rp(total)+'\nLokasi: ');
 }
-jenis.addEventListener('change',hitung);luas.addEventListener('input',hitung);hitung();
+if(jenis&&luas&&hasil&&rumus&&label&&wa){jenis.addEventListener('change',hitung);luas.addEventListener('input',hitung);hitung();}
