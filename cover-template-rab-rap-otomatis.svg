@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="960" viewBox="0 0 1280 960" role="img" aria-labelledby="title desc">
   <title id="title">Template RAB + RAP Otomatis Jago Tukang</title>
-  <desc id="desc">Sampul produk digital yang sedang diuji, harga Rp199.000, pembayaran belum dibuka.</desc>
+  <desc id="desc">Sampul Template RAB + RAP Otomatis Jago Tukang, 751 analisa terverifikasi, harga Rp199.000, demo gratis 12 pekerjaan.</desc>
   <rect width="1280" height="960" fill="#102a43"/>
   <rect y="850" width="1280" height="110" fill="#f0a51f"/>
   <text x="90" y="130" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" fill="#f0a51f">JAGO TUKANG</text>
@@ -11,8 +11,8 @@
     <rect x="1005" y="300" width="170" height="160" stroke="#ffffff" stroke-width="9"/>
   </g>
   <rect x="1060" y="375" width="60" height="85" fill="#f0a51f"/>
-  <text x="90" y="540" font-family="Arial, Helvetica, sans-serif" font-size="44" fill="#d7e3ee">Sedang diuji</text>
-  <text x="90" y="610" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#d7e3ee">Rincian isi final diumumkan setelah lolos uji.</text>
+  <text x="90" y="540" font-family="Arial, Helvetica, sans-serif" font-size="44" fill="#d7e3ee">751 analisa terverifikasi</text>
+  <text x="90" y="610" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#d7e3ee">191 sasaran belum masuk · batas isi terbuka</text>
   <text x="90" y="745" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff">Rp199.000</text>
-  <text x="90" y="918" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#102a43">Pembayaran belum dibuka · tanpa preorder</text>
+  <text x="90" y="918" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#102a43">Demo gratis 12 pekerjaan · bayar rupiah</text>
 </svg>
