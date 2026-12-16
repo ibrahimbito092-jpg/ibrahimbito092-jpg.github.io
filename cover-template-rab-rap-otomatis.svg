@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="960" viewBox="0 0 1280 960" role="img" aria-labelledby="title desc">
+  <title id="title">Template RAB + RAP Otomatis Jago Tukang</title>
+  <desc id="desc">Sampul produk digital yang sedang diuji, harga Rp199.000, pembayaran belum dibuka.</desc>
+  <rect width="1280" height="960" fill="#102a43"/>
+  <rect y="850" width="1280" height="110" fill="#f0a51f"/>
+  <text x="90" y="130" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" fill="#f0a51f">JAGO TUKANG</text>
+  <text x="90" y="270" font-family="Arial, Helvetica, sans-serif" font-size="82" font-weight="700" fill="#ffffff">Template RAB + RAP</text>
+  <text x="90" y="375" font-family="Arial, Helvetica, sans-serif" font-size="82" font-weight="700" fill="#ffffff">Otomatis</text>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M980 300 L1090 200 L1200 300" stroke="#f0a51f" stroke-width="12"/>
+    <rect x="1005" y="300" width="170" height="160" stroke="#ffffff" stroke-width="9"/>
+  </g>
+  <rect x="1060" y="375" width="60" height="85" fill="#f0a51f"/>
+  <text x="90" y="540" font-family="Arial, Helvetica, sans-serif" font-size="44" fill="#d7e3ee">Sedang diuji</text>
+  <text x="90" y="610" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#d7e3ee">Rincian isi final diumumkan setelah lolos uji.</text>
+  <text x="90" y="745" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff">Rp199.000</text>
+  <text x="90" y="918" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#102a43">Pembayaran belum dibuka · tanpa preorder</text>
+</svg>
