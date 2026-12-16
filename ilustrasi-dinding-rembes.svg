@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="Ilustrasi dinding luar rembes sesudah hujan">
+  <rect width="640" height="360" fill="#eef1ea"/>
+  <rect y="300" width="640" height="60" fill="#ddd8ca"/>
+<rect x="110" y="36" width="420" height="264" fill="#f4efe2" stroke="#c9cfc4" stroke-width="4"/><line x1="110" y1="102" x2="530" y2="102" stroke="#e2dccb" stroke-width="3"/><line x1="110" y1="168" x2="530" y2="168" stroke="#e2dccb" stroke-width="3"/><line x1="110" y1="234" x2="530" y2="234" stroke="#e2dccb" stroke-width="3"/>
+  <path d="M240 36 h170 q10 70 -18 118 q-24 44 -8 96 q6 30 -14 50 h-96 q-22 -40 -12 -86 q10 -52 -8 -96 q-14 -40 -14 -82 Z" fill="#c8b98f" opacity="0.85"/>
+  <path d="M290 36 q8 80 -6 140 M360 36 q-4 70 8 120" fill="none" stroke="#a89468" stroke-width="8" opacity="0.7"/>
+  <g stroke="#2e7fb8" stroke-width="5" stroke-linecap="round"><line x1="60" y1="10" x2="50" y2="34"/><line x1="116" y1="10" x2="106" y2="34"/><line x1="172" y1="10" x2="162" y2="34"/><line x1="228" y1="10" x2="218" y2="34"/><line x1="284" y1="10" x2="274" y2="34"/><line x1="340" y1="10" x2="330" y2="34"/><line x1="396" y1="10" x2="386" y2="34"/><line x1="452" y1="10" x2="442" y2="34"/><line x1="508" y1="10" x2="498" y2="34"/><line x1="564" y1="10" x2="554" y2="34"/></g>
+</svg>

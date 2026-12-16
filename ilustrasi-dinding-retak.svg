@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="Ilustrasi dinding retak rambut">
+  <rect width="640" height="360" fill="#eef1ea"/>
+  <rect y="300" width="640" height="60" fill="#ddd8ca"/>
+<rect x="110" y="36" width="420" height="264" fill="#f4efe2" stroke="#c9cfc4" stroke-width="4"/><line x1="110" y1="102" x2="530" y2="102" stroke="#e2dccb" stroke-width="3"/><line x1="110" y1="168" x2="530" y2="168" stroke="#e2dccb" stroke-width="3"/><line x1="110" y1="234" x2="530" y2="234" stroke="#e2dccb" stroke-width="3"/>
+  <path d="M330 36 l-26 46 l34 34 l-40 42 l30 40 l-22 48 l18 54" fill="none" stroke="#33413d" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M304 82 l-56 18 M338 116 l58 -8 M298 158 l-62 26 M328 198 l64 14" fill="none" stroke="#33413d" stroke-width="3"/>
+  <circle cx="330" cy="160" r="86" fill="none" stroke="#f0a51f" stroke-width="9"/>
+  <line x1="392" y1="224" x2="462" y2="294" stroke="#102a43" stroke-width="16" stroke-linecap="round"/>
+</svg>
