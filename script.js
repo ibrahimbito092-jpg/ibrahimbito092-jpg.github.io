@@ -18,3 +18,10 @@ function hitung(){
    'Halo Jago Tukang, saya mencoba kalkulator website.\nKebutuhan: '+nama+'\nLuas bangunan: '+L+' m²\nEstimasi awal: '+rp(total)+'\nLokasi: ');
 }
 if(jenis&&luas&&hasil&&rumus&&label&&wa){jenis.addEventListener('change',hitung);luas.addEventListener('input',hitung);hitung();}
+
+document.querySelectorAll('.copy-btn').forEach(b=>b.addEventListener('click',async()=>{
+  const awal=b.textContent;
+  try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Nomor tersalin';}
+  catch(e){b.textContent='Salin manual: '+b.dataset.copy;}
+  setTimeout(()=>b.textContent=awal,2500);
+}));

@@ -91,3 +91,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 
 .hero{padding-bottom:36px}
 @media(max-width:820px){.hero figure img{width:100%;aspect-ratio:16/9;object-fit:cover}}
+
+.paybox{scroll-margin-top:92px;background:#fff;border:2px solid var(--teal2);border-radius:16px;padding:24px;margin:26px 0}
+.paybox h3{color:var(--teal);font-size:26px;margin:.1em 0 .5em}
+.paygrid{grid-template-columns:repeat(2,1fr);margin:18px 0}
+.paycard{border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.paycard p{margin:.3em 0}
+.paymethod{font-size:22px;font-weight:800;color:var(--teal)}
+.paynum{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:.03em;overflow-wrap:anywhere}
+.paycard .actions{margin:14px 0 0}
+.payfine{color:var(--mut);font-size:14px}
+@media(max-width:820px){.paygrid{grid-template-columns:1fr}.paybox{padding:18px}.paybox .actions .btn{flex:1 1 220px;text-align:center}}
