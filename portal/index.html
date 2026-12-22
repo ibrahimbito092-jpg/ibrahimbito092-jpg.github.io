@@ -29,9 +29,9 @@ section#gambar{grid-column:1/-1}
 .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}.kpi div{background:#fff;padding:16px;border-radius:14px;box-shadow:0 3px 14px #0001}.kpi b{font-size:24px;color:#0e7c86;display:block}
 footer{padding:26px;text-align:center;color:#5b6b78;line-height:1.6}@media print{nav,button{display:none}body{background:#fff}section{box-shadow:none;break-inside:avoid}}
 </style></head><body>
-<header><h1>Portal Jago Tukang</h1><p>Perencanaan & konstruksi terlengkap dan presisi: baja, beton, kayu, atap, pondasi, dinding, lantai, cat, plumbing, listrik, AHSP, RAB/RAP, volume, jadwal, Kurva S, laporan, CCO, gambar kerja, dan struktur.</p></header>
+<header><h1>Portal Jago Tukang</h1><p>Perencanaan & konstruksi terlengkap dan presisi: baja, beton, kayu, atap, pondasi, dinding, lantai, cat, plumbing, listrik, AHSP, RAB/RAP, volume, jadwal, Kurva S, laporan, CCO, gambar kerja, struktur, dan kalkulator SNI balok, kolom, pondasi telapak, borepile, serta gempa.</p></header>
 <nav id="nav"></nav><main>
-<div class="kpi"><div><b>19</b>Modul kerja</div><div><b>Presisi</b>Rumus ditampilkan</div><div><b>Editable</b>Harga & koefisien</div><div><b>Lokal</b>Simpan otomatis</div></div>
+<div class="kpi"><div><b>24</b>Modul kerja</div><div><b>Presisi</b>Rumus ditampilkan</div><div><b>Editable</b>Harga & koefisien</div><div><b>Lokal</b>Simpan otomatis</div></div>
 <p class="warn"><b>Ketepatan:</b> geometri dan mekanika dihitung langsung dari input. Harga, koefisien AHSP, mutu material, beban, dan aturan daerah wajib diverifikasi terhadap sumber proyek terbaru. Struktur adalah estimasi awal, bukan pengganti perencana ahli, penyelidikan tanah, dan gambar kerja resmi.</p>
 <div class="grid" id="grid"></div></main>
 <footer>Jago Tukang • jagotukang.com • WhatsApp 0812-1034-7751<br>Portal orisinal Jago Tukang untuk perencanaan dan konstruksi Indonesia.</footer>
@@ -128,6 +128,46 @@ R(I('strBentang','Bentang balok (m)',6),I('strBeban','Beban merata (kN/m)',12))+
 R(I('strS','Modulus penampang S (cm³)',200),I('strFy','Kuat leleh fy (MPa)',250))+R(I('kolBeban','Beban aksial kolom (kN)',500),I('kolLuas','Luas penampang kolom (cm²)',100))+
 R(I('kolPanjang','Panjang tekuk kolom (m)',3.5),I('kolR','Jari-jari girasi r (cm)',5)));
 
+
+// 20-24 KALKULATOR SNI (mekanisme adaptasi: status aman/boros, rasio, saran ukuran; rumus & teks orisinal)
+sec('balokSni','Balok Beton SNI 2847','Lentur, geser sengkang, tulangan minimum, rasio aman/boros, dan saran tulangan lebih hemat. SNI 2847:2019.',
+R(I('bsB','Lebar balok b (mm)',300),I('bsH','Tinggi balok h (mm)',500))+
+R(I('bsFc',"Mutu beton fc' (MPa)",25),I('bsFy','Mutu baja fy (MPa)',420))+
+R(I('bsMu','Momen ultimit Mu (kN·m)',80),I('bsVu','Geser ultimit Vu (kN)',90))+
+R(I('bsN','Jumlah tulangan tarik',4),I('bsD','Diameter tulangan (mm)',19))+
+R(I('bsSelimut','Selimut beton (mm)',40),I('bsSengkang','Diameter sengkang (mm)',10))+
+R(I('bsBentang','Bentang bersih (m)',5),I('bsHargaBesi','Harga besi terpasang (Rp/kg)',18000)));
+sec('kolomSni','Kolom Beton SNI 2847','Kapasitas aksial, interaksi P–M satu arah (kompatibilitas regangan), rasio tulangan, kelangsingan, sengkang SRPMK.',
+R(I('ksB','Lebar kolom b (mm)',300),I('ksH','Tinggi kolom h (mm)',300))+
+R(I('ksFc',"Mutu beton fc' (MPa)",25),I('ksFy','Mutu baja fy (MPa)',420))+
+R(I('ksPu','Beban aksial ultimit Pu (kN)',800),I('ksMu','Momen ultimit Mu (kN·m)',60))+
+R(I('ksN','Jumlah tulangan total',8),I('ksD','Diameter tulangan (mm)',16))+
+R(I('ksSelimut','Selimut beton (mm)',40),I('ksLu','Panjang tak terkekang Lu (m)',3.5))+
+R(I('ksSengkang','Diameter sengkang (mm)',10),I('ksK','Faktor panjang tekuk k',1)));
+sec('telapakSni','Pondasi Telapak SNI','Daya dukung tanah, geser pons dua arah, geser satu arah, lentur telapak, saran ukuran. SNI 2847:2019 & 8460:2017.',
+R(I('tsP','Beban layan kolom P (kN)',340),I('tsPu','Beban ultimit kolom Pu (kN)',448))+
+R(I('tsQall','Daya dukung izin tanah qizin (kPa)',150),I('tsFc',"Mutu beton fc' (MPa)",25))+
+R(I('tsB','Lebar telapak B (m)',1.6),I('tsL','Panjang telapak L (m)',1.6))+
+R(I('tsH','Tebal telapak (mm)',450),I('tsKolB','Sisi kolom b (mm)',300))+
+R(I('tsKolH','Sisi kolom h (mm)',300),I('tsFy','Mutu baja fy (MPa)',420))+
+R(I('tsD','Diameter tulangan (mm)',16),I('tsJarak','Jarak tulangan (mm)',150)));
+sec('borepileSni','Borepile SNI 8460','Daya dukung ujung + selimut dari N-SPT (pasir, Reese–O'Neill qp=57,5N maks 2.900 kPa, selimut beta gamma tanah asumsi 18 kN/m³) atau cu (lempung, alfa), faktor keamanan, jumlah tiang, volume & besi.',
+S('bpTanah','Jenis tanah dominan',[['pasir','Pasir / non-kohesif (N-SPT)'],['lempung','Lempung / kohesif (cu)']])+
+R(I('bpD','Diameter tiang D (m)',0.6),I('bpL','Panjang tiang L (m)',12))+
+R(I('bpNtip','N-SPT di ujung tiang',40),I('bpNavg','N-SPT rata-rata selimut',15))+
+R(I('bpCu','Kohesi tak terdrainase cu (kPa)',60),I('bpAlfa','Faktor adhesi alfa',0.55))+
+R(I('bpSF','Faktor keamanan SF',2.5),I('bpP','Beban layan total kolom (kN)',1200))+
+R(I('bpN','Jumlah tiang rencana',2),I('bpEff','Efisiensi kelompok',0.85))+
+R(I('bpRebarN','Tulangan utama (batang)',8),I('bpRebarD','Diameter tulangan (mm)',16)));
+sec('gempaSni','Gempa SNI 1726 & SRPMK','Statik ekivalen: SDS, SD1, periode pendekatan, Cs, geser dasar V, kategori desain seismik, simpangan antar tingkat, detail SRPMK.',
+R(I('gmSs','Ss dari peta gempa (g)',1.0),I('gmS1','S1 dari peta gempa (g)',0.4))+
+R(I('gmFa','Koefisien situs Fa',1.1),I('gmFv','Koefisien situs Fv',1.9))+
+R(I('gmR','Koefisien modifikasi R (SRPMK=8)',8),I('gmIe','Faktor keutamaan Ie',1))+
+R(I('gmCd','Faktor amplifikasi Cd (SRPMK=5,5)',5.5),I('gmHn','Tinggi bangunan hn (m)',10.5))+
+R(I('gmW','Berat seismik efektif W (kN)',3000),I('gmTL','Periode transisi TL (detik)',12))+
+S('gmSistem','Sistem struktur (Ct, x)',[['beton','Rangka beton pemikul momen (0,0466; 0,9)'],['baja','Rangka baja pemikul momen (0,0724; 0,8)'],['lain','Sistem lain (0,0488; 0,75)']])+
+R(I('gmDeltaXe','Simpangan elastis antar tingkat (mm)',8),I('gmHsx','Tinggi tingkat hsx (mm)',3500)));
+
 let rabRows=[['Pondasi batu kali',24,'m³',950000],['Beton sloof',3.6,'m³',1450000],['Dinding bata merah',180,'m²',185000],['Atap genteng',95,'m²',275000],['Keramik lantai',80,'m²',240000]];
 function renderRab(){$('rabTable').innerHTML='<tr><th>Pekerjaan</th><th>Vol</th><th>Sat</th><th>Harga</th><th>Jumlah</th></tr>'+rabRows.map((r,i)=>`<tr><td><input value="${r[0]}" oninput="rabRows[${i}][0]=this.value;calc()"></td><td><input type="number" value="${r[1]}" oninput="rabRows[${i}][1]=+this.value;calc()"></td><td><input value="${r[2]}" oninput="rabRows[${i}][2]=this.value"></td><td><input type="number" value="${r[3]}" oninput="rabRows[${i}][3]=+this.value;calc()"></td><td>${rp(r[1]*r[3])}</td></tr>`).join('')}
 function addRab(){rabRows.push(['Pekerjaan baru',1,'ls',0]);renderRab();calc()}
@@ -212,6 +252,7 @@ function calc(){
  let L=n('strBentang'),w=n('strBeban'),M=w*L*L/8,V=w*L/2,sigma=M*1e6/(n('strS')*1000),lend=5*w*1000*L**4/(384*n('strE')*1e9*n('strI')*1e-8)*1000;
  let tegKolom=n('kolBeban')*1000/(n('kolLuas')*100),lambda=n('kolPanjang')*100/n('kolR');
  $('strukturOut').innerText=`Momen maksimum M = wL²/8 = ${f(M,1)} kN·m\nGeser maksimum V = wL/2 = ${f(V,1)} kN\nTegangan lentur ≈ ${f(sigma,1)} MPa dari fy ${n('strFy')} MPa\nLendutan tengah ≈ ${f(lend,1)} mm (batas umum L/240 = ${f(L*1000/240,1)} mm)\nTegangan aksial kolom ≈ ${f(tegKolom,1)} MPa, kelangsingan λ = ${f(lambda,1)}`;
+ if(typeof calcSNI=='function')calcSNI();
  saveLocal();
 }
 function drawGantt(durs,bobot){let c=$('ganttCv'),x=c.getContext('2d');c.width=c.clientWidth*2;c.height=340;x.scale(2,2);let W=c.clientWidth,total=durs.reduce((a,b)=>a+b,0),names=['Pondasi','Struktur','Dinding+Atap','Finishing'],cols=['#0e7c86','#e07a2f','#4c9f70','#35566b'],pos=90;
@@ -693,6 +734,101 @@ function denahSelfTest(){let out=[];
  }catch(err){out.push('ERROR:'+err.message)}
  let d=document.createElement('div');d.id='ujiDenahHasil';d.textContent='UJI-DENAH '+out.join(' | ');
  document.body.appendChild(d);document.title='UJI-DENAH '+out.join(' | ');
+}
+
+
+// ===== KALKULATOR SNI JAGO TUKANG =====
+const beta1SNI=fc=>Math.min(0.85,Math.max(0.65,0.85-0.05*(fc-28)/7));
+const phiFlexSNI=(eps,fy)=>{let ey=fy/200000;return eps>=0.005?0.9:eps<=ey?0.65:Math.min(0.9,0.65+0.25*(eps-ey)/(0.005-ey))};
+function asPerluSNI(Mu,b,d,fc,fy){let Rn=Mu*1e6/(0.9*b*d*d),disc=1-2*Rn/(0.85*fc);if(disc<0)return Infinity;
+ let rho=(0.85*fc/fy)*(1-Math.sqrt(disc));return Math.max(rho*b*d,Math.max(0.25*Math.sqrt(fc)/fy,1.4/fy)*b*d)}
+function phiMnSNI(As,b,d,fc,fy){let a=As*fy/(0.85*fc*b),c=a/beta1SNI(fc),eps=0.003*(d-c)/c,phi=phiFlexSNI(eps,fy);
+ return{phiMn:phi*As*fy*(d-a/2)/1e6,phi,a,c,eps}}
+function calcSNI(){
+ // BALOK
+ let b=n('bsB'),h=n('bsH'),fc=n('bsFc'),fy=n('bsFy'),Mu=n('bsMu'),Vu=n('bsVu');
+ let d=h-n('bsSelimut')-n('bsSengkang')-n('bsD')/2,As=n('bsN')*PI*n('bsD')**2/4;
+ let kap=phiMnSNI(As,b,d,fc,fy),rasio=Mu/kap.phiMn,asMin=Math.max(0.25*Math.sqrt(fc)/fy,1.4/fy)*b*d;
+ let Vc=0.17*Math.sqrt(fc)*b*d/1000,VsPerlu=Math.max(Vu/0.75-Vc,0),Av=2*PI*n('bsSengkang')**2/4;
+ let sPerlu=VsPerlu>0?Av*fy*d/(VsPerlu*1000):Infinity;
+ let sMax=(VsPerlu<=0.33*Math.sqrt(fc)*b*d/1000)?Math.min(d/2,600):Math.min(d/4,300);
+ let sPakai=Math.min(sPerlu,sMax),sBulat=Math.max(50,Math.floor(sPakai/25)*25);
+ let asReq=asPerluSNI(Mu,b,d,fc,fy),best=null;
+ [10,13,16,19,22,25].forEach(dia=>{for(let nn=2;nn<=8;nn++){let a2=nn*PI*dia*dia/4;
+   if(a2>=asReq&&phiMnSNI(a2,b,h-n('bsSelimut')-n('bsSengkang')-dia/2,fc,fy).phiMn>=Mu){
+     let kg=a2*0.00785;if(!best||kg<best.kg)best={nn,dia,kg,a2}}}});
+ let kgNow=As*0.00785,hemat=best?Math.max(0,(kgNow-best.kg)*n('bsBentang')*n('bsHargaBesi')):0;
+ let statusB=rasio>1?'TIDAK AMAN lentur':(rasio<0.6?'AMAN tapi BOROS':'AMAN');
+ $('balokSniOut').innerText=`d = ${f(d,0)} mm, As terpasang = ${f(As,0)} mm², As perlu = ${f(asReq,0)} mm², As minimum = ${f(asMin,0)} mm²\n`+
+ `a = ${f(kap.a,1)} mm, c = ${f(kap.c,1)} mm, regangan baja = ${f(kap.eps,4)}, phi = ${f(kap.phi,2)}\n`+
+ `phiMn = ${f(kap.phiMn,1)} kN·m, Mu/phiMn = ${f(rasio,2)} → ${statusB}\n`+
+ `Vc = ${f(Vc,1)} kN, Vs perlu = ${f(VsPerlu,1)} kN, sengkang Ø${n('bsSengkang')} 2 kaki jarak pakai ≈ ${sBulat} mm (maks ${f(sMax,0)} mm)\n`+
+ (best?`Saran hemat: ${best.nn}D${best.dia} (${f(best.kg,2)} kg/m vs sekarang ${f(kgNow,2)} kg/m), hemat ≈ ${rp(hemat)} per balok bentang ${n('bsBentang')} m`:'Saran hemat: perbesar penampang, tulangan tunggal tidak cukup')+
+ `\nTinggi minimum kasar bentang/16 = ${f(n('bsBentang')*1000/16,0)} mm. Cek lendutan, retak, penyaluran & SRPMK tetap wajib.`;
+ // KOLOM
+ let kb=n('ksB'),kh=n('ksH'),kfc=n('ksFc'),kfy=n('ksFy'),Pu=n('ksPu'),kMu=n('ksMu');
+ let Ag=kb*kh,Ast=n('ksN')*PI*n('ksD')**2/4,rhoK=Ast/Ag*100;
+ let Po=(0.85*kfc*(Ag-Ast)+kfy*Ast)/1000,phiPnMax=0.80*0.65*Po;
+ let dK=kh-n('ksSelimut')-n('ksSengkang')-n('ksD')/2,dpK=n('ksSelimut')+n('ksSengkang')+n('ksD')/2;
+ let AsFace=Ast/2,bestMn=0;
+ for(let c=20;c<=kh*3;c+=2){let a=Math.min(beta1SNI(kfc)*c,kh),Cc=0.85*kfc*kb*a/1000;
+   let fs1=Math.max(-kfy,Math.min(kfy,200000*0.003*(c-dpK)/c)),fs2=Math.max(-kfy,Math.min(kfy,200000*0.003*(c-dK)/c));
+   let Pn=Cc+(AsFace*fs1+AsFace*fs2)/1000,Mn=(Cc*(kh/2-a/2)+AsFace*fs1*(kh/2-dpK)/1000+AsFace*fs2*(kh/2-dK)/1000)/1000;
+   let eps=0.003*(dK-c)/c,phi=phiFlexSNI(eps,kfy);
+   if(Math.abs(phi*Pn-Pu)<Math.max(15,Pu*0.03))bestMn=Math.max(bestMn,phi*Math.abs(Mn));}
+ let e=Pu>0?kMu/Pu*1000:0,emin=15+0.03*kh,Mmin=Pu*emin/1000;
+ let rK=0.3*kh,klr=n('ksK')*n('ksLu')*1000/rK;
+ let lo=Math.max(kh,n('ksLu')*1000/6,450),sConf=Math.min(kb/4,6*n('ksD'),150);
+ let statusK=(Pu<=phiPnMax&&kMu<=bestMn&&rhoK>=1&&rhoK<=8)?'AMAN (cek awal)':'PERIKSA / TIDAK AMAN';
+ $('kolomSniOut').innerText=`Ag = ${f(Ag,0)} mm², Ast = ${f(Ast,0)} mm², rasio tulangan = ${f(rhoK,2)}% (syarat 1–8%)\n`+
+ `Po = ${f(Po,0)} kN, phiPn maksimum sengkang biasa = ${f(phiPnMax,0)} kN, Pu/phiPn maks = ${f(Pu/phiPnMax,2)}\n`+
+ `phiMn pada Pu tersebut ≈ ${f(bestMn,1)} kN·m (P–M satu arah), Mu/phiMn = ${bestMn?f(kMu/bestMn,2):'-'} → ${statusK}\n`+
+ `Eksentrisitas e = ${f(e,0)} mm, momen minimum ≈ ${f(Mmin,1)} kN·m\n`+
+ `Kelangsingan kLu/r = ${f(klr,1)}${klr>22?' → efek kelangsingan wajib dihitung':' → pendek, cek momen minimum'}\n`+
+ `SRPMK: daerah sendi plastis lo = ${f(lo,0)} mm dari muka joint, jarak sengkang rapat maks ≈ ${f(sConf,0)} mm. Kolom kuat–balok lemah & joint tetap dicek ahli.`;
+ // TELAPAK
+ let P=n('tsP'),tPu=n('tsPu'),qall=n('tsQall'),tfc=n('tsFc'),B=n('tsB'),L=n('tsL'),th=n('tsH'),tfy=n('tsFy');
+ let q=P/(B*L),qu=tPu/(B*L),td=th-75-n('tsD');
+ let bo=2*((n('tsKolB')+td)+(n('tsKolH')+td)),betaC=Math.max(n('tsKolB'),n('tsKolH'))/Math.min(n('tsKolB'),n('tsKolH'));
+ let VcPons=Math.min(0.33,0.17*(1+2/betaC),0.083*(40*td/bo+2))*Math.sqrt(tfc)*bo*td/1000;
+ let kant=(B*1000-n('tsKolB'))/2/1000,Vu1=qu*L*Math.max(kant-td/1000,0),Vc1=0.17*Math.sqrt(tfc)*(L*1000)*td/1000;
+ let MuT=qu*L*kant*kant/2,asReqT=asPerluSNI(MuT,L*1000,td,tfc,tfy);
+ let asSuhu=0.0018*(L*1000)*th,asPakaiT=(L*1000/n('tsJarak'))*PI*n('tsD')**2/4;
+ let Bperlu=Math.ceil(Math.sqrt(P*1.1/qall)*10)/10;
+ let statusT=(q<=qall&&tPu<=0.75*VcPons&&Vu1<=0.75*Vc1&&asPakaiT>=Math.max(asReqT,asSuhu))?'AMAN (cek awal)':'PERIKSA / TIDAK AMAN';
+ $('telapakSniOut').innerText=`Tekanan tanah q = ${f(q,1)} kPa dari qizin ${qall} kPa, rasio = ${f(q/qall,2)}; saran sisi telapak persegi ≈ ${f(Bperlu,1)} m (termasuk 10% berat sendiri)\n`+
+ `qu = ${f(qu,1)} kPa, d = ${f(td,0)} mm, keliling pons bo = ${f(bo,0)} mm\n`+
+ `Geser pons: phiVc = ${f(0.75*VcPons,0)} kN vs Pu ${tPu} kN, rasio = ${f(tPu/(0.75*VcPons),2)}\n`+
+ `Geser satu arah: phiVc = ${f(0.75*Vc1,0)} kN vs Vu = ${f(Vu1,1)} kN\n`+
+ `Lentur kantilever Mu = ${f(MuT,1)} kN·m, As perlu = ${f(asReqT,0)} mm², As susut min = ${f(asSuhu,0)} mm², As terpasang D${n('tsD')}-${n('tsJarak')} ≈ ${f(asPakaiT,0)} mm² → ${statusT}\n`+
+ `Volume beton ≈ ${f(B*L*th/1000,2)} m³. Penurunan, momen dua arah, dan data tanah asli tetap wajib.`;
+ // BOREPILE
+ let D=n('bpD'),Lp=n('bpL'),Ap=PI*D*D/4,Asel=PI*D*Lp,qp,fs;
+ if($('bpTanah').value=='pasir'){qp=Math.min(57.5*n('bpNtip')*(Lp>=10?1:Lp/10),2900*(Lp>=10?1:Lp/10));let z=Lp/2,beta=Math.min(1.2,Math.max(0.25,1.5-0.245*Math.sqrt(z)))*(n('bpNavg')<15?n('bpNavg')/15:1);fs=Math.min(beta*18*z,200)}
+ else{qp=9*n('bpCu');fs=n('bpAlfa')*n('bpCu')}
+ let Qp=qp*Ap,Qs=fs*Asel,Qu=Qp+Qs,Qall=Qu/n('bpSF'),nPerlu=Math.ceil(n('bpP')/Qall);
+ let Qgrup=n('bpN')*Qall*n('bpEff'),rebarKg=n('bpRebarN')*0.006165*n('bpRebarD')**2*Lp*n('bpN');
+ $('borepileSniOut').innerText=`qp ujung = ${f(qp,0)} kPa, Qp = ${f(Qp,0)} kN; fs selimut = ${f(fs,1)} kPa, Qs = ${f(Qs,0)} kN\n`+
+ `Qu = ${f(Qu,0)} kN, Qizin per tiang = Qu/SF = ${f(Qall,0)} kN (${f(Qall/9.81,1)} ton)\n`+
+ `Beban ${n('bpP')} kN perlu minimal ${nPerlu} tiang; rencana ${n('bpN')} tiang kapasitas grup ≈ ${f(Qgrup,0)} kN → ${Qgrup>=n('bpP')?'AMAN (cek awal)':'KURANG TIANG / PERPANJANG'}\n`+
+ `Beton per tiang = ${f(Ap*Lp,2)} m³, total ${n('bpN')} tiang = ${f(Ap*Lp*n('bpN'),2)} m³; tulangan utama ≈ ${f(rebarKg,0)} kg\n`+
+ `SF 2,5 hanya bila ada uji beban/PDA; tanpa uji pakai SF 3. Penurunan, lateral, pile cap, dan mutu dasar lubang wajib diverifikasi.`;
+ // GEMPA
+ let SDS=2/3*n('gmFa')*n('gmSs'),SD1=2/3*n('gmFv')*n('gmS1');
+ let ct={'beton':[0.0466,0.9],'baja':[0.0724,0.8],'lain':[0.0488,0.75]}[$('gmSistem').value];
+ let Ta=ct[0]*n('gmHn')**ct[1],RI=n('gmR')/n('gmIe');
+ let CsCap=Ta<=n('gmTL')?SD1/(Ta*RI):SD1*n('gmTL')/(Ta*Ta*RI);
+ let CsMin=Math.max(0.044*SDS*n('gmIe'),0.01,n('gmS1')>=0.6?0.5*n('gmS1')/RI:0);
+ let Cs=Math.max(Math.min(SDS/RI,CsCap),CsMin),V=Cs*n('gmW');
+ let kExp=Ta<=0.5?1:Ta>=2.5?2:1+(Ta-0.5)/2;
+ let kdsS=SDS<0.167?'A':SDS<0.33?'B':SDS<0.5?'C':'D',kds1=SD1<0.067?'A':SD1<0.133?'B':SD1<0.2?'C':'D';
+ let kds='ABCD'.indexOf(kdsS)>'ABCD'.indexOf(kds1)?kdsS:kds1;if(n('gmS1')>=0.75)kds='E/F (periksa)';
+ let Delta=n('gmCd')*n('gmDeltaXe')/n('gmIe'),DeltaIzin=0.020*n('gmHsx');
+ $('gempaSniOut').innerText=`SDS = ${f(SDS,3)} g, SD1 = ${f(SD1,3)} g, kategori desain seismik ≈ ${kds} (risiko II)\n`+
+ `Periode pendekatan Ta = ${f(Ta,3)} detik, eksponen distribusi k = ${f(kExp,2)}\n`+
+ `Cs = ${f(Cs,4)} (batas atas ${f(CsCap,4)}, minimum ${f(CsMin,4)}), geser dasar V = Cs·W = ${f(V,0)} kN\n`+
+ `Simpangan antar tingkat Delta = Cd·delta/Ie = ${f(Delta,1)} mm, izin 0,020·hsx = ${f(DeltaIzin,0)} mm → ${Delta<=DeltaIzin?'AMAN':'MELEBIHI IZIN'}\n`+
+ `SRPMK: R=8, Cd=5,5, kolom kuat–balok lemah, sengkang rapat di sendi plastis, geser dari momen kapasitas. Ss/S1/Fa/Fv ambil dari peta & kelas situs lokasi; analisis ragam untuk gedung tidak beraturan tetap wajib.`;
 }
 
 function saveLocal(){let data={};document.querySelectorAll('input,select,textarea').forEach(e=>{if(e.id)data[e.id]=e.value});localStorage.setItem('portalJagoV3',JSON.stringify(data))}
