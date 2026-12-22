@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portal Jago Tukang — Terlengkap & Presisi</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f4f6f8;color:#17212b}
+header{background:linear-gradient(135deg,#0b3d5c,#0e7c86);color:#fff;padding:28px 20px}header h1{margin:0 0 6px;font-size:30px}header p{margin:0;opacity:.94;line-height:1.5}
+nav{position:sticky;top:0;background:#fff;box-shadow:0 2px 10px #0002;padding:11px;overflow:auto;white-space:nowrap;z-index:5}nav a{color:#0b3d5c;text-decoration:none;font-weight:700;margin:0 8px;font-size:14px}
+main{max-width:1180px;margin:auto;padding:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+section{background:#fff;border-radius:16px;padding:18px;box-shadow:0 3px 14px #0001}h2{margin:0 0 6px;color:#0b3d5c;font-size:21px}.sub{color:#5b6b78;font-size:13px;margin-bottom:12px;line-height:1.5}
+label{display:block;font-size:13px;font-weight:650;margin:9px 0 3px}input,select,textarea{width:100%;padding:10px;border:1px solid #cbd5dd;border-radius:9px;font-size:15px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.out{background:#eef7f7;border-left:5px solid #0e7c86;padding:12px;border-radius:9px;margin-top:13px;line-height:1.65;white-space:pre-line}
+button{background:#0e7c86;color:#fff;border:0;padding:11px 16px;border-radius:10px;font-weight:800;cursor:pointer;margin:12px 6px 0 0}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #e3e9ee;padding:6px;text-align:left}td input{padding:7px}
+canvas{width:100%;background:#fbfdff;border:1px solid #d7e1e8;border-radius:12px}
+.warn{background:#fff4d6;border-left:5px solid #e0a800;padding:11px;border-radius:9px;font-size:13px;line-height:1.55}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}.kpi div{background:#fff;padding:16px;border-radius:14px;box-shadow:0 3px 14px #0001}.kpi b{font-size:24px;color:#0e7c86;display:block}
+footer{padding:26px;text-align:center;color:#5b6b78;line-height:1.6}@media print{nav,button{display:none}body{background:#fff}section{box-shadow:none;break-inside:avoid}}
+</style></head><body>
+<header><h1>Portal Jago Tukang</h1><p>Perencanaan & konstruksi terlengkap dan presisi: baja, beton, kayu, atap, pondasi, dinding, lantai, cat, plumbing, listrik, AHSP, RAB/RAP, volume, jadwal, Kurva S, laporan, CCO, gambar kerja, dan struktur.</p></header>
+<nav id="nav"></nav><main>
+<div class="kpi"><div><b>19</b>Modul kerja</div><div><b>Presisi</b>Rumus ditampilkan</div><div><b>Editable</b>Harga & koefisien</div><div><b>Lokal</b>Simpan otomatis</div></div>
+<p class="warn"><b>Ketepatan:</b> geometri dan mekanika dihitung langsung dari input. Harga, koefisien AHSP, mutu material, beban, dan aturan daerah wajib diverifikasi terhadap sumber proyek terbaru. Struktur adalah estimasi awal, bukan pengganti perencana ahli, penyelidikan tanah, dan gambar kerja resmi.</p>
+<div class="grid" id="grid"></div></main>
+<footer>Jago Tukang • jagotukang.com • WhatsApp 0812-1034-7751<br>Portal orisinal Jago Tukang untuk perencanaan dan konstruksi Indonesia.</footer>
+<script>
+const $=id=>document.getElementById(id),n=id=>parseFloat($(id).value)||0,
+f=(x,d=2)=>Number(x).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d}),
+rp=x=>'Rp'+Math.round(x).toLocaleString('id-ID'),PI=Math.PI;
+function sec(id,t,s,b){$('grid').insertAdjacentHTML('beforeend',`<section id="${id}"><h2>${t}</h2><div class="sub">${s}</div>${b}<div class="out" id="${id}Out"></div></section>`);$('nav').insertAdjacentHTML('beforeend',`<a href="#${id}">${t.split(' ')[0]}</a>`)}
+const I=(id,l,v)=>`<label>${l}</label><input id="${id}" type="number" step="any" value="${v}" oninput="calc()">`;
+const S=(id,l,o)=>`<label>${l}</label><select id="${id}" onchange="calc()">${o.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select>`;
+const R=(a,b)=>`<div class="row"><div>${a}</div><div>${b}</div></div>`;
+
+// 1 BAJA
+sec('baja','Profil Baja','WF/I, UNP, siku, hollow, pipa. Properti dari geometri penampang; berat = luas × 0,785 kg/m per cm².',
+S('bajaT','Jenis profil',[['wf','WF / I-Beam'],['unp','UNP / Channel'],['siku','Siku sama kaki'],['hollow','Hollow persegi'],['pipa','Pipa bulat']])+
+R(I('bajaH','Tinggi / sisi luar (mm)',200),I('bajaB','Lebar sayap / sisi (mm)',100))+
+R(I('bajaTw','Tebal badan/dinding (mm)',5.5),I('bajaTf','Tebal sayap (mm)',8))+
+R(I('bajaL','Panjang batang (m)',6),I('bajaQty','Jumlah batang',10))+'<canvas id="bajaCv" height="190"></canvas>');
+// 2 BETON
+sec('beton','Beton & Tulangan','Volume, semen, pasir, kerikil, air, bekisting, tulangan. Rasio campuran editable.',
+R(I('betP','Panjang (m)',6),I('betL','Lebar (m)',4))+R(I('betT','Tebal (m)',0.12),I('betWaste','Waste (%)',5))+
+R(I('betSemen','Semen (kg/m³ beton)',350),I('betPasir','Pasir (m³/m³)',0.52))+
+R(I('betKerikil','Kerikil (m³/m³)',0.78),I('betAir','Air (liter/m³)',175))+
+R(I('betBesiD','Diameter tulangan (mm)',10),I('betBesiJ','Jarak tulangan dua arah (mm)',150)));
+// 3 KAYU
+sec('kayu','Kayu & Kusen','Volume kayu, berat estimasi, kebutuhan batang, luas kusen/pintu.',
+R(I('kayuB','Lebar balok (cm)',6),I('kayuT','Tinggi balok (cm)',12))+R(I('kayuP','Panjang per batang (m)',4),I('kayuQty','Jumlah batang',20))+
+R(I('kayuDens','Berat jenis (kg/m³)',700),I('kayuHarga','Harga per m³ (Rp, editable)',0)));
+// 4 ATAP
+sec('atap','Atap & Rangka','Luas miring = luas denah / cos sudut. Genteng, reng, usuk, gording, talang.',
+R(I('atapP','Panjang denah (m)',10),I('atapL','Lebar denah (m)',8))+R(I('atapSudut','Kemiringan (°)',30),I('atapOver','Overstek tiap sisi (m)',0.8))+
+R(I('atapGenteng','Genteng per m² miring',25),I('atapWaste','Waste (%)',7))+R(I('atapRengJ','Jarak reng (m)',0.25),I('atapUsukJ','Jarak usuk (m)',0.6)));
+// 5 PONDASI
+sec('pondasi','Pondasi & Galian','Trapesium batu kali, galian, urugan, sloof, footplat sederhana.',
+R(I('ponP','Panjang pondasi (m)',30),I('ponAtas','Lebar atas (m)',0.3))+R(I('ponBawah','Lebar bawah (m)',0.8),I('ponTinggi','Tinggi (m)',0.8))+
+R(I('galLebar','Lebar galian (m)',1),I('galDalam','Kedalaman galian (m)',1))+R(I('sloofB','Lebar sloof (m)',0.15),I('sloofT','Tinggi sloof (m)',0.2)));
+// 6 DINDING
+sec('dinding','Dinding & Plester','Bata merah, batako, hebel, mortar, plester, aci. Bukaan dikurangkan.',
+R(I('dinP','Panjang dinding (m)',20),I('dinT','Tinggi dinding (m)',3))+R(I('dinBukaan','Luas pintu/jendela (m²)',6),I('dinWaste','Waste (%)',5))+
+S('dinJenis','Material',[['bata','Bata merah 22×11×5 cm'],['batako','Batako 40×20×10 cm'],['hebel','Hebel 60×20×10 cm']])+
+R(I('dinPlester','Tebal plester 2 sisi total (m)',0.03),I('dinAci','Tebal aci 2 sisi total (m)',0.006)));
+// 7 LANTAI
+sec('lantai','Lantai & Keramik','Keramik/granit, dus, nat, screed, plint, waste potongan.',
+R(I('lanP','Panjang ruangan (m)',5),I('lanL','Lebar ruangan (m)',4))+R(I('lanTileP','Panjang ubin (cm)',60),I('lanTileL','Lebar ubin (cm)',60))+
+R(I('lanIsi','Isi per dus (keping)',4),I('lanWaste','Waste (%)',10))+R(I('lanScreed','Tebal screed (m)',0.04),I('lanNat','Lebar nat (mm)',3)));
+// 8 CAT
+sec('cat','Cat & Finishing','Primer, cat dasar, cat akhir, dempul, amplas. Daya sebar editable.',
+R(I('catLuas','Luas bidang (m²)',120),I('catLapis','Jumlah lapis akhir',2))+R(I('catDaya','Daya sebar (m²/liter/lapis)',10),I('catPrimerDaya','Daya sebar primer (m²/liter)',12))+
+R(I('catWaste','Waste (%)',10),I('catKemasan','Isi kemasan (liter)',5)));
+// 9 PLUMBING
+sec('plumbing','Plumbing & Sanitasi','Air bersih, air kotor, kemiringan pipa, tangki, pompa, septic tank.',
+R(I('pluOrang','Jumlah penghuni',5),I('pluLiter','Kebutuhan (liter/orang/hari)',150))+R(I('pluHari','Cadangan tangki (hari)',1),I('pluPipaP','Panjang pipa drainase (m)',12))+
+R(I('pluSlope','Kemiringan drainase (%)',2),I('pluHead','Head pompa total (m)',18))+R(I('pluDebit','Debit pompa (liter/menit)',30),I('pluEff','Efisiensi pompa (%)',60)));
+// 10 LISTRIK
+sec('listrik','Listrik & Penerangan','Beban, arus, MCB, drop tegangan, titik lampu, kebutuhan lux.',
+R(I('lisWatt','Total beban (W)',4500),I('lisVolt','Tegangan (V)',220))+R(I('lisPF','Faktor daya',0.9),I('lisJarak','Jarak kabel (m)',25))+
+R(I('lisKabel','Penampang kabel (mm²)',2.5),I('lisLuas','Luas ruangan (m²)',40))+R(I('lisLux','Target lux',200),I('lisLumen','Lumen per lampu',1200)));
+// 11 AHSP
+sec('ahsp','AHSP / Analisa Harga Satuan','Koefisien × harga. Contoh awal editable, verifikasi AHSP proyek/daerah.',
+R(I('ahspVol','Volume pekerjaan',100),I('ahspUpahK','Koef. pekerja (OH)',0.3))+R(I('ahspUpahH','Harga pekerja (Rp/OH)',150000),I('ahspTukangK','Koef. tukang (OH)',0.1))+
+R(I('ahspTukangH','Harga tukang (Rp/OH)',200000),I('ahspMatK','Koef. material utama',1))+R(I('ahspMatH','Harga material (Rp)',85000),I('ahspAlat','Koef.×harga alat (Rp)',5000))+
+R(I('ahspOver','Overhead & profit (%)',10),I('ahspPPN','PPN (%)',11)));
+// 12 RAB RAP
+sec('rab','RAB & RAP','Baris pekerjaan editable, overhead, diskon, PPN, ekspor CSV, cetak.',
+`<table id="rabTable"><tr><th>Pekerjaan</th><th>Vol</th><th>Sat</th><th>Harga</th><th>Jumlah</th></tr></table>
+<button onclick="addRab()">+ Baris</button><button onclick="exportCSV()">Ekspor CSV</button><button onclick="window.print()">Cetak / PDF</button>`+
+R(I('rabOver','Overhead & profit (%)',10),I('rabDiskon','Diskon (%)',0))+I('rabPPN','PPN (%)',11));
+// 13 VOLUME
+sec('volume','Pecah Volume','Balok, plat, kolom, tangga, galian, urugan, pasangan, bekisting.',
+R(I('volP','Panjang (m)',5),I('volL','Lebar (m)',4))+R(I('volT','Tinggi/tebal (m)',0.15),I('volQty','Jumlah elemen',4))+
+R(I('volKolomB','Sisi kolom (m)',0.3),I('volKolomT','Tinggi kolom (m)',3.5))+R(I('volTanggaN','Jumlah anak tangga',18),I('volTanggaB','Lebar tangga (m)',1)));
+// 14 JADWAL
+sec('jadwal','Jadwal & Gantt','Durasi, bobot, tanggal selesai, jalur pekerjaan sederhana.',
+`<label>Mulai proyek</label><input id="jadMulai" type="date" value="2027-01-04" onchange="calc()">`+
+R(I('jadDur1','Persiapan+pondasi (hari)',21),I('jadDur2','Struktur (hari)',35))+R(I('jadDur3','Dinding+atap (hari)',30),I('jadDur4','Finishing+MEP (hari)',40))+
+R(I('jadBobot1','Bobot tahap 1 (%)',15),I('jadBobot2','Bobot tahap 2 (%)',35))+R(I('jadBobot3','Bobot tahap 3 (%)',30),I('jadBobot4','Bobot tahap 4 (%)',20))+'<canvas id="ganttCv" height="170"></canvas>');
+// 15 KURVA S
+sec('kurva','Kurva S & EVM','Rencana vs aktual, deviasi, SPI, CPI, EAC.',
+R(I('kurBAC','Nilai kontrak BAC (Rp)',1000000000),I('kurPlan','Rencana kumulatif (%)',60))+R(I('kurActual','Aktual kumulatif (%)',52),I('kurCost','Biaya aktual AC (Rp)',560000000))+'<canvas id="kurvaCv" height="200"></canvas>');
+// 16 LAPORAN
+sec('laporan','Laporan Harian','Siap salin untuk WhatsApp: cuaca, tenaga, pekerjaan, material, kendala.',
+`<label>Tanggal</label><input id="lapTgl" type="date" onchange="calc()"><label>Cuaca</label><input id="lapCuaca" value="Cerah" oninput="calc()">
+<label>Pekerjaan hari ini</label><textarea id="lapKerja" rows="3" oninput="calc()">Pasangan dinding lantai 1</textarea>`+
+R(I('lapTukang','Tukang',8),I('lapPekerja','Pekerja',6))+`<label>Material masuk</label><input id="lapMat" value="Semen 50 sak" oninput="calc()"><label>Kendala</label><input id="lapKendala" value="Tidak ada" oninput="calc()">
+<button onclick="navigator.clipboard.writeText($('laporanOut').innerText)">Salin laporan</button>`);
+// 17 CCO
+sec('cco','CCO / Addendum','Pekerjaan tambah, kurang, nilai kontrak baru, persentase perubahan.',
+R(I('ccoAwal','Nilai kontrak awal (Rp)',1000000000),I('ccoTambah','Pekerjaan tambah (Rp)',75000000))+R(I('ccoKurang','Pekerjaan kurang (Rp)',25000000),I('ccoPPN','PPN (%)',11)));
+// 18 GAMBAR + STRUKTUR
+sec('gambar','Gambar Kerja Denah','Denah skematik presisi skala input: ruangan, pintu, jendela, grid, dimensi.',
+R(I('gamP','Panjang bangunan (m)',10),I('gamL','Lebar bangunan (m)',8))+R(I('gamRuang','Jumlah ruang memanjang',3),I('gamTebal','Tebal dinding (m)',0.15))+'<canvas id="denahCv" height="300"></canvas>');
+sec('struktur','Kalkulator Struktur','Balok baja/beton, momen, geser, tegangan, lendutan, kolom. Estimasi awal.',
+R(I('strBentang','Bentang balok (m)',6),I('strBeban','Beban merata (kN/m)',12))+R(I('strE','Modulus E (GPa)',200),I('strI','Momen inersia I (cm⁴)',2000))+
+R(I('strS','Modulus penampang S (cm³)',200),I('strFy','Kuat leleh fy (MPa)',250))+R(I('kolBeban','Beban aksial kolom (kN)',500),I('kolLuas','Luas penampang kolom (cm²)',100))+
+R(I('kolPanjang','Panjang tekuk kolom (m)',3.5),I('kolR','Jari-jari girasi r (cm)',5)));
+
+let rabRows=[['Pondasi batu kali',24,'m³',950000],['Beton sloof',3.6,'m³',1450000],['Dinding bata merah',180,'m²',185000],['Atap genteng',95,'m²',275000],['Keramik lantai',80,'m²',240000]];
+function renderRab(){$('rabTable').innerHTML='<tr><th>Pekerjaan</th><th>Vol</th><th>Sat</th><th>Harga</th><th>Jumlah</th></tr>'+rabRows.map((r,i)=>`<tr><td><input value="${r[0]}" oninput="rabRows[${i}][0]=this.value;calc()"></td><td><input type="number" value="${r[1]}" oninput="rabRows[${i}][1]=+this.value;calc()"></td><td><input value="${r[2]}" oninput="rabRows[${i}][2]=this.value"></td><td><input type="number" value="${r[3]}" oninput="rabRows[${i}][3]=+this.value;calc()"></td><td>${rp(r[1]*r[3])}</td></tr>`).join('')}
+function addRab(){rabRows.push(['Pekerjaan baru',1,'ls',0]);renderRab();calc()}
+function exportCSV(){let csv='Pekerjaan,Volume,Satuan,Harga,Jumlah\n'+rabRows.map(r=>[r[0],r[1],r[2],r[3],r[1]*r[3]].join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='rab-jago-tukang.csv';a.click()}
+function drawSteel(type,H,B,tw,tf){let c=$('bajaCv'),x=c.getContext('2d');c.width=c.clientWidth*2;c.height=380;x.scale(2,2);x.clearRect(0,0,c.clientWidth,190);x.fillStyle='#35566b';let cx=c.clientWidth/2,cy=95,s=Math.min(130/H,150/B),h=H*s,b=B*s,a=tw*s,t=tf*s;
+ if(type=='wf'){x.fillRect(cx-b/2,cy-h/2,b,t);x.fillRect(cx-b/2,cy+h/2-t,b,t);x.fillRect(cx-a/2,cy-h/2,a,h)}
+ else if(type=='unp'){x.fillRect(cx-b/2,cy-h/2,a,h);x.fillRect(cx-b/2,cy-h/2,b,t);x.fillRect(cx-b/2,cy+h/2-t,b,t)}
+ else if(type=='siku'){x.fillRect(cx-b/2,cy-h/2,a,h);x.fillRect(cx-b/2,cy+h/2-t,b,t)}
+ else if(type=='hollow'){x.strokeStyle='#35566b';x.lineWidth=a;x.strokeRect(cx-b/2,cy-h/2,b,h)}
+ else{x.strokeStyle='#35566b';x.lineWidth=a;x.beginPath();x.arc(cx,cy,h/2,0,7);x.stroke()}
+ x.fillStyle='#17212b';x.font='13px system-ui';x.textAlign='center';x.fillText(`${type.toUpperCase()} ${H}×${B} mm`,cx,182)}
+function calc(){
+ // baja mm -> cm2, cm4
+ let H=n('bajaH'),B=n('bajaB'),tw=n('bajaTw'),tf=n('bajaTf'),type=$('bajaT').value,A,Ix;
+ if(type=='wf'){A=(2*B*tf+(H-2*tf)*tw)/100;Ix=(B*H**3-(B-tw)*(H-2*tf)**3)/12/10000}
+ else if(type=='unp'){A=(H*tw+2*(B-tw)*tf)/100;Ix=(tw*H**3+2*((B-tw)*tf**3/12+(B-tw)*tf*((H-tf)/2)**2))/10000}
+ else if(type=='siku'){A=(H*tw+(B-tw)*tf)/100;Ix=(tw*H**3+(B-tw)*tf**3)/12/10000}
+ else if(type=='hollow'){let hi=H-2*tw,bi=B-2*tw;A=(H*B-hi*bi)/100;Ix=(B*H**3-bi*hi**3)/12/10000}
+ else{let d=H-2*tw;A=PI*(H*H-d*d)/4/100;Ix=PI*(H**4-d**4)/64/10000}
+ let Sx=Ix/(H/10/2),kgm=A*0.785,totalKg=kgm*n('bajaL')*n('bajaQty');
+ $('bajaOut').innerText=`Luas penampang A = ${f(A)} cm²\nBerat = ${f(kgm)} kg/m\nIx = ${f(Ix,1)} cm⁴\nSx = ${f(Sx,1)} cm³\nTotal ${n('bajaQty')} batang × ${n('bajaL')} m = ${f(totalKg,1)} kg`;
+ drawSteel(type,H,B,tw,tf);
+ // beton
+ let vol=n('betP')*n('betL')*n('betT'),volW=vol*(1+n('betWaste')/100),semen=volW*n('betSemen');
+ let besiPanjang=((n('betP')/(n('betBesiJ')/1000)+1)*n('betL')+(n('betL')/(n('betBesiJ')/1000)+1)*n('betP'));
+ let besiKg=besiPanjang*0.006165*n('betBesiD')**2;
+ $('betonOut').innerText=`Volume beton = ${f(vol,3)} m³, dengan waste = ${f(volW,3)} m³\nSemen = ${f(semen,0)} kg = ${f(semen/50,1)} sak 50 kg\nPasir = ${f(volW*n('betPasir'))} m³, kerikil = ${f(volW*n('betKerikil'))} m³, air = ${f(volW*n('betAir'),0)} liter\nBekisting bawah+tepi ≈ ${f(n('betP')*n('betL')+2*(n('betP')+n('betL'))*n('betT'))} m²\nTulangan Ø${n('betBesiD')} dua arah ≈ ${f(besiPanjang,1)} m = ${f(besiKg,1)} kg`;
+ // kayu
+ let kayuVol=n('kayuB')/100*n('kayuT')/100*n('kayuP')*n('kayuQty');
+ $('kayuOut').innerText=`Volume total = ${f(kayuVol,3)} m³\nBerat estimasi = ${f(kayuVol*n('kayuDens'),1)} kg\nNilai material = ${rp(kayuVol*n('kayuHarga'))}\nModulus penampang satu balok S = b·h²/6 = ${f(n('kayuB')*n('kayuT')**2/6,1)} cm³`;
+ // atap
+ let denah=(n('atapP')+2*n('atapOver'))*(n('atapL')+2*n('atapOver')),miring=denah/Math.cos(n('atapSudut')*PI/180),genteng=miring*n('atapGenteng')*(1+n('atapWaste')/100);
+ $('atapOut').innerText=`Luas denah + overstek = ${f(denah)} m²\nLuas miring = ${f(miring)} m²\nGenteng ≈ ${Math.ceil(genteng).toLocaleString('id-ID')} keping\nPanjang reng ≈ ${f(miring/n('atapRengJ'),0)} m, usuk ≈ ${f(miring/n('atapUsukJ'),0)} m\nTinggi bubungan dari tepi ≈ ${f((n('atapL')/2+n('atapOver'))*Math.tan(n('atapSudut')*PI/180))} m`;
+ // pondasi
+ let ponVol=(n('ponAtas')+n('ponBawah'))/2*n('ponTinggi')*n('ponP'),gal=n('galLebar')*n('galDalam')*n('ponP');
+ $('pondasiOut').innerText=`Volume pasangan pondasi = ${f(ponVol)} m³\nVolume galian = ${f(gal)} m³\nUrugan kembali kasar = ${f(Math.max(gal-ponVol,0))} m³\nVolume sloof = ${f(n('sloofB')*n('sloofT')*n('ponP'),3)} m³\nBekisting sloof 2 sisi = ${f(2*n('sloofT')*n('ponP'))} m²`;
+ // dinding
+ let dinLuas=Math.max(n('dinP')*n('dinT')-n('dinBukaan'),0),unit={'bata':1/((0.22+0.01)*(0.05+0.01)),'batako':1/((0.40+0.01)*(0.20+0.01)),'hebel':1/((0.60+0.003)*(0.20+0.003))}[$('dinJenis').value];
+ let dinQty=dinLuas*unit*(1+n('dinWaste')/100);
+ $('dindingOut').innerText=`Luas bersih dinding = ${f(dinLuas)} m²\nKebutuhan unit ≈ ${Math.ceil(dinQty).toLocaleString('id-ID')} buah (${f(unit,1)} buah/m²)\nMortar pasangan kasar ≈ ${f(dinLuas*0.02,2)} m³\nPlester 2 sisi = ${f(dinLuas*n('dinPlester'),2)} m³, aci = ${f(dinLuas*n('dinAci'),3)} m³`;
+ // lantai
+ let lanLuas=n('lanP')*n('lanL'),tile=n('lanTileP')/100*n('lanTileL')/100,keping=lanLuas/tile*(1+n('lanWaste')/100),dus=keping/n('lanIsi');
+ $('lantaiOut').innerText=`Luas lantai = ${f(lanLuas)} m²\nUbin ≈ ${Math.ceil(keping)} keping = ${Math.ceil(dus)} dus\nScreed = ${f(lanLuas*n('lanScreed'),2)} m³\nPlint keliling ≈ ${f(2*(n('lanP')+n('lanL')))} m\nNat ${n('lanNat')} mm, sesuaikan modul potongan di lapangan`;
+ // cat
+ let catAkhir=n('catLuas')*n('catLapis')/n('catDaya')*(1+n('catWaste')/100),primer=n('catLuas')/n('catPrimerDaya')*(1+n('catWaste')/100);
+ $('catOut').innerText=`Primer ≈ ${f(primer,1)} liter\nCat akhir ${n('catLapis')} lapis ≈ ${f(catAkhir,1)} liter = ${Math.ceil(catAkhir/n('catKemasan'))} kemasan ${n('catKemasan')} liter\nDempul/plamir kasar ≈ ${f(n('catLuas')*0.12,1)} kg (verifikasi produk)`;
+ // plumbing
+ let air=n('pluOrang')*n('pluLiter'),tangki=air*n('pluHari'),turun=n('pluPipaP')*n('pluSlope')/100;
+ let dayaPompa=1000*9.81*(n('pluDebit')/60000)*n('pluHead')/(n('pluEff')/100);
+ $('plumbingOut').innerText=`Kebutuhan air = ${f(air,0)} liter/hari\nTangki cadangan = ${f(tangki,0)} liter\nPenurunan pipa drainase = ${f(turun*100,1)} cm sepanjang ${n('pluPipaP')} m\nDaya hidrolik pompa ≈ ${f(dayaPompa,0)} W, pilih motor di atasnya\nSeptic tank awal ≈ ${f(Math.max(1.5,n('pluOrang')*0.3),1)} m³ (verifikasi aturan setempat)`;
+ // listrik
+ let arus=n('lisWatt')/(n('lisVolt')*n('lisPF')),rho=0.0175,drop=2*n('lisJarak')*arus*rho/n('lisKabel'),lampu=n('lisLuas')*n('lisLux')/n('lisLumen');
+ $('listrikOut').innerText=`Arus beban = ${f(arus,1)} A\nMCB awal di atas arus, umum dipilih ${arus<=10?10:arus<=16?16:arus<=20?20:arus<=25?25:32} A (verifikasi kabel & proteksi)\nDrop tegangan ≈ ${f(drop)} V (${f(drop/n('lisVolt')*100)}%)\nLampu ≈ ${Math.ceil(lampu)} titik untuk ${n('lisLux')} lux kasar`;
+ // AHSP
+ let ahspDasar=n('ahspUpahK')*n('ahspUpahH')+n('ahspTukangK')*n('ahspTukangH')+n('ahspMatK')*n('ahspMatH')+n('ahspAlat');
+ let ahspSat=ahspDasar*(1+n('ahspOver')/100),ahspTotal=ahspSat*n('ahspVol')*(1+n('ahspPPN')/100);
+ $('ahspOut').innerText=`Harga dasar per satuan = ${rp(ahspDasar)}\nHarga satuan + overhead/profit = ${rp(ahspSat)}\nTotal ${n('ahspVol')} satuan + PPN = ${rp(ahspTotal)}`;
+ // RAB
+ renderRab();let sub=rabRows.reduce((a,r)=>a+r[1]*r[3],0),rabTotal=sub*(1+n('rabOver')/100)*(1-n('rabDiskon')/100)*(1+n('rabPPN')/100);
+ $('rabOut').innerText=`Subtotal = ${rp(sub)}\nTotal RAB = ${rp(rabTotal)}\nRAP kasar tanpa overhead/profit & PPN = ${rp(sub)}`;
+ // volume
+ let plat=n('volP')*n('volL')*n('volT')*n('volQty'),kolom=n('volKolomB')**2*n('volKolomT')*n('volQty');
+ let tangga=n('volTanggaN')*0.5*0.25*0.18*n('volTanggaB');
+ $('volumeOut').innerText=`Plat/elemen balok = ${f(plat,3)} m³\nKolom = ${f(kolom,3)} m³\nBekisting plat bawah+tepi ≈ ${f(n('volQty')*(n('volP')*n('volL')+2*(n('volP')+n('volL'))*n('volT')))} m²\nBeton anak tangga segitiga kasar ≈ ${f(tangga,3)} m³\nKeliling elemen = ${f(2*(n('volP')+n('volL')))} m`;
+ // jadwal
+ let durs=[n('jadDur1'),n('jadDur2'),n('jadDur3'),n('jadDur4')],bobot=[n('jadBobot1'),n('jadBobot2'),n('jadBobot3'),n('jadBobot4')];
+ let mulai=new Date($('jadMulai').value||Date.now()),totalDur=durs.reduce((a,b)=>a+b,0),selesai=new Date(mulai.getTime()+totalDur*86400000);
+ $('jadwalOut').innerText=`Total durasi berurutan = ${totalDur} hari\nSelesai ≈ ${selesai.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}\nTotal bobot = ${f(bobot.reduce((a,b)=>a+b,0),1)}%`;
+ drawGantt(durs,bobot);
+ // kurva
+ let PV=n('kurBAC')*n('kurPlan')/100,EV=n('kurBAC')*n('kurActual')/100,AC=n('kurCost'),SPI=EV/PV,CPI=EV/AC,EAC=n('kurBAC')/CPI;
+ $('kurvaOut').innerText=`PV = ${rp(PV)}\nEV = ${rp(EV)}\nDeviasi progres = ${f(n('kurActual')-n('kurPlan'),1)}%\nSPI = ${f(SPI,3)} (${SPI<1?'terlambat':'tepat/cepat'}), CPI = ${f(CPI,3)} (${CPI<1?'boros':'hemat'})\nEAC ≈ ${rp(EAC)}`;
+ drawKurva(n('kurPlan'),n('kurActual'));
+ // laporan
+ $('laporanOut').innerText=`LAPORAN HARIAN JAGO TUKANG\nTanggal: ${$('lapTgl').value||'-'}\nCuaca: ${$('lapCuaca').value}\nTenaga: ${n('lapTukang')} tukang, ${n('lapPekerja')} pekerja\nPekerjaan: ${$('lapKerja').value}\nMaterial masuk: ${$('lapMat').value}\nKendala: ${$('lapKendala').value}`;
+ // CCO
+ let ccoBaru=n('ccoAwal')+n('ccoTambah')-n('ccoKurang'),ccoPPN=ccoBaru*(1+n('ccoPPN')/100);
+ $('ccoOut').innerText=`Perubahan bersih = ${rp(n('ccoTambah')-n('ccoKurang'))} (${f((n('ccoTambah')-n('ccoKurang'))/n('ccoAwal')*100)}%)\nNilai kontrak baru sebelum PPN = ${rp(ccoBaru)}\nDengan PPN = ${rp(ccoPPN)}`;
+ // gambar
+ drawDenah(n('gamP'),n('gamL'),Math.max(1,Math.round(n('gamRuang'))),n('gamTebal'));
+ $('gambarOut').innerText=`Luas bangunan = ${f(n('gamP')*n('gamL'))} m²\nKeliling dinding luar = ${f(2*(n('gamP')+n('gamL')))} m\nLebar tiap ruang ≈ ${f(n('gamP')/Math.max(1,n('gamRuang')))} m\nDenah skematik, bukan gambar IMB/PBG resmi`;
+ // struktur
+ let L=n('strBentang'),w=n('strBeban'),M=w*L*L/8,V=w*L/2,sigma=M*1e6/(n('strS')*1000),lend=5*w*1000*L**4/(384*n('strE')*1e9*n('strI')*1e-8)*1000;
+ let tegKolom=n('kolBeban')*1000/(n('kolLuas')*100),lambda=n('kolPanjang')*100/n('kolR');
+ $('strukturOut').innerText=`Momen maksimum M = wL²/8 = ${f(M,1)} kN·m\nGeser maksimum V = wL/2 = ${f(V,1)} kN\nTegangan lentur ≈ ${f(sigma,1)} MPa dari fy ${n('strFy')} MPa\nLendutan tengah ≈ ${f(lend,1)} mm (batas umum L/240 = ${f(L*1000/240,1)} mm)\nTegangan aksial kolom ≈ ${f(tegKolom,1)} MPa, kelangsingan λ = ${f(lambda,1)}`;
+ saveLocal();
+}
+function drawGantt(durs,bobot){let c=$('ganttCv'),x=c.getContext('2d');c.width=c.clientWidth*2;c.height=340;x.scale(2,2);let W=c.clientWidth,total=durs.reduce((a,b)=>a+b,0),names=['Pondasi','Struktur','Dinding+Atap','Finishing'],cols=['#0e7c86','#e07a2f','#4c9f70','#35566b'],pos=90;
+ x.font='12px system-ui';durs.forEach((d,i)=>{let w=(W-110)*d/total;x.fillStyle='#17212b';x.fillText(names[i],5,42+i*36);x.fillStyle=cols[i];x.fillRect(pos,28+i*36,w,20);x.fillStyle='#fff';x.fillText(d+' hari '+bobot[i]+'%',pos+5,42+i*36);pos+=w})}
+function drawKurva(plan,actual){let c=$('kurvaCv'),x=c.getContext('2d');c.width=c.clientWidth*2;c.height=400;x.scale(2,2);let W=c.clientWidth,H=200;x.strokeStyle='#cbd5dd';x.strokeRect(35,15,W-50,H-45);
+ const line=(end,col)=>{x.strokeStyle=col;x.lineWidth=3;x.beginPath();for(let i=0;i<=20;i++){let px=35+(W-50)*i/20,py=H-30-(H-45)*(end/100)*(i/20)**1.35;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()};
+ line(plan,'#0e7c86');line(actual,'#e07a2f');x.fillStyle='#0e7c86';x.fillText('Rencana '+plan+'%',40,28);x.fillStyle='#e07a2f';x.fillText('Aktual '+actual+'%',130,28)}
+function drawDenah(P,L,rooms,t){let c=$('denahCv'),x=c.getContext('2d');c.width=c.clientWidth*2;c.height=600;x.scale(2,2);let W=c.clientWidth,H=300,s=Math.min((W-70)/P,(H-70)/L),w=P*s,h=L*s,ox=(W-w)/2,oy=(H-h)/2;
+ x.lineWidth=Math.max(3,t*s);x.strokeStyle='#17212b';x.strokeRect(ox,oy,w,h);
+ for(let i=1;i<rooms;i++){let px=ox+w*i/rooms;x.beginPath();x.moveTo(px,oy);x.lineTo(px,oy+h);x.stroke()}
+ x.fillStyle='#0e7c86';for(let i=0;i<rooms;i++){x.fillText('RUANG '+(i+1),ox+w*(i+.5)/rooms-24,oy+h/2)}
+ x.strokeStyle='#e07a2f';x.lineWidth=4;x.beginPath();x.moveTo(ox+w*.15,oy+h);x.lineTo(ox+w*.15+35,oy+h);x.stroke();
+ x.fillStyle='#17212b';x.font='13px system-ui';x.textAlign='center';x.fillText(P+' m',ox+w/2,oy+h+24);x.save();x.translate(ox-18,oy+h/2);x.rotate(-PI/2);x.fillText(L+' m',0,0);x.restore()}
+function saveLocal(){let data={};document.querySelectorAll('input,select,textarea').forEach(e=>{if(e.id)data[e.id]=e.value});localStorage.setItem('portalJagoV3',JSON.stringify(data))}
+function loadLocal(){try{let d=JSON.parse(localStorage.getItem('portalJagoV3')||'{}');Object.keys(d).forEach(k=>{if($(k))$(k).value=d[k]})}catch(e){}}
+loadLocal();renderRab();calc();addEventListener('resize',calc);
+</script></body></html>
