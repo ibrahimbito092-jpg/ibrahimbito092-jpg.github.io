@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Portal Jago Tukang — Terlengkap & Presisi</title><!-- portal v17 qc cosmo akses tangga transisi lantai toggle atap takeoff overlap minimap 2026-12-23 --><style>
+<title>Portal Jago Tukang — Terlengkap & Presisi</title><!-- portal v18 edit ruangan bawaan hapus model buat sendiri 2026-12-23 --><style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f4f6f8;color:#17212b}
 header{background:linear-gradient(135deg,#0b3d5c,#0e7c86);color:#fff;padding:20px}header h1{margin:0 0 4px;font-size:26px}header p{margin:0;opacity:.94;line-height:1.45;font-size:15px}
 .modulNav{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:1180px;margin:14px auto 0;padding:0 14px}
@@ -529,6 +529,11 @@ function initDenah(){
   <button type="button" data-floor="2" onclick="denahSetFloor(2)">🏠 Lantai 2</button>
   <span class="sub" id="denahModeNote" style="align-self:center">Jenis rumah dipilih di atas.</span>
  </div>
+ <div class="denTools" aria-label="Model denah">
+  <button type="button" onclick="denahPresetLoad()">↺ Pakai contoh denah bawaan</button>
+  <button type="button" onclick="denahClear()" style="background:#b3261e;color:#fff;font-weight:700">🗑 Hapus model — buat model sendiri</button>
+  <span class="sub" style="align-self:center">Ruangan bawaan bisa diedit: ketuk ruangan dengan alat Pilih/Geser, atau pilih dari daftar ruangan di panel Parameter, lalu ubah nama, posisi, dan ukurannya.</span>
+ </div>
  <div class="denTools" role="toolbar" aria-label="Alat gambar denah">
   ${[['pilih','↖ Pilih/Geser'],['dinding','▬ Dinding'],['pondasi','┄ Pondasi'],['pintu','🚪 Pintu'],['jendela','▦ Jendela'],['kolom','■ Kolom'],['ruangan','▭ Ruangan'],['perabot','🛋 Perabot'],['tangga','🪜 Tangga'],['dimensi','↔ Dimensi'],['hapus','⌫ Hapus']].map(t=>`<button type="button" data-tool="${t[0]}" onclick="denahSetTool('${t[0]}')">${t[1]}</button>`).join('')}
  </div>
@@ -552,7 +557,15 @@ function initDenah(){
  <div class="denGroup" data-group="kolom"><div class="row">
   <div><label>Sisi kolom (m)</label><input id="denColS" type="number" step="any" value="0.3"></div>
   <div><label>Tinggi kolom (m)</label><input id="denColH" type="number" step="any" value="3"></div></div></div>
- <div class="denGroup" data-group="ruangan"><label>Nama ruangan</label><input id="denRoomName" value="Ruang Baru"></div>
+ <div class="denGroup" data-group="ruangan">
+  <label>Pilih ruangan untuk diedit (termasuk ruangan bawaan)</label>
+  <select id="denRoomPick" onchange="denahPickRoom(this.value)"><option value="">— pilih ruangan di lantai ini —</option></select>
+  <label>Nama ruangan</label><input id="denRoomName" value="Ruang Baru">
+  <div class="row"><div><label>Posisi X dari kiri (m)</label><input id="denRoomX" type="number" step="any" value="0"></div>
+  <div><label>Posisi Y dari atas (m)</label><input id="denRoomY" type="number" step="any" value="0"></div></div>
+  <div class="row"><div><label>Panjang ruangan (m)</label><input id="denRoomW" type="number" step="any" value="3"></div>
+  <div><label>Lebar ruangan (m)</label><input id="denRoomH" type="number" step="any" value="3"></div></div>
+  <p class="sub">Ubah nama, posisi, atau ukuran ruangan terpilih lalu tekan "Terapkan ke elemen terpilih". Ruangan terpilih juga bisa diseret untuk pindah, dan sudut kanan bawahnya (lingkaran oranye) diseret untuk mengubah ukuran langsung di denah. Untuk ruangan baru: isi nama, lalu seret kotak di grid.</p></div>
  <div class="denGroup" data-group="perabot">
   <label>Jenis perabot</label><select id="denFurnKind" onchange="denahFurnKindChange()">${Object.keys(DENAH_FURN).map(k=>`<option value="${k}">${DENAH_FURN[k].label}</option>`).join('')}</select>
   <div class="row"><div><label>Panjang (m)</label><input id="denFurnW" type="number" step="any" value="2"></div>
@@ -622,7 +635,7 @@ function initDenah(){
   <button type="button" onclick="denahRotateSel()">Putar pintu/jendela/perabot 90°</button>
   <button type="button" onclick="denahSave()">💾 Simpan</button>
   <button type="button" onclick="denahPresetLoad()">Contoh denah</button>
-  <button type="button" onclick="denahClear()">Kosongkan</button>
+  <button type="button" onclick="denahClear()" style="background:#b3261e;color:#fff;font-weight:700">🗑 Hapus model — buat sendiri</button>
   <button type="button" onclick="denahExportPNG()">Ekspor PNG</button>
   <button type="button" onclick="denahExportSVG()">Ekspor SVG</button>
   <button type="button" onclick="denahExportJSON()">Ekspor JSON</button>
@@ -630,7 +643,7 @@ function initDenah(){
  </div>
  <p class="sub" id="denahMsg">Pilih alat lalu gambar di grid: seret untuk dinding/pondasi/ruangan/dimensi, ketuk untuk pintu/jendela/kolom. Satuan meter, grid kecil 0,5 m.</p>`;
  let saved=null;try{saved=JSON.parse(localStorage.getItem(DENAH_KEY)||localStorage.getItem('portalJagoDenahV3')||localStorage.getItem('portalJagoDenahV2')||localStorage.getItem('portalJagoDenahV1')||'null')}catch(e){}
- if(saved&&Array.isArray(saved.els)&&saved.els.length){
+ if(saved&&Array.isArray(saved.els)){ // denah kosong hasil Hapus model tetap kosong, tidak diganti contoh
   // contoh denah 1 lantai lama (kamar mandi kegedean) diganti contoh rumah 2 lantai; gambar sendiri dipertahankan
   let roomNames=saved.els.filter(e=>e.type=='room').map(e=>e.name).sort().join('|');
   let oldPreset=roomNames=='Dapur|Kamar 1|Kamar 2|Kamar Mandi|Ruang Tamu'&&!saved.els.some(e=>e.type=='stair'||(e.floor||1)>1);
@@ -641,7 +654,7 @@ function initDenah(){
    denahEls=denahEls.concat(denahPreset().filter(e=>e.type=='furn'));
   denahEls.forEach(e=>{e.floor=e.floor||1;if(e.z==null)e.z=(e.floor-1)*DENAH_FH});
   denahFloor=oldPreset?1:(saved.floor||1)}
- else denahEls=denahPreset();
+ else denahEls=denahPreset(); // hanya perangkat yang belum pernah menyimpan
  denahMigrateStairAccess();denahSetTool('dinding');denahSetFloor(denahFloor);denahRender();
  let svg=$('denahSvg');
  svg.addEventListener('pointerdown',denahDown);
@@ -662,7 +675,7 @@ function initDenah(){
 }
 function denahSetFloor(f){denahMode=denahModeNow();if(denahMode=='1')f=1;denahFloor=f;denahSel=-1;
  document.querySelectorAll('[data-floor]').forEach(b=>b.classList.toggle('denActive',+b.dataset.floor==f));
- denahRender();let nama=f==1?'Lantai 1':denahMode=='mezz'?'Mezzanine':'Lantai 2';
+ denahRender();denahRefreshRoomPick();let nama=f==1?'Lantai 1':denahMode=='mezz'?'Mezzanine':'Lantai 2';
  denahMsg('Menampilkan denah '+nama+' ('+denahModeLabel(denahMode)+'). Elemen baru masuk ke lantai ini; tampilan 3D sinkron dengan pilihan estimasi.')}
 function denahSetTool(t){denahTool=t;document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('denActive',b.dataset.tool==t));
  denahShowGroup(['dinding','pondasi','pintu','jendela','kolom','ruangan','perabot'].includes(t)?t:'info');
@@ -692,7 +705,10 @@ function denahSegDist(p,el){let dx=el.x2-el.x1,dy=el.y2-el.y1,len2=dx*dx+dy*dy||
 function denahDown(e){e.preventDefault();let svg=$('denahSvg');try{svg.setPointerCapture(e.pointerId)}catch(err){}
  let raw=denahPt(e),p={x:dSnap(raw.x),y:dSnap(raw.y)};
  if(denahTool=='hapus'){let i=denahHit(raw);if(i>=0){denahPushUndo();denahEls.splice(i,1);denahSel=-1;denahAfter('Elemen dihapus.')}else denahMsg('Tidak ada elemen di titik itu.');return}
- if(denahTool=='pilih'){denahSel=denahHit(raw);if(denahSel>=0){denahFillParams(denahEls[denahSel]);denahMsg('Terpilih: '+denahElLabel(denahEls[denahSel]))}denahDrag=denahSel>=0?{mode:'move',start:raw,orig:JSON.parse(JSON.stringify(denahEls[denahSel])),moved:false}:null;denahRender();return}
+ if(denahTool=='pilih'){let selEl=denahEls[denahSel];
+  if(selEl&&selEl.type=='room'&&(selEl.floor||1)==denahFloor&&Math.hypot(raw.x-(selEl.x+selEl.w),raw.y-(selEl.y+selEl.h))<0.5){
+   denahDrag={mode:'resizeRoom',start:raw,orig:JSON.parse(JSON.stringify(selEl)),moved:false};denahRender();return}
+  denahSel=denahHit(raw);if(denahSel>=0){denahFillParams(denahEls[denahSel]);denahMsg('Terpilih: '+denahElLabel(denahEls[denahSel]))}denahDrag=denahSel>=0?{mode:'move',start:raw,orig:JSON.parse(JSON.stringify(denahEls[denahSel])),moved:false}:null;denahRender();return}
  if(denahTool=='pintu'||denahTool=='jendela'){denahPushUndo();
   if(denahTool=='pintu')denahEls.push({type:'door',floor:denahFloor,z:(denahFloor-1)*DENAH_FH,x:p.x,y:p.y,w:parseFloat($('denDoorW').value)||0.9,h:parseFloat($('denDoorH').value)||2.1,ang:0});
   else denahEls.push({type:'window',floor:denahFloor,z:(denahFloor-1)*DENAH_FH,x:p.x,y:p.y,w:parseFloat($('denWinW').value)||1.2,h:parseFloat($('denWinH').value)||1.2,sill:parseFloat($('denWinSill').value)||0,ang:0});
@@ -713,6 +729,10 @@ function denahDown(e){e.preventDefault();let svg=$('denahSvg');try{svg.setPointe
  denahDrag={mode:'draw',tool:denahTool,start:p,cur:p};
 }
 function denahMove(e){if(!denahDrag)return;e.preventDefault();let raw=denahPt(e);
+ if(denahDrag.mode=='resizeRoom'&&denahSel>=0){let el=denahEls[denahSel],o=denahDrag.orig;
+  if(!denahDrag.moved){denahPushUndo();denahDrag.moved=true}
+  el.w=Math.max(0.5,Math.round(dSnap(o.w+(raw.x-denahDrag.start.x))*100)/100);el.h=Math.max(0.5,Math.round(dSnap(o.h+(raw.y-denahDrag.start.y))*100)/100);
+  denahFillParams(el);denahRender();return}
  if(denahDrag.mode=='move'&&denahSel>=0){let dx=dSnap(raw.x-denahDrag.start.x),dy=dSnap(raw.y-denahDrag.start.y);
   if((dx||dy)&&!denahDrag.moved){denahPushUndo();denahDrag.moved=true}
   let el=denahEls[denahSel],o=denahDrag.orig;
@@ -725,6 +745,7 @@ function denahMove(e){if(!denahDrag)return;e.preventDefault();let raw=denahPt(e)
 }
 function denahUp(e){if(!denahDrag)return;let d=denahDrag;denahDrag=null;
  if(d.mode=='move'){if(d.moved)denahAfter('Elemen digeser.');else denahRender();return}
+ if(d.mode=='resizeRoom'){if(d.moved){let el=denahEls[denahSel];denahAfter('Ukuran ruangan diubah: '+(el?denahElLabel(el):''))}else denahRender();return}
  let a=d.start,b=d.cur;
  if(Math.hypot(b.x-a.x,b.y-a.y)<0.2){denahRender();denahMsg('Seret lebih panjang untuk menggambar.');return}
  denahPushUndo();
@@ -736,7 +757,7 @@ function denahUp(e){if(!denahDrag)return;let d=denahDrag;denahDrag=null;
  denahSel=d.tool=='ruangan'?0:denahEls.length-1;
  denahAfter('Elemen ditambahkan. Undo tersedia bila keliru.');
 }
-function denahAfter(msg){denahSave(true);denahRender();denahStats();if(msg)denahMsg(msg)}
+function denahAfter(msg){denahSave(true);denahRender();denahStats();denahRefreshRoomPick();if(msg)denahMsg(msg)}
 function denahUndoFn(){if(!denahUndo.length){denahMsg('Tidak ada yang bisa di-undo.');return}
  denahRedo.push(JSON.stringify(denahEls));denahEls=JSON.parse(denahUndo.pop());denahSel=-1;denahAfter('Undo selesai.')}
 function denahRedoFn(){if(!denahRedo.length){denahMsg('Tidak ada yang bisa di-redo.');return}
@@ -746,7 +767,18 @@ function denahDeleteSel(){if(denahSel<0||denahSel>=denahEls.length){denahMsg('Pi
 function denahRotateSel(){let el=denahEls[denahSel];
  if(!el||(el.type!='door'&&el.type!='window'&&el.type!='furn')){denahMsg('Pilih pintu/jendela/perabot dulu, lalu putar.');return}
  denahPushUndo();el.ang=((el.ang||0)+90)%(el.type=='furn'?360:180);denahAfter('Diputar 90°.')}
-function denahClear(){denahPushUndo();denahEls=[];denahSel=-1;denahAfter('Denah dikosongkan. Undo untuk mengembalikan.')}
+function denahClear(){if(denahEls.length&&!confirm('Hapus seluruh model denah (semua lantai, ruangan, dinding, perabot) untuk membuat model sendiri dari kosong? Undo masih bisa mengembalikan.'))return;
+ denahPushUndo();denahEls=[];denahSel=-1;denahFloor=1;denahSetFloor(1);denahSetTool('dinding');
+ denahAfter('Model dihapus, denah kosong dan tersimpan kosong di perangkat ini. Gambar dinding dulu, lalu ruangan, pintu, jendela, perabot. Undo untuk mengembalikan model lama.')}
+function denahPickRoom(v){if(v===''||v==null)return;let i=+v,el=denahEls[i];if(!el||el.type!='room')return;
+ denahSetTool('pilih');denahSel=i;denahFillParams(el);denahRender();
+ denahMsg('Mengedit ruangan: '+denahElLabel(el)+'. Ubah nama, posisi X/Y, panjang, lebar di panel Parameter, lalu tekan Terapkan. Seret ruangan untuk pindah, seret lingkaran oranye di sudut kanan bawah untuk ubah ukuran.')}
+function denahRefreshRoomPick(){let sel=$('denRoomPick');if(!sel)return;
+ let rooms=denahEls.map((e,i)=>({e,i})).filter(o=>o.e.type=='room'&&(o.e.floor||1)==denahFloor);
+ let sig=denahFloor+':'+rooms.map(o=>o.i+o.e.name+o.e.w+'x'+o.e.h).join('|');
+ if(sel.dataset.sig==sig)return;sel.dataset.sig=sig;
+ sel.innerHTML='<option value="">— pilih ruangan di lantai ini —</option>'+rooms.map(o=>`<option value="${o.i}">${denahEsc(o.e.name)} — ${dFmt(o.e.w)} × ${dFmt(o.e.h)} m</option>`).join('');
+ if(denahSel>=0&&denahEls[denahSel]&&denahEls[denahSel].type=='room')sel.value=String(denahSel)}
 function denahMigrateStairAccess(){ // contoh lama: ruang tangga lantai 2 belum punya pintu
  let rooms=denahEls.filter(e=>e.type=='room').map(e=>e.name);
  if(!rooms.includes('Kamar Utama')||!rooms.includes('Balkon'))return;
@@ -758,7 +790,7 @@ function denahPresetLoad(){denahPushUndo();denahEls=denahPreset();denahSel=-1;de
 function denahElSVG(el,i,forExport){let sel=i==denahSel&&!forExport,sc=sel?'#e07a2f':null;
  if(el.type=='room'){let fs=Math.max(0.16,Math.min(0.34,(el.w-0.24)/Math.max(el.name.length*0.62,1),el.h*0.2));
   let sub=el.w<2?`${dFmt(el.w)}×${dFmt(el.h)} m`:`${dFmt(el.w)} × ${dFmt(el.h)} m · ${dFmt(el.w*el.h)} m²`,fs2=Math.max(0.11,Math.min(0.27,(el.w-0.24)/Math.max(sub.length*0.55,1)));
-  return `<g><rect x="${el.x}" y="${el.y}" width="${el.w}" height="${el.h}" fill="${sel?'#fdeeda':'#eef7f7'}" stroke="${sc||'#9fc6c9'}" stroke-width="0.03"/><text x="${el.x+el.w/2}" y="${el.y+el.h/2-fs*0.25}" font-size="${fs}" font-weight="700" fill="#0b3d5c" text-anchor="middle" font-family="system-ui,Arial">${denahEsc(el.name)}</text><text x="${el.x+el.w/2}" y="${el.y+el.h/2+fs2*1.25}" font-size="${fs2}" fill="#5b6b78" text-anchor="middle" font-family="system-ui,Arial">${sub}</text></g>`}
+  return `<g><rect x="${el.x}" y="${el.y}" width="${el.w}" height="${el.h}" fill="${sel?'#fdeeda':'#eef7f7'}" stroke="${sc||'#9fc6c9'}" stroke-width="${sel?0.07:0.03}"/><text x="${el.x+el.w/2}" y="${el.y+el.h/2-fs*0.25}" font-size="${fs}" font-weight="700" fill="#0b3d5c" text-anchor="middle" font-family="system-ui,Arial">${denahEsc(el.name)}</text><text x="${el.x+el.w/2}" y="${el.y+el.h/2+fs2*1.25}" font-size="${fs2}" fill="#5b6b78" text-anchor="middle" font-family="system-ui,Arial">${sub}</text>${sel&&!forExport?`<circle cx="${el.x+el.w}" cy="${el.y+el.h}" r="0.22" fill="#e07a2f" stroke="#fff" stroke-width="0.05"/><text x="${el.x+el.w}" y="${el.y+el.h+0.09}" font-size="0.26" font-weight="700" fill="#fff" text-anchor="middle" font-family="system-ui,Arial">⤡</text>`:''}</g>`}
  if(el.type=='stair'){let steps=18,sh=el.h/steps,g='';
   for(let i=0;i<=steps;i++)g+=`<line x1="${el.x+0.15}" y1="${el.y+i*sh}" x2="${el.x+el.w-0.15}" y2="${el.y+i*sh}" stroke="${sc||'#7a5c2e'}" stroke-width="0.03"/>`;
   let ax=el.x+el.w/2,ay0=el.y+0.35,ay1=el.y+el.h-0.35,up=(el.dir||1)>0;
@@ -1077,7 +1109,7 @@ function denahFillParams(el){if(!el)return;denahElDef(el);
  else if(el.type=='door'){denahShowGroup('pintu');set('denDoorW',el.w);set('denDoorH',el.h)}
  else if(el.type=='window'){denahShowGroup('jendela');set('denWinW',el.w);set('denWinH',el.h);set('denWinSill',el.sill)}
  else if(el.type=='column'){denahShowGroup('kolom');set('denColS',el.s);set('denColH',el.h)}
- else if(el.type=='room'){denahShowGroup('ruangan');set('denRoomName',el.name)}
+ else if(el.type=='room'){denahShowGroup('ruangan');set('denRoomName',el.name);set('denRoomX',el.x);set('denRoomY',el.y);set('denRoomW',el.w);set('denRoomH',el.h);denahRefreshRoomPick();let rp=$('denRoomPick');if(rp)rp.value=String(denahEls.indexOf(el))}
  else if(el.type=='furn'){denahShowGroup('perabot');set('denFurnKind',el.kind);set('denFurnW',el.w);set('denFurnD',el.d);set('denFurnH',el.h)}
  else denahShowGroup('info')}
 function denahApplyParams(){let el=denahEls[denahSel];
@@ -1091,7 +1123,7 @@ function denahApplyParams(){let el=denahEls[denahSel];
  else if(el.type=='door'){el.w=gv('denDoorW',el.w);el.h=gv('denDoorH',el.h)}
  else if(el.type=='window'){el.w=gv('denWinW',el.w);el.h=gv('denWinH',el.h);el.sill=gv('denWinSill',el.sill)}
  else if(el.type=='column'){el.s=gv('denColS',el.s);el.h=gv('denColH',el.h)}
- else if(el.type=='room'){el.name=($('denRoomName').value||el.name).trim()||el.name}
+ else if(el.type=='room'){el.name=($('denRoomName').value||el.name).trim()||el.name;el.x=Math.max(0,gv('denRoomX',el.x));el.y=Math.max(0,gv('denRoomY',el.y));el.w=Math.max(0.5,gv('denRoomW',el.w));el.h=Math.max(0.5,gv('denRoomH',el.h))}
  else if(el.type=='furn'){el.kind=$('denFurnKind').value;el.w=gv('denFurnW',el.w);el.d=gv('denFurnD',el.d);el.h=gv('denFurnH',el.h)}
  denahAfter('Parameter diterapkan ke elemen terpilih, tampilan 3D dan volume diperbarui.')}
 function denahFurnKindChange(){let c=DENAH_FURN[$('denFurnKind').value];if(!c)return;
@@ -1347,6 +1379,15 @@ function denahSelfTest(){let out=[];
   out.push('sinkron1lt:maxZ'+maxZ('1').toFixed(2)+' luas'+denahVolumes(denahPreset(),10,8,Object.assign({},baseOpts,{mode:'1'})).floorArea);
   out.push('sinkron2lt:maxZ'+maxZ('2').toFixed(2)+' luas'+Math.round(denahVolumes(denahPreset(),10,8,Object.assign({},baseOpts,{mode:'2'})).floorArea));
   out.push('sinkronMezz:maxZ'+maxZ('mezz').toFixed(2)+' luas'+denahVolumes(denahPreset(),10,8,Object.assign({},baseOpts,{mode:'mezz',mezzPct:50})).floorArea);
+  denahEls=denahPreset();denahFloor=1;denahSetFloor(1);
+  let rIdx=denahEls.findIndex(e=>e.type=='room'&&e.floor==1);denahPickRoom(String(rIdx));
+  $('denRoomName').value='Ruang Edit Uji';$('denRoomX').value=0.25;$('denRoomY').value=0.25;$('denRoomW').value=3.5;$('denRoomH').value=2.75;
+  denahApplyParams();let rEd=denahEls[rIdx];
+  out.push('editRuanganBawaan:'+(rEd.name=='Ruang Edit Uji'&&rEd.w==3.5&&rEd.h==2.75&&rEd.x==0.25));
+  denahSetTool('pilih');fire('pointerdown',rEd.x+rEd.w,rEd.y+rEd.h);fire('pointermove',rEd.x+rEd.w+0.5,rEd.y+rEd.h+0.5);fire('pointerup',rEd.x+rEd.w+0.5,rEd.y+rEd.h+0.5);
+  out.push('resizeSudutRuangan:'+(denahEls[rIdx].w==4&&denahEls[rIdx].h==3.25));
+  denahEls=[];denahSave(true);let savedEmpty=JSON.parse(localStorage.getItem(DENAH_KEY)||'{}');
+  out.push('hapusModelTersimpanKosong:'+(Array.isArray(savedEmpty.els)&&savedEmpty.els.length==0));
   denahCam.mode='orbit';denahSyncMode(false);denahAfter('Uji selesai, contoh denah dimuat sebagai '+denahModeLabel(denahModeNow())+'.');
  }catch(err){out.push('ERROR:'+err.message)}
  let d=document.createElement('div');d.id='ujiDenahHasil';d.textContent='UJI-DENAH '+out.join(' | ');
