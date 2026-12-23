@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Portal Jago Tukang — Terlengkap & Presisi</title><!-- portal v12 estimasi sinkron denah 3D 2026-12-23 --><style>
+<title>Portal Jago Tukang — Terlengkap & Presisi</title><!-- portal v13 urutan denah-rab-material 2026-12-23 --><style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f4f6f8;color:#17212b}
 header{background:linear-gradient(135deg,#0b3d5c,#0e7c86);color:#fff;padding:20px}header h1{margin:0 0 4px;font-size:26px}header p{margin:0;opacity:.94;line-height:1.45;font-size:15px}
 .modulNav{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:1180px;margin:14px auto 0;padding:0 14px}
@@ -9,6 +9,13 @@ header{background:linear-gradient(135deg,#0b3d5c,#0e7c86);color:#fff;padding:20p
 @media(min-width:760px){.modulNav{grid-template-columns:repeat(3,1fr)}}
 .chipNav{max-width:1180px;margin:12px auto 0;padding:0 14px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:13px;color:#5b6b78}
 .chipNav a{background:#fff;border:1px solid #cbd5dd;border-radius:999px;padding:7px 12px;color:#0b3d5c;text-decoration:none;font-weight:650}
+.grupNav{max-width:1180px;margin:14px auto 0;padding:0 14px;display:grid;gap:12px}
+.grupNavBox{background:#fff;border:1px solid #d7e1e8;border-radius:14px;padding:12px 14px}
+.grupNavBox h2{font-size:16px;margin:0 0 8px}.grupNavBox p{margin:0 0 9px;color:#5b6b78;font-size:13px;line-height:1.45}
+.grupLinks{display:flex;flex-wrap:wrap;gap:7px}.grupLinks a{background:#eef7f7;border:1px solid #bcd8d8;border-radius:999px;padding:8px 12px;color:#0b3d5c;text-decoration:none;font-weight:700;font-size:13.5px}
+.grupLinks a.utama{background:#0e7c86;color:#fff;border-color:#0e7c86;font-size:15px;padding:11px 16px}
+.grupJudul{grid-column:1/-1;background:#0b3d5c;color:#fff;border-radius:14px;padding:14px 18px;scroll-margin-top:14px}
+.grupJudul h2{color:#fff;margin:0 0 3px;font-size:20px}.grupJudul p{margin:0;opacity:.92;font-size:13.5px;line-height:1.5}
 #gridLoading{background:#fff;border-radius:14px;padding:18px;color:#0b3d5c;font-weight:700}
 main{max-width:1180px;margin:auto;padding:14px 18px 18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:16px}
 section{background:#fff;border-radius:16px;padding:18px;box-shadow:0 3px 14px #0001;scroll-margin-top:14px}h2{margin:0 0 6px;color:#0b3d5c;font-size:21px}.sub{color:#5b6b78;font-size:13px;margin-bottom:12px;line-height:1.5}
@@ -43,16 +50,14 @@ section#gambar{grid-column:1/-1}
 .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}.kpi div{background:#fff;padding:16px;border-radius:14px;box-shadow:0 3px 14px #0001}.kpi b{font-size:24px;color:#0e7c86;display:block}
 footer{padding:26px;text-align:center;color:#5b6b78;line-height:1.6}@media print{nav,button{display:none}body{background:#fff}section{box-shadow:none;break-inside:avoid}}
 </style></head><body>
-<header><h1>Portal Jago Tukang</h1><p>25 modul perencanaan &amp; konstruksi. Ketuk modul di bawah untuk langsung membuka — denah 2D/3D, RAB, sampai kalkulator SNI.</p></header>
-<nav class="modulNav" aria-label="Modul utama">
-<a class="modulBtn" href="#estimasi"><b>Estimasi Harga Rumah</b><span>1 lantai, 2 lantai, mezzanine: jasa+material atau jasa saja</span></a>
-<a class="modulBtn" href="#gambar"><b>Denah 2D &amp; 3D</b><span id="gambarNavSub">Mengikuti pilihan estimasi: 1 lantai, 2 lantai, atau mezzanine</span></a>
-<a class="modulBtn" href="#rab"><b>RAB &amp; RAP</b><span>Anggaran editable, overhead, PPN, ekspor CSV</span></a>
-<a class="modulBtn" href="#balokSni"><b>Balok SNI</b><span>SNI 2847: aman/boros + saran tulangan hemat</span></a>
-<a class="modulBtn" href="#telapakSni"><b>Pondasi Telapak</b><span>Daya dukung tanah, geser pons, saran ukuran</span></a>
-<a class="modulBtn" href="#borepileSni"><b>Borepile</b><span>SNI 8460: daya dukung tiang dari N-SPT / cu</span></a>
+<header><h1>Portal Jago Tukang</h1><p>Urutannya sederhana: <b>1) gambar denah &amp; lihat 2D/3D</b>, <b>2) lihat estimasi gambaran RAB</b>, lalu <b>3) perhitungan kebutuhan material</b>, <b>4) struktur SNI</b>, dan <b>5) jadwal &amp; laporan proyek</b>. Semua 25 modul tetap ada.</p></header>
+<nav class="grupNav" aria-label="Kelompok modul portal">
+<div class="grupNavBox"><h2>1. Denah &amp; Tampilan Rumah</h2><p>Mulai dari sini: pilih jenis rumah, gambar denah, isi perabot, lihat tampilan 2D dan 3D, atau jalan di dalam rumah.</p><div class="grupLinks"><a class="utama" href="#gambar">Denah 2D &amp; 3D + Perabot + Jalan di Dalam Rumah</a></div></div>
+<div class="grupNavBox"><h2>2. Estimasi Biaya — Gambaran RAB</h2><p>Sesudah denah, lihat gambaran biayanya: estimasi cepat per m², rincian RAB/RAP, dan analisa harga satuan.</p><div class="grupLinks"><a class="utama" href="#estimasi">Estimasi Harga Rumah</a><a href="#rab">RAB &amp; RAP</a><a href="#ahsp">AHSP / Analisa Harga Satuan</a></div></div>
+<div class="grupNavBox"><h2>3. Perhitungan Kebutuhan Material</h2><p>Hitung kebutuhan bahan per pekerjaan: profil baja, beton, kayu, atap, pondasi, dinding, lantai, cat, plumbing, listrik, dan pecah volume.</p><div class="grupLinks"><a href="#baja">Profil Baja</a><a href="#beton">Beton &amp; Tulangan</a><a href="#kayu">Kayu &amp; Kusen</a><a href="#atap">Atap &amp; Rangka</a><a href="#pondasi">Pondasi &amp; Galian</a><a href="#dinding">Dinding &amp; Plester</a><a href="#lantai">Lantai &amp; Keramik</a><a href="#cat">Cat &amp; Finishing</a><a href="#plumbing">Plumbing &amp; Sanitasi</a><a href="#listrik">Listrik &amp; Penerangan</a><a href="#volume">Pecah Volume</a></div></div>
+<div class="grupNavBox"><h2>4. Perhitungan Struktur SNI</h2><p>Cek awal kekuatan: struktur umum, balok, kolom, pondasi telapak, borepile, dan gempa.</p><div class="grupLinks"><a href="#struktur">Kalkulator Struktur</a><a href="#balokSni">Balok SNI</a><a href="#kolomSni">Kolom SNI</a><a href="#telapakSni">Pondasi Telapak</a><a href="#borepileSni">Borepile</a><a href="#gempaSni">Gempa SNI</a></div></div>
+<div class="grupNavBox"><h2>5. Jadwal &amp; Laporan Proyek</h2><p>Untuk pelaksanaan: jadwal/Gantt, Kurva S, laporan harian, dan CCO/addendum.</p><div class="grupLinks"><a href="#jadwal">Jadwal &amp; Gantt</a><a href="#kurva">Kurva S &amp; EVM</a><a href="#laporan">Laporan Harian</a><a href="#cco">CCO / Addendum</a></div></div>
 </nav>
-<div class="chipNav"><span>Modul lain:</span><a href="#baja">Profil Baja</a><a href="#beton">Beton</a><a href="#kayu">Kayu</a><a href="#atap">Atap</a><a href="#pondasi">Pondasi &amp; Galian</a><a href="#dinding">Dinding</a><a href="#lantai">Lantai</a><a href="#cat">Cat</a><a href="#plumbing">Plumbing</a><a href="#listrik">Listrik</a><a href="#ahsp">AHSP</a><a href="#volume">Pecah Volume</a><a href="#jadwal">Jadwal</a><a href="#kurva">Kurva S</a><a href="#laporan">Laporan Harian</a><a href="#cco">CCO</a><a href="#struktur">Struktur</a><a href="#kolomSni">Kolom SNI</a><a href="#gempaSni">Gempa SNI</a></div>
 <main>
 <div class="grid" id="grid"><p id="gridLoading">Memuat 25 modul… bila modul tidak tampil, muat ulang halaman ini.</p></div>
 <p class="warn"><b>Ketepatan:</b> geometri dan mekanika dihitung langsung dari input. Harga, koefisien AHSP, mutu material, beban, dan aturan daerah wajib diverifikasi terhadap sumber proyek terbaru. Struktur adalah estimasi awal, bukan pengganti perencana ahli, penyelidikan tanah, dan gambar kerja resmi.</p>
@@ -68,12 +73,11 @@ const S=(id,l,o)=>`<label>${l}</label><select id="${id}" onchange="calc()">${o.m
 const R=(a,b)=>`<div class="row"><div>${a}</div><div>${b}</div></div>`;
 
 // 0 ESTIMASI HARGA RUMAH
-sec('estimasi','Estimasi Harga Pembangunan Rumah','Dari ukuran bangunan di denah (panjang × lebar). Pilih 1 lantai, 2 lantai, atau mezzanine, lalu jasa+material atau jasa saja. Harga mulai Jago Tukang, editable; hasil estimasi awal, bukan penawaran final — spesifikasi, lokasi, dan kondisi lahan menentukan harga akhir.',
-`<label>Jenis rumah (denah & 3D mengikuti pilihan ini)</label><select id="estJenis" onchange="calc();denahSyncMode(true)"><option value="1">1 lantai</option><option value="2">2 lantai</option><option value="mezz">Mezzanine</option></select>`+
+sec('estimasi','Estimasi Harga Pembangunan Rumah — Gambaran RAB','Gambaran biaya dari ukuran bangunan di denah di atas (panjang × lebar) dan jenis rumah yang dipilih di bagian denah. Pilih jasa+material atau jasa saja. Harga mulai Jago Tukang, editable; hasil estimasi awal, bukan penawaran final — spesifikasi, lokasi, dan kondisi lahan menentukan harga akhir.',
 S('estSkema','Skema harga',[['jm','Jasa + material'],['jasa','Jasa saja']])+
 R(`<label>Luas mezzanine dari lantai dasar (%)</label><input id="estMezz" type="number" step="any" value="50" oninput="calc();denahSyncMode(false)">`,I('estJasaPersen','Porsi jasa dari harga jasa+material (%, editable)',35))+
 R(I('estHarga1','Harga mulai 1 lantai jasa+material (Rp/m²)',3800000),I('estHarga2','Harga mulai 2 lantai jasa+material (Rp/m²)',5500000))+
-'<p class="sub">Ukuran mengikuti Panjang/Lebar bangunan pada modul Denah di bawah, dan tampilan denah 2D/3D langsung mengikuti pilihan jenis rumah ini. Mezzanine dihitung lantai dasar penuh + luas mezzanine. Jasa saja memakai porsi jasa editable di atas (asumsi awal, sesuaikan kesepakatan). Hubungi WhatsApp 0812-1034-7751 untuk penawaran pasti setelah survei & spesifikasi.</p>');
+'<p class="sub">Ukuran dan jenis rumah mengikuti pilihan pada bagian Denah &amp; Tampilan Rumah di atas. Mezzanine dihitung lantai dasar penuh + luas mezzanine. Jasa saja memakai porsi jasa editable di atas (asumsi awal, sesuaikan kesepakatan). Hubungi WhatsApp 0812-1034-7751 untuk penawaran pasti setelah survei & spesifikasi.</p>');
 // 1 BAJA
 sec('baja','Profil Baja','WF/I, UNP, siku, hollow, pipa. Properti dari geometri penampang; berat = luas × 0,785 kg/m per cm².',
 S('bajaT','Jenis profil',[['wf','WF / I-Beam'],['unp','UNP / Channel'],['siku','Siku sama kaki'],['hollow','Hollow persegi'],['pipa','Pipa bulat']])+
@@ -151,8 +155,8 @@ R(I('lapTukang','Tukang',8),I('lapPekerja','Pekerja',6))+`<label>Material masuk<
 sec('cco','CCO / Addendum','Pekerjaan tambah, kurang, nilai kontrak baru, persentase perubahan.',
 R(I('ccoAwal','Nilai kontrak awal (Rp)',1000000000),I('ccoTambah','Pekerjaan tambah (Rp)',75000000))+R(I('ccoKurang','Pekerjaan kurang (Rp)',25000000),I('ccoPPN','PPN (%)',11)));
 // 18 GAMBAR + STRUKTUR
-sec('gambar','Gambar Kerja Denah — Editor 2D, Perabot & Jalan 3D','Tampilan mengikuti pilihan Estimasi Harga Rumah: 1 lantai, 2 lantai, atau mezzanine. Contoh denah di grid meter langsung jadi tampilan 3D yang sama. Isi perabot lalu geser posisinya di denah, putar 90°, ubah ukurannya — perabot tampil di 3D. Tekan "Jalan di dalam rumah" untuk masuk dan berjalan di dalam rumah 3D (seret untuk menoleh, tombol panah untuk melangkah, naik/turun lantai). Dinding, pondasi, pintu, jendela, kolom, tangga, atap, lantai semua berdimensi dan volume materialnya terhitung.',
-R(I('gamP','Panjang bangunan (m)',10),I('gamL','Lebar bangunan (m)',8))+I('gamTebal','Tebal dinding baru (m)',0.15)+'<div id="denahEditor"></div>');
+sec('gambar','Denah & Tampilan 2D/3D — Editor Denah, Perabot & Jalan di Dalam Rumah','Pilih jenis rumah di sini: 1 lantai, 2 lantai, atau mezzanine. Denah, tampilan 3D, dan estimasi gambaran RAB di bawah mengikuti pilihan ini. Contoh denah di grid meter langsung jadi tampilan 3D yang sama. Isi perabot lalu geser posisinya di denah, putar 90°, ubah ukurannya — perabot tampil di 3D. Tekan "Jalan di dalam rumah" untuk masuk dan berjalan di dalam rumah 3D (seret untuk menoleh, tombol panah untuk melangkah, naik/turun lantai). Dinding, pondasi, pintu, jendela, kolom, tangga, atap, lantai semua berdimensi dan volume materialnya terhitung.',
+`<label>Jenis rumah</label><select id="estJenis" onchange="calc();denahSyncMode(true)"><option value="1">1 lantai</option><option value="2">2 lantai</option><option value="mezz">Mezzanine</option></select>`+R(I('gamP','Panjang bangunan (m)',10),I('gamL','Lebar bangunan (m)',8))+I('gamTebal','Tebal dinding baru (m)',0.15)+'<div id="denahEditor"></div>');
 sec('struktur','Kalkulator Struktur','Balok baja/beton, momen, geser, tegangan, lendutan, kolom. Estimasi awal.',
 R(I('strBentang','Bentang balok (m)',6),I('strBeban','Beban merata (kN/m)',12))+R(I('strE','Modulus E (GPa)',200),I('strI','Momen inersia I (cm⁴)',2000))+
 R(I('strS','Modulus penampang S (cm³)',200),I('strFy','Kuat leleh fy (MPa)',250))+R(I('kolBeban','Beban aksial kolom (kN)',500),I('kolLuas','Luas penampang kolom (cm²)',100))+
@@ -197,6 +201,23 @@ R(I('gmCd','Faktor amplifikasi Cd (SRPMK=5,5)',5.5),I('gmHn','Tinggi bangunan hn
 R(I('gmW','Berat seismik efektif W (kN)',3000),I('gmTL','Periode transisi TL (detik)',12))+
 S('gmSistem','Sistem struktur (Ct, x)',[['beton','Rangka beton pemikul momen (0,0466; 0,9)'],['baja','Rangka baja pemikul momen (0,0724; 0,8)'],['lain','Sistem lain (0,0488; 0,75)']])+
 R(I('gmDeltaXe','Simpangan elastis antar tingkat (mm)',8),I('gmHsx','Tinggi tingkat hsx (mm)',3500)));
+
+// v13: susun ulang urutan tampil — denah di atas, estimasi RAB, material, struktur, jadwal. Fungsi/rumus tidak berubah.
+(function susunPortal(){
+ const grup=[
+  ['grup-denah','1. Denah & Tampilan Rumah','Gambar denah, isi perabot, lihat 2D dan 3D, jalan di dalam rumah. Mulai dari sini.',['gambar']],
+  ['grup-rab','2. Estimasi Biaya — Gambaran RAB','Gambaran biaya dari denah di atas, rincian RAB/RAP, dan analisa harga satuan.',['estimasi','rab','ahsp']],
+  ['grup-material','3. Perhitungan Kebutuhan Material','Kebutuhan bahan per pekerjaan: baja, beton, kayu, atap, pondasi, dinding, lantai, cat, plumbing, listrik, volume.',['baja','beton','kayu','atap','pondasi','dinding','lantai','cat','plumbing','listrik','volume']],
+  ['grup-struktur','4. Perhitungan Struktur SNI','Cek awal kekuatan struktur dan pondasi menurut SNI.',['struktur','balokSni','kolomSni','telapakSni','borepileSni','gempaSni']],
+  ['grup-jadwal','5. Jadwal & Laporan Proyek','Jadwal pelaksanaan, Kurva S, laporan harian, dan perubahan pekerjaan.',['jadwal','kurva','laporan','cco']]
+ ];
+ const grid=$('grid');
+ grup.forEach(g=>{
+  const h=document.createElement('div');h.className='grupJudul';h.id=g[0];
+  h.innerHTML='<h2>'+g[1]+'</h2><p>'+g[2]+'</p>';grid.appendChild(h);
+  g[3].forEach(id=>{const el=$(id);if(el)grid.appendChild(el)});
+ });
+})();
 
 let rabRows=[['Pondasi batu kali',24,'m³',950000],['Beton sloof',3.6,'m³',1450000],['Dinding bata merah',180,'m²',185000],['Atap genteng',95,'m²',275000],['Keramik lantai',80,'m²',240000]];
 function renderRab(){$('rabTable').innerHTML='<tr><th>Pekerjaan</th><th>Vol</th><th>Sat</th><th>Harga</th><th>Jumlah</th></tr>'+rabRows.map((r,i)=>`<tr><td><input value="${r[0]}" oninput="rabRows[${i}][0]=this.value;calc()"></td><td><input type="number" value="${r[1]}" oninput="rabRows[${i}][1]=+this.value;calc()"></td><td><input value="${r[2]}" oninput="rabRows[${i}][2]=this.value"></td><td><input type="number" value="${r[3]}" oninput="rabRows[${i}][3]=+this.value;calc()"></td><td>${rp(r[1]*r[3])}</td></tr>`).join('')}
@@ -320,16 +341,15 @@ function denahSyncMode(announce){denahMode=denahModeNow();
  if(denahMode=='1')denahFloor=1;
  if(typeof denahCam!='undefined'&&denahMode=='1')denahCam.walk.floor=1;
  let label=denahModeLabel(denahMode);
- let nav=$('gambarNavSub');if(nav)nav.textContent='Tampilan sekarang: '+label+' — mengikuti pilihan estimasi';
- let sub=$('gambarSub');if(sub)sub.textContent='Tampilan sekarang '+label+', mengikuti pilihan Estimasi Harga Rumah di atas. Denah editable di grid meter, perabot bisa digeser, dan mode jalan mengikuti lantai yang tampil. Ganti jenis rumah pada modul Estimasi untuk mengubah tampilan 1 lantai / 2 lantai / mezzanine.';
- let note=$('denahModeNote');if(note)note.textContent='Jenis rumah: '+label+'. Denah 2D, 3D, statistik, dan mode jalan sinkron dengan pilihan estimasi.';
+  let sub=$('gambarSub');if(sub)sub.textContent='Tampilan sekarang '+label+'. Ganti Jenis rumah di bagian ini untuk mengubah tampilan 1 lantai / 2 lantai / mezzanine; denah editable di grid meter, perabot bisa digeser, mode jalan mengikuti lantai yang tampil, dan estimasi gambaran RAB di bawah ikut berubah.';
+ let note=$('denahModeNote');if(note)note.textContent='Jenis rumah: '+label+'. Denah 2D, 3D, statistik, mode jalan, dan estimasi RAB sinkron.';
  document.querySelectorAll('[data-floor]').forEach(b=>{let f=+b.dataset.floor;
   b.style.display=(denahMode=='1'&&f==2)?'none':'';
   b.textContent=f==1?'🏠 Lantai 1':denahMode=='mezz'?'🏠 Mezzanine':'🏠 Lantai 2';
   b.classList.toggle('denActive',f==denahFloor)});
  let wf=$('denWalkFloor2');if(wf){wf.style.display=denahMode=='1'?'none':'';wf.textContent=denahMode=='mezz'?'Naik ke Mezzanine':'Naik ke Lantai 2'}
  if($('denahSvg')){denahRender();denahStats()}
- if(announce)denahMsg('Tampilan denah & 3D sekarang '+label+', sinkron dengan pilihan estimasi. Gambar lantai lain tidak dihapus, hanya disembunyikan bila tidak sesuai jenis rumah.')}
+ if(announce)denahMsg('Tampilan denah & 3D sekarang '+label+', estimasi gambaran RAB ikut berubah. Gambar lantai lain tidak dihapus, hanya disembunyikan bila tidak sesuai jenis rumah.')}
 const DENAH_KEY='portalJagoDenahV4',DENAH_FH=3.2;
 const DENAH_FURN={
  sofa:{label:'Sofa',w:2.0,d:0.85,h:0.85,color:[70,130,160]},
@@ -407,7 +427,7 @@ function initDenah(){
  <div class="denTools" role="tablist" aria-label="Pilih lantai">
   <button type="button" data-floor="1" onclick="denahSetFloor(1)">🏠 Lantai 1</button>
   <button type="button" data-floor="2" onclick="denahSetFloor(2)">🏠 Lantai 2</button>
-  <span class="sub" id="denahModeNote" style="align-self:center">Jenis rumah mengikuti pilihan estimasi.</span>
+  <span class="sub" id="denahModeNote" style="align-self:center">Jenis rumah dipilih di atas.</span>
  </div>
  <div class="denTools" role="toolbar" aria-label="Alat gambar denah">
   ${[['pilih','↖ Pilih/Geser'],['dinding','▬ Dinding'],['pondasi','┄ Pondasi'],['pintu','🚪 Pintu'],['jendela','▦ Jendela'],['kolom','■ Kolom'],['ruangan','▭ Ruangan'],['perabot','🛋 Perabot'],['tangga','🪜 Tangga'],['dimensi','↔ Dimensi'],['hapus','⌫ Hapus']].map(t=>`<button type="button" data-tool="${t[0]}" onclick="denahSetTool('${t[0]}')">${t[1]}</button>`).join('')}
@@ -609,7 +629,7 @@ function denahRotateSel(){let el=denahEls[denahSel];
  if(!el||(el.type!='door'&&el.type!='window'&&el.type!='furn')){denahMsg('Pilih pintu/jendela/perabot dulu, lalu putar.');return}
  denahPushUndo();el.ang=((el.ang||0)+90)%(el.type=='furn'?360:180);denahAfter('Diputar 90°.')}
 function denahClear(){denahPushUndo();denahEls=[];denahSel=-1;denahAfter('Denah dikosongkan. Undo untuk mengembalikan.')}
-function denahPresetLoad(){denahPushUndo();denahEls=denahPreset();denahSel=-1;denahFloor=1;denahSetFloor(1);denahSyncMode(false);denahAfter('Contoh denah dimuat sebagai '+denahModeLabel(denahModeNow())+' mengikuti pilihan estimasi. Geser perabotnya, atau tekan Jalan di dalam rumah.')}
+function denahPresetLoad(){denahPushUndo();denahEls=denahPreset();denahSel=-1;denahFloor=1;denahSetFloor(1);denahSyncMode(false);denahAfter('Contoh denah dimuat sebagai '+denahModeLabel(denahModeNow())+'. Geser perabotnya, atau tekan Jalan di dalam rumah.')}
 function denahElSVG(el,i,forExport){let sel=i==denahSel&&!forExport,sc=sel?'#e07a2f':null;
  if(el.type=='room'){let fs=Math.max(0.16,Math.min(0.34,(el.w-0.24)/Math.max(el.name.length*0.62,1),el.h*0.2));
   let sub=el.w<2?`${dFmt(el.w)}×${dFmt(el.h)} m`:`${dFmt(el.w)} × ${dFmt(el.h)} m · ${dFmt(el.w*el.h)} m²`,fs2=Math.max(0.11,Math.min(0.27,(el.w-0.24)/Math.max(sub.length*0.55,1)));
