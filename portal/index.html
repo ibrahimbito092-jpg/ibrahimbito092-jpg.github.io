@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Portal Jago Tukang — Terlengkap & Presisi</title><!-- portal v13 urutan denah-rab-material 2026-12-23 --><style>
+<title>Portal Jago Tukang — Terlengkap & Presisi</title><!-- portal v14 atap pelana limas sopi-sopi 2026-12-23 --><style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f4f6f8;color:#17212b}
 header{background:linear-gradient(135deg,#0b3d5c,#0e7c86);color:#fff;padding:20px}header h1{margin:0 0 4px;font-size:26px}header p{margin:0;opacity:.94;line-height:1.45;font-size:15px}
 .modulNav{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:1180px;margin:14px auto 0;padding:0 14px}
@@ -95,7 +95,8 @@ sec('kayu','Kayu & Kusen','Volume kayu, berat estimasi, kebutuhan batang, luas k
 R(I('kayuB','Lebar balok (cm)',6),I('kayuT','Tinggi balok (cm)',12))+R(I('kayuP','Panjang per batang (m)',4),I('kayuQty','Jumlah batang',20))+
 R(I('kayuDens','Berat jenis (kg/m³)',700),I('kayuHarga','Harga per m³ (Rp, editable)',0)));
 // 4 ATAP
-sec('atap','Atap & Rangka','Luas miring = luas denah / cos sudut. Genteng, reng, usuk, gording, talang.',
+sec('atap','Atap & Rangka — Pelana / Limas & Sopi-sopi','Luas miring = luas denah / cos sudut. Atap pelana punya isian dinding sopi-sopi 2 segitiga; atap limas tidak. Genteng, reng, usuk, talang.',
+S('atapJenis','Jenis atap',[['pelana','Atap pelana (ada sopi-sopi)'],['limas','Atap limas (tanpa sopi-sopi)']])+
 R(I('atapP','Panjang denah (m)',10),I('atapL','Lebar denah (m)',8))+R(I('atapSudut','Kemiringan (°)',30),I('atapOver','Overstek tiap sisi (m)',0.8))+
 R(I('atapGenteng','Genteng per m² miring',25),I('atapWaste','Waste (%)',7))+R(I('atapRengJ','Jarak reng (m)',0.25),I('atapUsukJ','Jarak usuk (m)',0.6)));
 // 5 PONDASI
@@ -219,7 +220,7 @@ R(I('gmDeltaXe','Simpangan elastis antar tingkat (mm)',8),I('gmHsx','Tinggi ting
  });
 })();
 
-let rabRows=[['Pondasi batu kali',24,'m³',950000],['Beton sloof',3.6,'m³',1450000],['Dinding bata merah',180,'m²',185000],['Atap genteng',95,'m²',275000],['Keramik lantai',80,'m²',240000]];
+let rabRows=[['Pondasi batu kali',24,'m³',950000],['Beton sloof',3.6,'m³',1450000],['Dinding bata merah',180,'m²',185000],['Dinding sopi-sopi atap pelana',12,'m²',185000],['Atap genteng',95,'m²',275000],['Keramik lantai',80,'m²',240000]];
 function renderRab(){$('rabTable').innerHTML='<tr><th>Pekerjaan</th><th>Vol</th><th>Sat</th><th>Harga</th><th>Jumlah</th></tr>'+rabRows.map((r,i)=>`<tr><td><input value="${r[0]}" oninput="rabRows[${i}][0]=this.value;calc()"></td><td><input type="number" value="${r[1]}" oninput="rabRows[${i}][1]=+this.value;calc()"></td><td><input value="${r[2]}" oninput="rabRows[${i}][2]=this.value"></td><td><input type="number" value="${r[3]}" oninput="rabRows[${i}][3]=+this.value;calc()"></td><td>${rp(r[1]*r[3])}</td></tr>`).join('')}
 function addRab(){rabRows.push(['Pekerjaan baru',1,'ls',0]);renderRab();calc()}
 function exportCSV(){let csv='Pekerjaan,Volume,Satuan,Harga,Jumlah\n'+rabRows.map(r=>[r[0],r[1],r[2],r[3],r[1]*r[3]].join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='rab-jago-tukang.csv';a.click()}
@@ -237,10 +238,13 @@ function calc(){
  if(jenis=='1'){luasBangun=luasDasar;tarif=n('estHarga1');rincian=`Luas bangunan 1 lantai = ${f(P,1)} × ${f(L,1)} = ${f(luasBangun,1)} m²`}
  else if(jenis=='2'){luasBangun=luasDasar*2;tarif=n('estHarga2');rincian=`Luas bangunan 2 lantai = 2 × ${f(P,1)} × ${f(L,1)} = ${f(luasBangun,1)} m²`}
  else{let mezz=luasDasar*Math.min(Math.max(n('estMezz'),0),100)/100;luasBangun=luasDasar+mezz;tarif=n('estHarga1');rincian=`Lantai dasar ${f(luasDasar,1)} m² + mezzanine ${f(mezz,1)} m² (${f(n('estMezz'),0)}%) = ${f(luasBangun,1)} m²`}
- let totalJM=luasBangun*tarif,totalJasa=totalJM*n('estJasaPersen')/100;
+ let roofType=($('denRoofType')||{}).value||'pelana',sopiMat=($('denSopiMat')||{}).value||'bata';
+ let sopiArea=(roofType=='pelana'&&sopiMat!='none')?Math.min(P,L)*Math.max(n('denRoofH'),0):0;
+ let sopiCost=sopiArea*n('denSopiHarga');
+ let totalJM=luasBangun*tarif+sopiCost,totalJasa=totalJM*n('estJasaPersen')/100;
  let utama=skema=='jm'?`ESTIMASI JASA + MATERIAL mulai ${rp(totalJM)}`:`ESTIMASI JASA SAJA mulai ${rp(totalJasa)}`;
  let tampilan=jenis=='1'?'1 lantai (lantai 2 & tangga disembunyikan)':jenis=='2'?'2 lantai (kedua lantai ditampilkan)':'mezzanine '+f(Math.min(Math.max(n('estMezz'),0),100),0)+'% (plat mezzanine sebagian + railing ditampilkan)';
- $('estimasiOut').innerText=`${utama}\nTampilan denah & 3D: ${tampilan}\n${rincian}\nTarif jasa+material mulai ${rp(tarif)}/m² luas bangunan\nJasa + material = ${rp(totalJM)}\nJasa saja (${f(n('estJasaPersen'),0)}% editable) = ${rp(totalJasa)}\nMaterial saja (selisih) ≈ ${rp(totalJM-totalJasa)}\nBelum termasuk: tanah, perizinan, pagar, furnitur, dan pekerjaan khusus. Harga final sesudah survei, gambar, dan spesifikasi disepakati.`;}
+ $('estimasiOut').innerText=`${utama}\nTampilan denah & 3D: ${tampilan}\n${rincian}\nTarif jasa+material mulai ${rp(tarif)}/m² luas bangunan\nJasa + material = ${rp(totalJM)}\nAtap ${roofType=='pelana'?'pelana':'limas/datar'}: sopi-sopi ${f(sopiArea,1)} m² × ${rp(n('denSopiHarga'))}/m² = ${rp(sopiCost)} (sudah termasuk total di atas; isi 0 bila tarif m² sudah termasuk sopi-sopi)\nJasa saja (${f(n('estJasaPersen'),0)}% editable) = ${rp(totalJasa)}\nMaterial saja (selisih) ≈ ${rp(totalJM-totalJasa)}\nBelum termasuk: tanah, perizinan, pagar, furnitur, dan pekerjaan khusus. Harga final sesudah survei, gambar, dan spesifikasi disepakati.`;}
  // baja mm -> cm2, cm4
  let H=n('bajaH'),B=n('bajaB'),tw=n('bajaTw'),tf=n('bajaTf'),type=$('bajaT').value,A,Ix;
  if(type=='wf'){A=(2*B*tf+(H-2*tf)*tw)/100;Ix=(B*H**3-(B-tw)*(H-2*tf)**3)/12/10000}
@@ -261,7 +265,8 @@ function calc(){
  $('kayuOut').innerText=`Volume total = ${f(kayuVol,3)} m³\nBerat estimasi = ${f(kayuVol*n('kayuDens'),1)} kg\nNilai material = ${rp(kayuVol*n('kayuHarga'))}\nModulus penampang satu balok S = b·h²/6 = ${f(n('kayuB')*n('kayuT')**2/6,1)} cm³`;
  // atap
  let denah=(n('atapP')+2*n('atapOver'))*(n('atapL')+2*n('atapOver')),miring=denah/Math.cos(n('atapSudut')*PI/180),genteng=miring*n('atapGenteng')*(1+n('atapWaste')/100);
- $('atapOut').innerText=`Luas denah + overstek = ${f(denah)} m²\nLuas miring = ${f(miring)} m²\nGenteng ≈ ${Math.ceil(genteng).toLocaleString('id-ID')} keping\nPanjang reng ≈ ${f(miring/n('atapRengJ'),0)} m, usuk ≈ ${f(miring/n('atapUsukJ'),0)} m\nTinggi bubungan dari tepi ≈ ${f((n('atapL')/2+n('atapOver'))*Math.tan(n('atapSudut')*PI/180))} m`;
+ let sopiH=(n('atapL')/2)*Math.tan(n('atapSudut')*PI/180),sopiLuas=$('atapJenis').value=='pelana'?n('atapL')*sopiH:0;
+ $('atapOut').innerText=`Jenis atap: ${$('atapJenis').value=='pelana'?'pelana':'limas'}\nLuas denah + overstek = ${f(denah)} m²\nLuas miring = ${f(miring)} m²\nGenteng ≈ ${Math.ceil(genteng).toLocaleString('id-ID')} keping\nPanjang reng ≈ ${f(miring/n('atapRengJ'),0)} m, usuk ≈ ${f(miring/n('atapUsukJ'),0)} m\nTinggi bubungan dari plafon ≈ ${f(sopiH)} m\nSopi-sopi: ${sopiLuas>0?`2 segitiga × ½ × ${f(n('atapL'),1)} m × ${f(sopiH)} m = ${f(sopiLuas)} m² isian dinding (masuk material & RAB)`:'tidak ada pada atap limas'}`;
  // pondasi
  let ponVol=(n('ponAtas')+n('ponBawah'))/2*n('ponTinggi')*n('ponP'),gal=n('galLebar')*n('galDalam')*n('ponP');
  $('pondasiOut').innerText=`Volume pasangan pondasi = ${f(ponVol)} m³\nVolume galian = ${f(gal)} m³\nUrugan kembali kasar = ${f(Math.max(gal-ponVol,0))} m³\nVolume sloof = ${f(n('sloofB')*n('sloofT')*n('ponP'),3)} m³\nBekisting sloof 2 sisi = ${f(2*n('sloofT')*n('ponP'))} m²`;
@@ -286,7 +291,12 @@ function calc(){
  let ahspDasar=n('ahspUpahK')*n('ahspUpahH')+n('ahspTukangK')*n('ahspTukangH')+n('ahspMatK')*n('ahspMatH')+n('ahspAlat');
  let ahspSat=ahspDasar*(1+n('ahspOver')/100),ahspTotal=ahspSat*n('ahspVol')*(1+n('ahspPPN')/100);
  $('ahspOut').innerText=`Harga dasar per satuan = ${rp(ahspDasar)}\nHarga satuan + overhead/profit = ${rp(ahspSat)}\nTotal ${n('ahspVol')} satuan + PPN = ${rp(ahspTotal)}`;
- // RAB
+ // RAB — baris sopi-sopi mengikuti pilihan atap pelana/limas di denah
+ {let rt=($('denRoofType')||{}).value||'pelana',sm=($('denSopiMat')||{}).value||'bata';
+  let sa=(rt=='pelana'&&sm!='none')?Math.min(n('gamP')||10,n('gamL')||8)*Math.max(n('denRoofH'),0):0;
+  let row=rabRows.find(r=>/^Dinding sopi-sopi/.test(r[0]));
+  if(!row&&sa>0){row=['Dinding sopi-sopi atap pelana',0,'m²',n('denSopiHarga')];rabRows.push(row)}
+  if(row){row[1]=Math.round(sa*100)/100;row[3]=n('denSopiHarga')}}
  renderRab();let sub=rabRows.reduce((a,r)=>a+r[1]*r[3],0),rabTotal=sub*(1+n('rabOver')/100)*(1-n('rabDiskon')/100)*(1+n('rabPPN')/100);
  $('rabOut').innerText=`Subtotal = ${rp(sub)}\nTotal RAB = ${rp(rabTotal)}\nRAP kasar tanpa overhead/profit & PPN = ${rp(sub)}`;
  // volume
@@ -462,12 +472,17 @@ function initDenah(){
  <div class="denGroup" data-group="info"><p class="sub">Ketuk elemen di denah: parameternya tampil di panel ini, ubah angkanya lalu tekan "Terapkan ke elemen terpilih".</p></div>
  <button type="button" onclick="denahApplyParams()">Terapkan ke elemen terpilih</button>
  </div>
- <div class="denParam"><h3>Atap &amp; lantai (tampilan 3D)</h3>
+ <div class="denParam"><h3>Atap pelana / limas, sopi-sopi &amp; lantai</h3>
  <label style="font-weight:650"><input type="checkbox" id="denRoofShow" checked style="width:auto" onchange="denah3dRender();denahStats()"> Tampilkan atap</label>
- <div class="row"><div><label>Jenis atap</label><select id="denRoofType" onchange="denah3dRender();denahStats()"><option value="pelana">Pelana</option><option value="limas">Limas</option><option value="datar">Datar / dak</option></select></div>
- <div><label>Material atap</label><select id="denRoofMat" onchange="denah3dRender();denahStats()"><option value="genteng">Genteng</option><option value="seng">Seng / metal</option><option value="dak">Dak beton</option></select></div></div>
- <div class="row"><div><label>Tinggi bubungan dari plafon (m)</label><input id="denRoofH" type="number" step="any" value="1.5" oninput="denah3dRender();denahStats()"></div>
- <div><label>Overstek atap (m)</label><input id="denRoofOv" type="number" step="any" value="0.5" oninput="denah3dRender();denahStats()"></div></div>
+ <div class="row"><div><label>Jenis atap</label><select id="denRoofType" onchange="calc();denah3dRender()"><option value="pelana">Atap pelana (ada sopi-sopi)</option><option value="limas">Atap limas (tanpa sopi-sopi)</option><option value="datar">Datar / dak</option></select></div>
+ <div><label>Material atap</label><select id="denRoofMat" onchange="calc();denah3dRender()"><option value="genteng">Genteng</option><option value="seng">Seng / metal</option><option value="dak">Dak beton</option></select></div></div>
+ <div class="row"><div><label>Tinggi bubungan dari plafon (m)</label><input id="denRoofH" type="number" step="any" value="1.5" oninput="calc();denah3dRender()"></div>
+ <div><label>Overstek atap (m)</label><input id="denRoofOv" type="number" step="any" value="0.5" oninput="calc();denah3dRender()"></div></div>
+ <div class="row"><div><label>Isian dinding sopi-sopi (segitiga bawah atap pelana, 2 sisi)</label><select id="denSopiMat" onchange="calc();denah3dRender()"><option value="bata">Bata merah</option><option value="hebel">Hebel / bata ringan</option><option value="batako">Batako</option><option value="none">Tanpa isian dinding</option></select></div>
+ <div><label>Tebal dinding sopi-sopi (m)</label><input id="denSopiTebal" type="number" step="any" value="0.15" oninput="calc()"></div></div>
+ <div class="row"><div><label>Harga sopi-sopi terpasang (Rp/m², editable)</label><input id="denSopiHarga" type="number" step="any" value="185000" oninput="calc()"></div>
+ <div><label>Waste material sopi-sopi (%)</label><input id="denSopiWaste" type="number" step="any" value="7" oninput="calc()"></div></div>
+ <p class="sub">Atap pelana: sopi-sopi = 2 segitiga di ujung bubungan, luasnya ikut kebutuhan material, estimasi gambaran RAB, dan baris RAB. Atap limas tidak punya sopi-sopi. Bila harga per m² rumah sudah termasuk sopi-sopi, isi harga sopi-sopi 0 agar tidak dobel.</p>
  <div class="row"><div><label>Tebal plat lantai (m)</label><input id="denFloorT" type="number" step="any" value="0.12" oninput="denah3dRender();denahStats()"></div>
  <div><label>Material lantai</label><select id="denFloorMat" onchange="denah3dRender()"><option value="keramik">Keramik</option><option value="granit">Granit</option><option value="semen">Semen / acian</option></select></div></div>
  <label style="font-weight:650"><input type="checkbox" id="denShowFound" checked style="width:auto" onchange="denah3dRender()"> Tampilkan pondasi di bawah tanah (3D)</label>
@@ -705,7 +720,8 @@ ${wallLines||'Dinding: belum ada'}
 Pondasi: panjang ${dFmt(v.found.len)} m, volume pasangan ${dFmt(v.found.vol)} m³, galian ≈ ${dFmt(v.found.galian)} m³, urugan kembali ≈ ${dFmt(v.found.urugan)} m³
 Kolom ${v.column.n} buah, beton kolom ≈ ${dFmt(v.column.vol)} m³ · Pintu ${v.door} · Jendela ${v.window} · Luas bukaan ${dFmt(v.opening)} m²
 Perabot: ${v.furn} buah (geser/putar di denah, tampil di 3D & mode jalan)\n${opts.mode=='1'?'Plat lantai 1':opts.mode=='mezz'?'Plat lantai 1 + plat mezzanine':'Plat lantai 1 + dak lantai 2'}: volume plat ≈ ${dFmt(v.floorVol)} m³ · Tangga ${v.stair} titik, beton tangga ≈ ${dFmt(v.stairVol)} m³
-Atap: luas miring ≈ ${dFmt(v.roofArea)} m²${v.genteng?`, genteng ≈ ${v.genteng.toLocaleString('id-ID')} keping`:''}
+Atap ${opts.roofType=='pelana'?'pelana':opts.roofType=='limas'?'limas':'datar/dak'}: luas miring ≈ ${dFmt(v.roofArea)} m²${v.genteng?`, genteng ≈ ${v.genteng.toLocaleString('id-ID')} keping`:''}
+${opts.roofType=='pelana'?(v.sopi.area>0?`Sopi-sopi ${(DENAH_MAT[v.sopi.mat]||DENAH_MAT.bata).label}: 2 segitiga, luas ${dFmt(v.sopi.area)} m², volume pasangan ${dFmt(v.sopi.vol)} m³, kebutuhan ≈ ${Math.ceil(v.sopi.units).toLocaleString('id-ID')} ${(DENAH_MAT[v.sopi.mat]||DENAH_MAT.bata).unitLabel} (termasuk waste), mortar ≈ ${dFmt(v.sopi.mortar)} m³, plester 2 sisi ≈ ${dFmt(v.sopi.plester)} m³, aci ≈ ${dFmt(v.sopi.aci)} m³, biaya ≈ ${rp(v.sopi.cost)}`:'Sopi-sopi: tanpa isian dinding, tidak dihitung material/RAB.'):'Sopi-sopi: tidak ada pada atap limas/datar.'}
 Ruangan: ${rooms.length?rooms.map(r=>`${r.name} (Lt${r.floor||1}) ${dFmt(r.w*r.h)} m²`).join(', '):'belum ada'}
 Kebutuhan material belum termasuk waste 5–10% dan mortar/plester. Denah skematik editable, bukan gambar IMB/PBG resmi. Tersimpan otomatis di perangkat ini.`}
 function denahDownload(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
@@ -720,10 +736,10 @@ function denahExportPNG(){let v=denahView(),scale=160;
   c.toBlob(b=>{denahDownload(b,'denah-jago-tukang.png');denahMsg('PNG denah diunduh.')},'image/png')};
  img.onerror=()=>denahMsg('Ekspor PNG gagal di browser ini, pakai Ekspor SVG.');
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)}
-function denahExportJSON(){denahDownload(new Blob([JSON.stringify({p:n('gamP'),l:n('gamL'),floor:denahFloor,els:denahEls},null,2)],{type:'application/json'}),'denah-jago-tukang.json');denahMsg('JSON denah diunduh, bisa diimpor lagi.')}
+function denahExportJSON(){denahDownload(new Blob([JSON.stringify({p:n('gamP'),l:n('gamL'),floor:denahFloor,els:denahEls,roof:{type:($('denRoofType')||{}).value,mat:($('denRoofMat')||{}).value,h:n('denRoofH'),ov:n('denRoofOv'),sopiMat:($('denSopiMat')||{}).value,sopiTebal:n('denSopiTebal'),sopiHarga:n('denSopiHarga'),sopiWaste:n('denSopiWaste')}},null,2)],{type:'application/json'}),'denah-jago-tukang.json');denahMsg('JSON denah diunduh, bisa diimpor lagi.')}
 function denahImportJSON(inp){let file=inp.files&&inp.files[0];if(!file)return;
  file.text().then(t=>{let d=JSON.parse(t);if(!Array.isArray(d.els))throw new Error('format');
-  denahPushUndo();denahEls=d.els;denahEls.forEach(e=>{e.floor=e.floor||1;if(e.z==null)e.z=(e.floor-1)*DENAH_FH});if(d.p)$('gamP').value=d.p;if(d.l)$('gamL').value=d.l;denahSel=-1;if(d.mode&&$('estJenis'))$('estJenis').value=d.mode;if(d.mezzPct!=null&&$('estMezz'))$('estMezz').value=d.mezzPct;denahFloor=d.floor||1;denahSyncMode(false);denahSetFloor(denahFloor);calc();
+  denahPushUndo();denahEls=d.els;denahEls.forEach(e=>{e.floor=e.floor||1;if(e.z==null)e.z=(e.floor-1)*DENAH_FH});if(d.p)$('gamP').value=d.p;if(d.l)$('gamL').value=d.l;denahSel=-1;if(d.mode&&$('estJenis'))$('estJenis').value=d.mode;if(d.mezzPct!=null&&$('estMezz'))$('estMezz').value=d.mezzPct;if(d.roof){const setR=(id,v)=>{if($(id)&&v!=null)$(id).value=v};setR('denRoofType',d.roof.type);setR('denRoofMat',d.roof.mat);setR('denRoofH',d.roof.h);setR('denRoofOv',d.roof.ov);setR('denSopiMat',d.roof.sopiMat);setR('denSopiTebal',d.roof.sopiTebal);setR('denSopiHarga',d.roof.sopiHarga);setR('denSopiWaste',d.roof.sopiWaste)}denahFloor=d.floor||1;denahSyncMode(false);denahSetFloor(denahFloor);calc();
   denahAfter('Denah JSON diimpor.')}).catch(()=>denahMsg('File JSON tidak valid.'));
  inp.value=''}
 
@@ -786,7 +802,7 @@ function denahRoofFaces(P,L,opts){if(!opts.roofShow)return[];
  let A=[x0,y0,zE],B=[x1,y0,zE],C=[x1,y1,zE],D=[x0,y1,zE],R0=[x0+inset,ym,zR],R1=[x1-inset,ym,zR];
  let faces=[{pts:[A,B,R1,R0],color,alpha:1,tag:5},{pts:[C,D,R0,R1],color,alpha:1,tag:5}];
  if(opts.roofType=='limas'){faces.push({pts:[B,C,R1],color,alpha:1,tag:5},{pts:[D,A,R0],color,alpha:1,tag:5})}
- else{let gc=[232,222,205];faces.push({pts:[[0,b,zE],[0,0,zE],[0,ym,zR]],color:gc,alpha:1,tag:4},{pts:[[a,0,zE],[a,b,zE],[a,ym,zR]],color:gc,alpha:1,tag:4})}
+ else if(opts.sopiMat!='none'){let gc=opts.sopiMat=='hebel'?[220,222,224]:opts.sopiMat=='batako'?[168,170,168]:[205,140,110];faces.push({pts:[[0,b,zE],[0,0,zE],[0,ym,zR]],color:gc,alpha:1,tag:4},{pts:[[a,0,zE],[a,b,zE],[a,ym,zR]],color:gc,alpha:1,tag:4})}
  if(swap)faces.forEach(fc=>fc.pts=fc.pts.map(p=>[p[1],p[0],p[2]]));
  return faces}
 function denahFurnFaces(el){let c=DENAH_FURN[el.kind]||DENAH_FURN.sofa,w=el.w,d=el.d,h=el.h,z=el.z||0;
@@ -854,7 +870,7 @@ function denah3DFaces(els,P,L,opts){let stairEls=els.filter(e=>e.type=='stair'&&
  return faces}
 function denahVolumes(els,P,L,opts){els=denahVisibleEls(els,P,L,opts.mode);els.forEach(denahElDef);
  let v={wall:{},found:{len:0,vol:0,galian:0,urugan:0},column:{n:0,vol:0},door:0,window:0,opening:0,
-  floorArea:P*L,floorVol:P*L*opts.floorT,roofArea:0,genteng:0,floors:1,stair:0,stairVol:0,furn:0};
+  floorArea:P*L,floorVol:P*L*opts.floorT,roofArea:0,genteng:0,floors:1,stair:0,stairVol:0,furn:0,sopi:{area:0,vol:0,units:0,mat:opts.sopiMat||'bata',plester:0,aci:0,mortar:0,cost:0}};
  let assign=denahAssignOpenings(els),openByWall={};
  Object.keys(assign).forEach(k=>{let o=els[k];openByWall[assign[k].wall]=(openByWall[assign[k].wall]||0)+o.w*o.h});
  els.forEach((el,i)=>{
@@ -877,6 +893,11 @@ function denahVolumes(els,P,L,opts){els=denahVisibleEls(els,P,L,opts.mode);els.f
  else if(opts.mode=='mezz'){let mezzArea=P*L*Math.min(Math.max(opts.mezzPct==null?50:opts.mezzPct,0),100)/100;
   v.floorArea=P*L+mezzArea;
   v.floorVol=P*L*opts.floorT+mezzArea*Math.max(opts.floorT,0.15)}
+ if(opts.roofType=='pelana'&&opts.sopiMat!='none'){let b=Math.min(P,L);v.sopi.area=b*Math.max(opts.roofH,0);
+  v.sopi.vol=v.sopi.area*(opts.sopiTebal||0.15);
+  v.sopi.units=v.sopi.area*(DENAH_MAT[opts.sopiMat]||DENAH_MAT.bata).unit*(1+(opts.sopiWaste||0)/100);
+  v.sopi.plester=v.sopi.area*0.03;v.sopi.aci=v.sopi.area*0.006;v.sopi.mortar=v.sopi.area*0.02;
+  v.sopi.cost=v.sopi.area*(opts.sopiHarga||0)}
  if(opts.roofShow){let ov=opts.roofOv;
   if(opts.roofType=='datar')v.roofArea=(P+2*ov)*(L+2*ov);
   else{let a=Math.max(P,L),b=Math.min(P,L),slope=Math.hypot(b/2+ov,opts.roofH);
@@ -890,7 +911,7 @@ function denahOpts(){const gv=(id,d)=>{let e=$(id),x=e?parseFloat(e.value):NaN;r
  let mode=denahModeNow(),vis=denahVisibleEls(denahEls,n('gamP')||10,n('gamL')||8,mode);
  let wallH=vis.filter(e=>e.type=='wall').reduce((a,e)=>Math.max(a,(e.z||0)+(e.h||3)),0);
  return{mode,mezzPct:denahMezzPct(),roofShow:gc('denRoofShow',true),roofType:gs('denRoofType','pelana'),roofH:gv('denRoofH',1.5),
-  roofOv:gv('denRoofOv',0.5),roofMat:gs('denRoofMat','genteng'),roofBase:wallH||3,
+  roofOv:gv('denRoofOv',0.5),roofMat:gs('denRoofMat','genteng'),roofBase:wallH||3,sopiMat:gs('denSopiMat','bata'),sopiTebal:gv('denSopiTebal',0.15),sopiHarga:gv('denSopiHarga',185000),sopiWaste:gv('denSopiWaste',7),
   floorT:gv('denFloorT',0.12),floorMat:gs('denFloorMat','keramik'),showFound:gc('denShowFound',true)}}
 function denahShowGroup(g){document.querySelectorAll('.denGroup').forEach(el=>el.classList.toggle('denShow',el.dataset.group==g))}
 function denahFillParams(el){if(!el)return;denahElDef(el);
