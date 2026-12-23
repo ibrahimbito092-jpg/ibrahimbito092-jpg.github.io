@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Portal Jago Tukang — Terlengkap & Presisi</title><!-- portal v15 rekomendasi balok kolom besi mutu beton 2026-12-23 --><style>
+<title>Portal Jago Tukang — Terlengkap & Presisi</title><!-- portal v16 elemen rumah lengkap struktur ring praktis pondasi plat atap sanitair 2026-12-23 --><style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f4f6f8;color:#17212b}
 header{background:linear-gradient(135deg,#0b3d5c,#0e7c86);color:#fff;padding:20px}header h1{margin:0 0 4px;font-size:26px}header p{margin:0;opacity:.94;line-height:1.45;font-size:15px}
 .modulNav{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:1180px;margin:14px auto 0;padding:0 14px}
@@ -52,7 +52,7 @@ footer{padding:26px;text-align:center;color:#5b6b78;line-height:1.6}@media print
 </style></head><body>
 <header><h1>Portal Jago Tukang</h1><p>Urutannya sederhana: <b>1) gambar denah &amp; lihat 2D/3D</b>, <b>2) lihat estimasi gambaran RAB</b>, lalu <b>3) perhitungan kebutuhan material</b>, <b>4) struktur SNI</b>, dan <b>5) jadwal &amp; laporan proyek</b>. Semua 26 modul tetap ada.</p></header>
 <nav class="grupNav" aria-label="Kelompok modul portal">
-<div class="grupNavBox"><h2>1. Denah &amp; Tampilan Rumah</h2><p>Mulai dari sini: pilih jenis rumah, gambar denah, isi perabot, lihat tampilan 2D dan 3D, atau jalan di dalam rumah.</p><div class="grupLinks"><a class="utama" href="#gambar">Denah 2D &amp; 3D + Perabot + Jalan di Dalam Rumah</a><a href="#rekomStruktur">Rekomendasi Balok, Kolom, Besi &amp; Mutu Beton</a></div></div>
+<div class="grupNavBox"><h2>1. Denah &amp; Tampilan Rumah</h2><p>Mulai dari sini: pilih jenis rumah, gambar denah, isi perabot, lihat tampilan 2D dan 3D, atau jalan di dalam rumah.</p><div class="grupLinks"><a class="utama" href="#gambar">Denah 2D &amp; 3D + Perabot + Jalan di Dalam Rumah</a><a href="#rekomStruktur">Rekomendasi Elemen Rumah: Balok, Kolom, Ring, Praktis, Pondasi, Atap, Sanitasi</a></div></div>
 <div class="grupNavBox"><h2>2. Estimasi Biaya — Gambaran RAB</h2><p>Sesudah denah, lihat gambaran biayanya: estimasi cepat per m², rincian RAB/RAP, dan analisa harga satuan.</p><div class="grupLinks"><a class="utama" href="#estimasi">Estimasi Harga Rumah</a><a href="#rab">RAB &amp; RAP</a><a href="#ahsp">AHSP / Analisa Harga Satuan</a></div></div>
 <div class="grupNavBox"><h2>3. Perhitungan Kebutuhan Material</h2><p>Hitung kebutuhan bahan per pekerjaan: profil baja, beton, kayu, atap, pondasi, dinding, lantai, cat, plumbing, listrik, dan pecah volume.</p><div class="grupLinks"><a href="#baja">Profil Baja</a><a href="#beton">Beton &amp; Tulangan</a><a href="#kayu">Kayu &amp; Kusen</a><a href="#atap">Atap &amp; Rangka</a><a href="#pondasi">Pondasi &amp; Galian</a><a href="#dinding">Dinding &amp; Plester</a><a href="#lantai">Lantai &amp; Keramik</a><a href="#cat">Cat &amp; Finishing</a><a href="#plumbing">Plumbing &amp; Sanitasi</a><a href="#listrik">Listrik &amp; Penerangan</a><a href="#volume">Pecah Volume</a></div></div>
 <div class="grupNavBox"><h2>4. Perhitungan Struktur SNI</h2><p>Cek awal kekuatan: struktur umum, balok, kolom, pondasi telapak, borepile, dan gempa.</p><div class="grupLinks"><a href="#struktur">Kalkulator Struktur</a><a href="#balokSni">Balok SNI</a><a href="#kolomSni">Kolom SNI</a><a href="#telapakSni">Pondasi Telapak</a><a href="#borepileSni">Borepile</a><a href="#gempaSni">Gempa SNI</a></div></div>
@@ -79,11 +79,16 @@ R(`<label>Luas mezzanine dari lantai dasar (%)</label><input id="estMezz" type="
 R(I('estHarga1','Harga mulai 1 lantai jasa+material (Rp/m²)',3800000),I('estHarga2','Harga mulai 2 lantai jasa+material (Rp/m²)',5500000))+
 '<p class="sub">Ukuran dan jenis rumah mengikuti pilihan pada bagian Denah &amp; Tampilan Rumah di atas. Mezzanine dihitung lantai dasar penuh + luas mezzanine. Jasa saja memakai porsi jasa editable di atas (asumsi awal, sesuaikan kesepakatan). Hubungi WhatsApp 0812-1034-7751 untuk penawaran pasti setelah survei & spesifikasi.</p>');
 // 0b REKOMENDASI BALOK KOLOM BESI MUTU BETON (tepat sesudah denah)
-sec('rekomStruktur','Rekomendasi Ukuran Balok & Kolom, Isi Besi, Diameter Besi & Mutu Beton','Jawaban cepat sesudah denah: ukuran balok dari bentang terpanjang, ukuran kolom dari jumlah lantai, jumlah dan diameter besi utama + sengkang, dan mutu beton per elemen. Jumlah lantai mengikuti pilihan jenis rumah di denah. Ini rekomendasi awal rumah tinggal bentang wajar — bukan pengganti hitungan ahli struktur, gambar kerja, dan cek tanah/gempa lokasi.',
+sec('rekomStruktur','Rekomendasi Elemen Rumah Lengkap — Ukuran, Besi, Material & Mutu Beton','Sesudah denah, semua elemen rumah dalam satu tempat: pondasi, sloof, kolom, balok, ring balok, kolom praktis, balok praktis, plat lantai, tangga, kuda-kuda/gording/reng, kusen, plafon, lantai, dinding, sanitair, listrik, septictank, pagar, dan carport. Tiap elemen disebut ukuran dua sisi, isi dan diameter besi bila beton, material, dan mutu betonnya. Jumlah lantai mengikuti jenis rumah di denah. Rekomendasi awal rumah tinggal bentang wajar — bukan pengganti hitungan ahli, gambar kerja, dan cek tanah/gempa lokasi.',
 R(I('rekBentang','Bentang balok terpanjang (m)',4),I('rekTinggi','Tinggi lantai (m)',3.2))+
 R(I('rekJarakKolom','Jarak antar kolom rencana (m)',3.5),I('rekHargaBeton','Harga beton terpasang balok+kolom (Rp/m³, editable)',1600000))+
 R(I('rekHargaBesi','Harga besi tulangan terpasang (Rp/kg, editable)',18000),I('rekWasteBesi','Waste + sambungan besi (%)',10))+
-'<p class="sub">Volume beton dan berat besi di bawah otomatis masuk baris RAB (Beton kolom+balok rekomendasi dan Besi tulangan balok+kolom rekomendasi) dan disebut di estimasi gambaran RAB sebagai komponen yang sudah termasuk tarif per m², jadi tidak dihitung dobel. Bentang di atas 6 m, rumah 3 lantai, tanah lunak, atau beban khusus wajib dihitung ahli.</p>');
+R(I('rekPagar','Panjang pagar rencana (m)',10),I('rekCarport','Luas carport rencana (m²)',15))+
+R(I('rekHargaPondasi','Harga pondasi terpasang (Rp/m³, isi sendiri)',0),I('rekHargaAtap','Harga rangka atap+kuda-kuda terpasang (Rp/m² atap, isi sendiri)',0))+
+R(I('rekHargaKusen','Harga kusen+pintu/jendela per set (Rp, isi sendiri)',0),I('rekHargaPlafon','Harga plafon terpasang (Rp/m², isi sendiri)',0))+
+R(I('rekHargaLantai','Harga lantai terpasang (Rp/m², isi sendiri)',0),I('rekHargaSanitasi','Harga sanitasi+septictank per set KM (Rp, isi sendiri)',0))+
+R(I('rekHargaListrik','Harga instalasi listrik per titik (Rp, isi sendiri)',0),I('rekHargaPagarCarport','Harga pagar+carport (Rp/m² gabungan, isi sendiri)',0))+
+'<p class="sub">Semua elemen di bawah otomatis masuk baris RAB rekomendasi dengan volume hasil hitungan; harga yang belum diisi tampil Rp0 supaya tidak mengarang harga — isi harga satuan setempat pada kolom di atas. Di estimasi per m² komponen struktur sudah termasuk tarif, tidak dihitung dobel. Bentang di atas 6 m, rumah 3 lantai, tanah lunak, atau beban khusus wajib dihitung ahli.</p>');
 
 // 1 BAJA
 sec('baja','Profil Baja','WF/I, UNP, siku, hollow, pipa. Properti dari geometri penampang; berat = luas × 0,785 kg/m per cm².',
@@ -227,7 +232,7 @@ R(I('gmDeltaXe','Simpangan elastis antar tingkat (mm)',8),I('gmHsx','Tinggi ting
  });
 })();
 
-let rabRows=[['Pondasi batu kali',24,'m³',950000],['Beton sloof',3.6,'m³',1450000],['Dinding bata merah',180,'m²',185000],['Dinding sopi-sopi atap pelana',12,'m²',185000],['Atap genteng',95,'m²',275000],['Keramik lantai',80,'m²',240000],['Beton kolom+balok rekomendasi',0,'m³',1600000],['Besi tulangan balok+kolom rekomendasi',0,'kg',18000]];
+let rabRows=[['Pondasi batu kali',24,'m³',950000],['Beton sloof',3.6,'m³',1450000],['Dinding bata merah',180,'m²',185000],['Dinding sopi-sopi atap pelana',12,'m²',185000],['Atap genteng',95,'m²',275000],['Keramik lantai',80,'m²',240000],['Beton struktur rekomendasi',0,'m³',1600000],['Besi tulangan struktur rekomendasi',0,'kg',18000],['Pondasi rekomendasi',0,'m³',0],['Rangka atap + kuda-kuda rekomendasi',0,'m²',0],['Kusen pintu jendela rekomendasi',0,'set',0],['Plafon rekomendasi',0,'m²',0],['Lantai rekomendasi',0,'m²',0],['Sanitasi + septictank rekomendasi',0,'set',0],['Instalasi listrik rekomendasi',0,'titik',0],['Pagar + carport rekomendasi',0,'m²',0]];
 function renderRab(){$('rabTable').innerHTML='<tr><th>Pekerjaan</th><th>Vol</th><th>Sat</th><th>Harga</th><th>Jumlah</th></tr>'+rabRows.map((r,i)=>`<tr><td><input value="${r[0]}" oninput="rabRows[${i}][0]=this.value;calc()"></td><td><input type="number" value="${r[1]}" oninput="rabRows[${i}][1]=+this.value;calc()"></td><td><input value="${r[2]}" oninput="rabRows[${i}][2]=this.value"></td><td><input type="number" value="${r[3]}" oninput="rabRows[${i}][3]=+this.value;calc()"></td><td>${rp(r[1]*r[3])}</td></tr>`).join('')}
 function addRab(){rabRows.push(['Pekerjaan baru',1,'ls',0]);renderRab();calc()}
 function exportCSV(){let csv='Pekerjaan,Volume,Satuan,Harga,Jumlah\n'+rabRows.map(r=>[r[0],r[1],r[2],r[3],r[1]*r[3]].join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='rab-jago-tukang.csv';a.click()}
@@ -239,46 +244,81 @@ function drawSteel(type,H,B,tw,tf){let c=$('bajaCv'),x=c.getContext('2d');c.widt
  else{x.strokeStyle='#35566b';x.lineWidth=a;x.beginPath();x.arc(cx,cy,h/2,0,7);x.stroke()}
  x.fillStyle='#17212b';x.font='13px system-ui';x.textAlign='center';x.fillText(`${type.toUpperCase()} ${H}×${B} mm`,cx,182)}
 function calc(){
- // rekomendasi balok kolom besi mutu beton
+
+ // rekomendasi elemen rumah lengkap
  let rek={};
  {let P=n('gamP')||10,L=n('gamL')||8,jenisR=$('estJenis').value,lantai=jenisR=='2'?2:1,bentang=Math.max(n('rekBentang'),1),tinggi=Math.max(n('rekTinggi'),2),jarak=Math.max(n('rekJarakKolom'),2);
+  let keliling=2*(P+L),luas=P*L,luasBangun=jenisR=='2'?luas*2:jenisR=='mezz'?luas*1.5:luas;
   let hBalok=bentang<=3?300:bentang<=4?350:bentang<=5?400:bentang<=6?500:600;
   let bBalok=hBalok<=350?200:hBalok<=400?250:300;
   let sisiKolom=jenisR=='1'?(bentang>5?300:250):(bentang>5?350:300);
   let besiBalok=hBalok<=300?'4D13 (2 atas + 2 bawah)':hBalok<=350?'6D13 (3 atas + 3 bawah)':hBalok<=400?'6D16 (3 atas + 3 bawah)':hBalok<=500?'8D16 (4 atas + 4 bawah)':'8D19 (4 atas + 4 bawah)';
   let nBesiBalok=hBalok<=300?4:hBalok<=400?6:8, dBesiBalok=hBalok<=350?13:hBalok<=500?16:19;
-  let sengBalok=hBalok<=400?'Ø8-150 di tumpuan (¼ bentang ujung), Ø8-200 di lapangan':'Ø10-100 di tumpuan (¼ bentang ujung), Ø10-150 di lapangan';
+  let sengBalok=hBalok<=400?'Ø8-150 tumpuan, Ø8-200 lapangan':'Ø10-100 tumpuan, Ø10-150 lapangan';
   let dSengBalok=hBalok<=400?8:10, jarakSengBalok=hBalok<=400?0.175:0.125;
   let besiKolom=sisiKolom<=250?'4D13':sisiKolom<=300?'8D16':'8D19';
   let nBesiKolom=sisiKolom<=250?4:8, dBesiKolom=sisiKolom<=250?13:sisiKolom<=300?16:19;
-  let sengKolom=sisiKolom<=300?'Ø8-150, dirapatkan Ø8-100 pada ⅙ tinggi ujung atas-bawah':'Ø10-150, dirapatkan Ø10-100 pada ⅙ tinggi ujung atas-bawah';
+  let sengKolom=sisiKolom<=300?'Ø8-150, rapat Ø8-100 di ujung atas-bawah':'Ø10-150, rapat Ø10-100 di ujung atas-bawah';
   let dSengKolom=sisiKolom<=300?8:10;
-  let mutuPondasi='K-225 (fc′ ±19 MPa) untuk footplate/sloof di atas pondasi; pondasi batu kali sendiri pasangan batu + spesi, bukan mutu beton';
-  let mutuSloof='K-225 (fc′ ±19 MPa)';
-  let mutuKolom=lantai==2?'K-300 (fc′ ±25 MPa)':'K-250 (fc′ ±21 MPa)';
-  let mutuBalok='K-250 (fc′ ±21 MPa)';
-  let mutuPlat=lantai==2?'K-250 (fc′ ±21 MPa), tebal plat 12 cm':'K-225 (fc′ ±19 MPa), tebal plat/dak 12 cm bila ada dak';
-  let nx=Math.max(Math.round(P/jarak),1),ny=Math.max(Math.round(L/jarak),1);
-  let jmlKolom=(nx+1)*(ny+1);
+  let mutuKolom=lantai==2?'K-300 (fc′ ±25 MPa)':'K-250 (fc′ ±21 MPa)', mutuBalok='K-250 (fc′ ±21 MPa)';
+  let nx=Math.max(Math.round(P/jarak),1),ny=Math.max(Math.round(L/jarak),1),jmlKolom=(nx+1)*(ny+1);
   let pjgBalok=((ny+1)*P+(nx+1)*L)*lantai;
-  let volKolom=jmlKolom*(sisiKolom/1000)**2*tinggi*lantai;
-  let volBalok=pjgBalok*(bBalok/1000)*(hBalok/1000);
-  let kgBesiUtama=(pjgBalok*nBesiBalok*0.006165*dBesiBalok**2)+(jmlKolom*tinggi*lantai*nBesiKolom*0.006165*dBesiKolom**2);
-  let kelSengBalok=2*((bBalok-50)+(hBalok-50))/1000+0.1, kelSengKolom=2*((sisiKolom-50)*2)/1000+0.1;
-  let kgSengkang=(pjgBalok/jarakSengBalok*kelSengBalok*0.006165*dSengBalok**2)+(jmlKolom*tinggi*lantai/0.13*kelSengKolom*0.006165*dSengKolom**2);
-  let kgBesi=(kgBesiUtama+kgSengkang)*(1+n('rekWasteBesi')/100);
-  let volBeton=volKolom+volBalok, nilaiBeton=volBeton*n('rekHargaBeton'), nilaiBesi=kgBesi*n('rekHargaBesi');
-  rek={bBalok,hBalok,besiBalok,sengBalok,sisiKolom,besiKolom,sengKolom,mutuKolom,mutuBalok,volBeton,kgBesi,nilai:nilaiBeton+nilaiBesi};
+  // elemen praktis & ring & sloof
+  let ringB=lantai==2?200:150,ringH=lantai==2?250:200,ringBesi=lantai==2?'4D13':'4D12',dRing=lantai==2?13:12,pjgRing=keliling*lantai;
+  let pjgSloof=keliling+(P+L),sloofB=lantai==2?200:150,sloofH=lantai==2?300:200,sloofBesi=lantai==2?'4D13':'4D12',dSloof=lantai==2?13:12;
+  let jmlKolPrak=Math.ceil(keliling/3)*lantai;
+  let pjgBalPrak=keliling;
+  // volume beton per elemen
+  let volKolom=jmlKolom*(sisiKolom/1000)**2*tinggi*lantai, volBalok=pjgBalok*(bBalok/1000)*(hBalok/1000);
+  let volRing=pjgRing*(ringB/1000)*(ringH/1000), volSloof=pjgSloof*(sloofB/1000)*(sloofH/1000);
+  let volKolPrak=jmlKolPrak*0.15*0.15*tinggi, volBalPrak=pjgBalPrak*0.15*0.20;
+  let luasPlat=lantai==2?luas:0, volPlat=luasPlat*0.12, volTangga=lantai==2?0.95:0;
+  let volBeton=volKolom+volBalok+volRing+volSloof+volKolPrak+volBalPrak+volPlat+volTangga;
+  // besi utama + sengkang semua elemen beton
+  let utama=(pjg,nb,d)=>pjg*nb*0.006165*d*d;
+  let seng=(pjg,b,h,d,jrk)=>pjg/jrk*(2*((b-50)+(h-50))/1000+0.1)*0.006165*d*d;
+  let kgUtama=utama(pjgBalok,nBesiBalok,dBesiBalok)+utama(jmlKolom*tinggi*lantai,nBesiKolom,dBesiKolom)+utama(pjgRing,4,dRing)+utama(pjgSloof,4,dSloof)+utama(jmlKolPrak*tinggi,4,10)+utama(pjgBalPrak,4,10)+(luasPlat>0?luasPlat*2*(1000/150)*0.006165*100:0)+(volTangga>0?90:0);
+  let kgSeng=seng(pjgBalok,bBalok,hBalok,dSengBalok,jarakSengBalok)+seng(jmlKolom*tinggi*lantai,sisiKolom,sisiKolom,dSengKolom,0.13)+seng(pjgRing,ringB,ringH,8,0.15)+seng(pjgSloof,sloofB,sloofH,8,0.15)+seng(jmlKolPrak*tinggi,150,150,6,0.15)+seng(pjgBalPrak,150,200,6,0.15);
+  let kgBesi=(kgUtama+kgSeng)*(1+n('rekWasteBesi')/100);
+  // pondasi, atap, dan elemen non-struktur
+  let volPondasi=keliling*(0.8+0.4)/2*0.8+(lantai==2?jmlKolom*1.0*1.0*0.25:0);
+  let luasAtap=luas*1.15/Math.cos(30*PI/180),jmlKuda=Math.ceil(P/3)+1,pjgGording=Math.ceil(L/1.2)*P,pjgReng=luasAtap/0.30;
+  let setKusen=(4+3*lantai),luasPlafon=luasBangun*0.9,luasLantai=luasBangun,setSanitasi=lantai,titikListrik=Math.ceil(luasBangun/6);
+  let luasPagarCarport=n('rekPagar')*1.8+n('rekCarport');
+  let nilaiBeton=volBeton*n('rekHargaBeton'),nilaiBesi=kgBesi*n('rekHargaBesi');
+  rek={bBalok,hBalok,besiBalok,sisiKolom,besiKolom,ringB,ringH,ringBesi,mutuKolom,mutuBalok,volBeton,kgBesi,nilai:nilaiBeton+nilaiBesi,
+   rab:[['Beton struktur rekomendasi',Math.round(volBeton*100)/100,'m³',n('rekHargaBeton')],
+        ['Besi tulangan struktur rekomendasi',Math.round(kgBesi),'kg',n('rekHargaBesi')],
+        ['Pondasi rekomendasi',Math.round(volPondasi*100)/100,'m³',n('rekHargaPondasi')],
+        ['Rangka atap + kuda-kuda rekomendasi',Math.round(luasAtap*10)/10,'m²',n('rekHargaAtap')],
+        ['Kusen pintu jendela rekomendasi',setKusen,'set',n('rekHargaKusen')],
+        ['Plafon rekomendasi',Math.round(luasPlafon*10)/10,'m²',n('rekHargaPlafon')],
+        ['Lantai rekomendasi',Math.round(luasLantai*10)/10,'m²',n('rekHargaLantai')],
+        ['Sanitasi + septictank rekomendasi',setSanitasi,'set',n('rekHargaSanitasi')],
+        ['Instalasi listrik rekomendasi',titikListrik,'titik',n('rekHargaListrik')],
+        ['Pagar + carport rekomendasi',Math.round(luasPagarCarport*10)/10,'m²',n('rekHargaPagarCarport')]]};
   $('rekomStrukturOut').innerText=
-`REKOMENDASI AWAL — ${jenisR=='1'?'1 lantai':jenisR=='2'?'2 lantai':'mezzanine'}, bentang terpanjang ${f(bentang,1)} m, denah ${f(P,1)}×${f(L,1)} m\n`+
-`BALOK: ukuran ${bBalok}×${hBalok} mm (lebar × tinggi), besi utama ${besiBalok}, sengkang ${sengBalok}\n`+
-`KOLOM: ukuran ${sisiKolom}×${sisiKolom} mm, besi utama ${besiKolom}, sengkang ${sengKolom}\n`+
-`MUTU BETON per elemen:\n• Pondasi: ${mutuPondasi}\n• Sloof: ${mutuSloof}\n• Kolom: ${mutuKolom}\n• Balok: ${mutuBalok}\n• Plat lantai/dak: ${mutuPlat}\n`+
-`PERKIRAAN JUMLAH (grid kolom ±${f(jarak,1)} m): kolom ±${jmlKolom} titik, total panjang balok ±${f(pjgBalok,0)} m\n`+
-`Beton kolom+balok ≈ ${f(volBeton)} m³ (kolom ${f(volKolom)} + balok ${f(volBalok)}) × ${rp(n('rekHargaBeton'))}/m³ = ${rp(nilaiBeton)}\n`+
-`Besi tulangan balok+kolom ≈ ${f(kgBesi,0)} kg (utama ${f(kgBesiUtama,0)} + sengkang ${f(kgSengkang,0)}, termasuk waste/sambungan ${f(n('rekWasteBesi'),0)}%) × ${rp(n('rekHargaBesi'))}/kg = ${rp(nilaiBesi)}\n`+
-`Komponen struktur ini ≈ ${rp(rek.nilai)} dan otomatis masuk baris RAB di bawah. Di estimasi per m² komponen ini sudah termasuk tarif, tidak ditambah lagi.`+
-(bentang>6?`\nPERINGATAN: bentang ${f(bentang,1)} m di atas 6 m — ukuran di atas hanya titik awal, wajib hitungan ahli sebelum dibangun.`:'');}
+`REKOMENDASI ELEMEN RUMAH — ${jenisR=='1'?'1 lantai':jenisR=='2'?'2 lantai':'mezzanine'}, denah ${f(P,1)}×${f(L,1)} m, bentang terpanjang ${f(bentang,1)} m, tinggi lantai ${f(tinggi,1)} m\n`+
+`1) PONDASI: ${lantai==2?'footplate 1000×1000×250 mm di tiap kolom utama + pondasi batu kali trapesium lebar bawah 800 / atas 400 / tinggi 800 mm keliling':'pondasi batu kali trapesium lebar bawah 800 / atas 400 / tinggi 800 mm keliling dinding'}; besi footplate D13-150 dua arah bila footplate; mutu beton footplate K-225 (fc′ ±19 MPa), batu kali pasangan batu + spesi 1:4; volume pasangan+footplate ≈ ${f(volPondasi)} m³\n`+
+`2) SLOOF (balok sloof di atas pondasi): ${sloofB}×${sloofH} mm, besi utama ${sloofBesi}, sengkang Ø8-150, mutu K-225; panjang ≈ ${f(pjgSloof,0)} m\n`+
+`3) KOLOM UTAMA: ${sisiKolom}×${sisiKolom} mm, besi utama ${besiKolom}, sengkang ${sengKolom}, mutu ${mutuKolom}; ±${jmlKolom} titik grid ±${f(jarak,1)} m\n`+
+`4) BALOK UTAMA: ${bBalok}×${hBalok} mm (lebar×tinggi), besi utama ${besiBalok}, sengkang ${sengBalok}, mutu ${mutuBalok}; total panjang ≈ ${f(pjgBalok,0)} m\n`+
+`5) RING BALOK (di atas dinding, pengikat atap/plat): ${ringB}×${ringH} mm, besi utama ${ringBesi}, sengkang Ø8-150, mutu K-225; panjang ≈ ${f(pjgRing,0)} m\n`+
+`6) KOLOM PRAKTIS (sudut dinding, pertemuan dinding, sisi bukaan): 150×150 mm, besi utama 4D10, sengkang Ø6-150, mutu K-225; ±${jmlKolPrak} titik\n`+
+`7) BALOK PRAKTIS (pengikat dinding non-struktur / di atas pondasi praktis): 150×200 mm, besi utama 4D10, sengkang Ø6-150, mutu K-225; panjang ≈ ${f(pjgBalPrak,0)} m\n`+
+`8) PLAT LANTAI/DAK: ${lantai==2?`tebal 120 mm, besi D10-150 dua arah lapis bawah + D10-150 tumpuan atas (atau wiremesh M8 dua lapis), mutu K-250, luas ≈ ${f(luasPlat,0)} m²`:'tidak ada plat lantai atas pada 1 lantai; dak teras/balkon bila ada tebal 120 mm besi D10-150 dua arah mutu K-225'}\n`+
+`9) TANGGA: ${lantai==2?'lebar 900–1000 mm, anak tangga injakan 250 / tanjakan 180 mm, plat tangga tebal 120 mm besi D10-150, mutu K-250, railing hollow 40×40':'tidak ada tangga pada 1 lantai'}\n`+
+`10) ATAP: kuda-kuda baja ringan profil C 75×35×0,75 mm (atau kayu 80×120 mm) bentang ${f(L,1)} m, ±${jmlKuda} set jarak ±3 m; gording C75 (atau kayu 60×120) jarak maks 1,2 m, total ≈ ${f(pjgGording,0)} m; usuk 50×70 / baja ringan, reng 30×40 mm atau reng baja ringan 0,45 mm jarak ikut genteng ±300 mm, total reng ≈ ${f(pjgReng,0)} m; genteng + nok + talang PVC/seng, luas atap miring ≈ ${f(luasAtap,0)} m² (sudut asumsi 30°, sesuaikan modul Atap)\n`+
+`11) DINDING: bata merah 150 mm / hebel 100 mm + plester 15 mm + aci, kolom/balok praktis tiap sudut dan maks 3 m, sopi-sopi ikut pilihan atap pelana di denah\n`+
+`12) KUSEN, PINTU, JENDELA: kusen kayu kamper 60×120 mm atau aluminium 3 inci; pintu utama 900×2100, pintu kamar 800×2100, pintu KM 700×2000 mm PVC/aluminium; jendela kaca 5 mm rangka aluminium/kayu; perkiraan ±${setKusen} set bukaan\n`+
+`13) PLAFON: gypsum 9 mm rangka hollow galvanis 40×40 mm (KM/teras PVC), tinggi plafon ±${f(tinggi-0.3,1)} m, luas ≈ ${f(luasPlafon,0)} m²\n`+
+`14) LANTAI: keramik/granit 600×600 mm di atas screed 30–50 mm, plint 100 mm, KM keramik anti-slip 300×300 + waterproofing; luas ≈ ${f(luasLantai,0)} m²\n`+
+`15) SANITAIR & SEPTICTANK: kloset duduk, wastafel, shower + kran, floor drain, pipa air bersih PVC AW ½–¾ inci, pipa buangan 3–4 inci, toren + pompa bila tekanan kurang; septictank biofilter/konvensional ±2 m³ + resapan, jarak aman dari sumur; ±${setSanitasi} set KM\n`+
+`16) LISTRIK: kabel NYM 3×2,5 mm² jalur stopkontak, 2×1,5 mm² jalur lampu, MCB per grup + grounding, saklar/stopkontak; perkiraan ±${titikListrik} titik\n`+
+`17) PAGAR & CARPORT: pagar tinggi 1,8 m bata/hebel + gerbang besi hollow, panjang rencana ${f(n('rekPagar'),0)} m; carport plat beton 100 mm wiremesh M8 mutu K-225 atau paving block, luas rencana ${f(n('rekCarport'),0)} m²\n`+
+`JUMLAH STRUKTUR: beton semua elemen ≈ ${f(volBeton)} m³ × ${rp(n('rekHargaBeton'))} = ${rp(nilaiBeton)}; besi tulangan ≈ ${f(kgBesi,0)} kg (utama ${f(kgUtama,0)} + sengkang ${f(kgSeng,0)} + waste ${f(n('rekWasteBesi'),0)}%) × ${rp(n('rekHargaBesi'))} = ${rp(nilaiBesi)}\n`+
+`Semua elemen masuk baris RAB rekomendasi di bawah dengan volume di atas; harga elemen non-struktur Rp0 sampai harga satuan setempat diisi, supaya tidak mengarang harga.`+
+(bentang>6?`\nPERINGATAN: bentang ${f(bentang,1)} m di atas 6 m — wajib hitungan ahli sebelum dibangun.`:'');}
 
  // estimasi harga rumah
  {let P=n('gamP')||10,L=n('gamL')||8,luasDasar=P*L,jenis=$('estJenis').value,skema=$('estSkema').value;
@@ -292,7 +332,7 @@ function calc(){
  let totalJM=luasBangun*tarif+sopiCost,totalJasa=totalJM*n('estJasaPersen')/100;
  let utama=skema=='jm'?`ESTIMASI JASA + MATERIAL mulai ${rp(totalJM)}`:`ESTIMASI JASA SAJA mulai ${rp(totalJasa)}`;
  let tampilan=jenis=='1'?'1 lantai (lantai 2 & tangga disembunyikan)':jenis=='2'?'2 lantai (kedua lantai ditampilkan)':'mezzanine '+f(Math.min(Math.max(n('estMezz'),0),100),0)+'% (plat mezzanine sebagian + railing ditampilkan)';
- $('estimasiOut').innerText=`${utama}\nTampilan denah & 3D: ${tampilan}\n${rincian}\nTarif jasa+material mulai ${rp(tarif)}/m² luas bangunan\nJasa + material = ${rp(totalJM)}\nAtap ${roofType=='pelana'?'pelana':'limas/datar'}: sopi-sopi ${f(sopiArea,1)} m² × ${rp(n('denSopiHarga'))}/m² = ${rp(sopiCost)} (sudah termasuk total di atas; isi 0 bila tarif m² sudah termasuk sopi-sopi)\nJasa saja (${f(n('estJasaPersen'),0)}% editable) = ${rp(totalJasa)}\nMaterial saja (selisih) ≈ ${rp(totalJM-totalJasa)}\nRekomendasi struktur: balok ${rek.bBalok}×${rek.hBalok} mm besi ${rek.besiBalok}, kolom ${rek.sisiKolom}×${rek.sisiKolom} mm besi ${rek.besiKolom}, mutu kolom ${rek.mutuKolom}, balok ${rek.mutuBalok}; beton kolom+balok ±${f(rek.volBeton)} m³, besi ±${f(rek.kgBesi,0)} kg, komponen ±${rp(rek.nilai)} sudah termasuk tarif per m² di atas (tidak dobel).\nBelum termasuk: tanah, perizinan, pagar, furnitur, dan pekerjaan khusus. Harga final sesudah survei, gambar, dan spesifikasi disepakati.`;}
+ $('estimasiOut').innerText=`${utama}\nTampilan denah & 3D: ${tampilan}\n${rincian}\nTarif jasa+material mulai ${rp(tarif)}/m² luas bangunan\nJasa + material = ${rp(totalJM)}\nAtap ${roofType=='pelana'?'pelana':'limas/datar'}: sopi-sopi ${f(sopiArea,1)} m² × ${rp(n('denSopiHarga'))}/m² = ${rp(sopiCost)} (sudah termasuk total di atas; isi 0 bila tarif m² sudah termasuk sopi-sopi)\nJasa saja (${f(n('estJasaPersen'),0)}% editable) = ${rp(totalJasa)}\nMaterial saja (selisih) ≈ ${rp(totalJM-totalJasa)}\nRekomendasi elemen: balok ${rek.bBalok}×${rek.hBalok} mm ${rek.besiBalok}, kolom ${rek.sisiKolom}×${rek.sisiKolom} mm ${rek.besiKolom}, ring balok ${rek.ringB}×${rek.ringH} mm ${rek.ringBesi}, kolom praktis 150×150 4D10, balok praktis 150×200 4D10, mutu kolom ${rek.mutuKolom} balok ${rek.mutuBalok} ring/praktis/sloof K-225; beton struktur ±${f(rek.volBeton)} m³, besi ±${f(rek.kgBesi,0)} kg, komponen ±${rp(rek.nilai)} sudah termasuk tarif per m² (tidak dobel), rincian pondasi s.d. pagar/carport di modul rekomendasi sesudah denah.\nBelum termasuk: tanah, perizinan, pagar, furnitur, dan pekerjaan khusus. Harga final sesudah survei, gambar, dan spesifikasi disepakati.`;}
  // baja mm -> cm2, cm4
  let H=n('bajaH'),B=n('bajaB'),tw=n('bajaTw'),tf=n('bajaTf'),type=$('bajaT').value,A,Ix;
  if(type=='wf'){A=(2*B*tf+(H-2*tf)*tw)/100;Ix=(B*H**3-(B-tw)*(H-2*tf)**3)/12/10000}
@@ -346,8 +386,7 @@ function calc(){
   if(!row&&sa>0){row=['Dinding sopi-sopi atap pelana',0,'m²',n('denSopiHarga')];rabRows.push(row)}
   if(row){row[1]=Math.round(sa*100)/100;row[3]=n('denSopiHarga')}}
 
- {let rb=rabRows.find(r=>/^Beton kolom\+balok rekomendasi/.test(r[0]));if(!rb){rb=['Beton kolom+balok rekomendasi',0,'m³',n('rekHargaBeton')];rabRows.push(rb)}rb[1]=Math.round(rek.volBeton*100)/100;rb[3]=n('rekHargaBeton');
-  let rs=rabRows.find(r=>/^Besi tulangan balok\+kolom rekomendasi/.test(r[0]));if(!rs){rs=['Besi tulangan balok+kolom rekomendasi',0,'kg',n('rekHargaBesi')];rabRows.push(rs)}rs[1]=Math.round(rek.kgBesi);rs[3]=n('rekHargaBesi')}
+ rek.rab.forEach(x=>{let r=rabRows.find(y=>y[0]==x[0]);if(!r){r=[x[0],0,x[2],x[3]];rabRows.push(r)}r[1]=x[1];r[2]=x[2];r[3]=x[3]});
  renderRab();let sub=rabRows.reduce((a,r)=>a+r[1]*r[3],0),rabTotal=sub*(1+n('rabOver')/100)*(1-n('rabDiskon')/100)*(1+n('rabPPN')/100);
  $('rabOut').innerText=`Subtotal = ${rp(sub)}\nTotal RAB = ${rp(rabTotal)}\nRAP kasar tanpa overhead/profit & PPN = ${rp(sub)}`;
  // volume
