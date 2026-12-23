@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Portal Jago Tukang — Terlengkap & Presisi</title><!-- portal v10 perabot + mode jalan 2026-12-23 --><style>
+<title>Portal Jago Tukang — Terlengkap & Presisi</title><!-- portal v11 estimasi harga rumah 2026-12-23 --><style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f4f6f8;color:#17212b}
 header{background:linear-gradient(135deg,#0b3d5c,#0e7c86);color:#fff;padding:20px}header h1{margin:0 0 4px;font-size:26px}header p{margin:0;opacity:.94;line-height:1.45;font-size:15px}
 .modulNav{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:1180px;margin:14px auto 0;padding:0 14px}
@@ -43,18 +43,18 @@ section#gambar{grid-column:1/-1}
 .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}.kpi div{background:#fff;padding:16px;border-radius:14px;box-shadow:0 3px 14px #0001}.kpi b{font-size:24px;color:#0e7c86;display:block}
 footer{padding:26px;text-align:center;color:#5b6b78;line-height:1.6}@media print{nav,button{display:none}body{background:#fff}section{box-shadow:none;break-inside:avoid}}
 </style></head><body>
-<header><h1>Portal Jago Tukang</h1><p>24 modul perencanaan &amp; konstruksi. Ketuk modul di bawah untuk langsung membuka — denah 2D/3D, RAB, sampai kalkulator SNI.</p></header>
+<header><h1>Portal Jago Tukang</h1><p>25 modul perencanaan &amp; konstruksi. Ketuk modul di bawah untuk langsung membuka — denah 2D/3D, RAB, sampai kalkulator SNI.</p></header>
 <nav class="modulNav" aria-label="Modul utama">
+<a class="modulBtn" href="#estimasi"><b>Estimasi Harga Rumah</b><span>1 lantai, 2 lantai, mezzanine: jasa+material atau jasa saja</span></a>
 <a class="modulBtn" href="#gambar"><b>Denah 2D &amp; 3D</b><span>Rumah 2 lantai: denah editable, perabot digeser, jalan di dalam 3D</span></a>
 <a class="modulBtn" href="#rab"><b>RAB &amp; RAP</b><span>Anggaran editable, overhead, PPN, ekspor CSV</span></a>
 <a class="modulBtn" href="#balokSni"><b>Balok SNI</b><span>SNI 2847: aman/boros + saran tulangan hemat</span></a>
 <a class="modulBtn" href="#telapakSni"><b>Pondasi Telapak</b><span>Daya dukung tanah, geser pons, saran ukuran</span></a>
 <a class="modulBtn" href="#borepileSni"><b>Borepile</b><span>SNI 8460: daya dukung tiang dari N-SPT / cu</span></a>
-<a class="modulBtn" href="#gempaSni"><b>Gempa SNI</b><span>SNI 1726 &amp; SRPMK: geser dasar, simpangan</span></a>
 </nav>
-<div class="chipNav"><span>Modul lain:</span><a href="#baja">Profil Baja</a><a href="#beton">Beton</a><a href="#kayu">Kayu</a><a href="#atap">Atap</a><a href="#pondasi">Pondasi &amp; Galian</a><a href="#dinding">Dinding</a><a href="#lantai">Lantai</a><a href="#cat">Cat</a><a href="#plumbing">Plumbing</a><a href="#listrik">Listrik</a><a href="#ahsp">AHSP</a><a href="#volume">Pecah Volume</a><a href="#jadwal">Jadwal</a><a href="#kurva">Kurva S</a><a href="#laporan">Laporan Harian</a><a href="#cco">CCO</a><a href="#struktur">Struktur</a><a href="#kolomSni">Kolom SNI</a></div>
+<div class="chipNav"><span>Modul lain:</span><a href="#baja">Profil Baja</a><a href="#beton">Beton</a><a href="#kayu">Kayu</a><a href="#atap">Atap</a><a href="#pondasi">Pondasi &amp; Galian</a><a href="#dinding">Dinding</a><a href="#lantai">Lantai</a><a href="#cat">Cat</a><a href="#plumbing">Plumbing</a><a href="#listrik">Listrik</a><a href="#ahsp">AHSP</a><a href="#volume">Pecah Volume</a><a href="#jadwal">Jadwal</a><a href="#kurva">Kurva S</a><a href="#laporan">Laporan Harian</a><a href="#cco">CCO</a><a href="#struktur">Struktur</a><a href="#kolomSni">Kolom SNI</a><a href="#gempaSni">Gempa SNI</a></div>
 <main>
-<div class="grid" id="grid"><p id="gridLoading">Memuat 24 modul… bila modul tidak tampil, muat ulang halaman ini.</p></div>
+<div class="grid" id="grid"><p id="gridLoading">Memuat 25 modul… bila modul tidak tampil, muat ulang halaman ini.</p></div>
 <p class="warn"><b>Ketepatan:</b> geometri dan mekanika dihitung langsung dari input. Harga, koefisien AHSP, mutu material, beban, dan aturan daerah wajib diverifikasi terhadap sumber proyek terbaru. Struktur adalah estimasi awal, bukan pengganti perencana ahli, penyelidikan tanah, dan gambar kerja resmi.</p>
 </main>
 <footer>Jago Tukang • jagotukang.com • WhatsApp 0812-1034-7751<br>Portal orisinal Jago Tukang untuk perencanaan dan konstruksi Indonesia.</footer>
@@ -67,6 +67,13 @@ const I=(id,l,v)=>`<label>${l}</label><input id="${id}" type="number" step="any"
 const S=(id,l,o)=>`<label>${l}</label><select id="${id}" onchange="calc()">${o.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select>`;
 const R=(a,b)=>`<div class="row"><div>${a}</div><div>${b}</div></div>`;
 
+// 0 ESTIMASI HARGA RUMAH
+sec('estimasi','Estimasi Harga Pembangunan Rumah','Dari ukuran bangunan di denah (panjang × lebar). Pilih 1 lantai, 2 lantai, atau mezzanine, lalu jasa+material atau jasa saja. Harga mulai Jago Tukang, editable; hasil estimasi awal, bukan penawaran final — spesifikasi, lokasi, dan kondisi lahan menentukan harga akhir.',
+S('estJenis','Jenis rumah',[['1','1 lantai'],['2','2 lantai'],['mezz','Mezzanine']])+
+S('estSkema','Skema harga',[['jm','Jasa + material'],['jasa','Jasa saja']])+
+R(I('estMezz','Luas mezzanine dari lantai dasar (%)',50),I('estJasaPersen','Porsi jasa dari harga jasa+material (%, editable)',35))+
+R(I('estHarga1','Harga mulai 1 lantai jasa+material (Rp/m²)',3800000),I('estHarga2','Harga mulai 2 lantai jasa+material (Rp/m²)',5500000))+
+'<p class="sub">Ukuran mengikuti Panjang/Lebar bangunan pada modul Denah di bawah. Mezzanine dihitung lantai dasar penuh + luas mezzanine. Jasa saja memakai porsi jasa editable di atas (asumsi awal, sesuaikan kesepakatan). Hubungi WhatsApp 0812-1034-7751 untuk penawaran pasti setelah survei & spesifikasi.</p>');
 // 1 BAJA
 sec('baja','Profil Baja','WF/I, UNP, siku, hollow, pipa. Properti dari geometri penampang; berat = luas × 0,785 kg/m per cm².',
 S('bajaT','Jenis profil',[['wf','WF / I-Beam'],['unp','UNP / Channel'],['siku','Siku sama kaki'],['hollow','Hollow persegi'],['pipa','Pipa bulat']])+
@@ -203,6 +210,15 @@ function drawSteel(type,H,B,tw,tf){let c=$('bajaCv'),x=c.getContext('2d');c.widt
  else{x.strokeStyle='#35566b';x.lineWidth=a;x.beginPath();x.arc(cx,cy,h/2,0,7);x.stroke()}
  x.fillStyle='#17212b';x.font='13px system-ui';x.textAlign='center';x.fillText(`${type.toUpperCase()} ${H}×${B} mm`,cx,182)}
 function calc(){
+ // estimasi harga rumah
+ {let P=n('gamP')||10,L=n('gamL')||8,luasDasar=P*L,jenis=$('estJenis').value,skema=$('estSkema').value;
+ let luasBangun, tarif, rincian;
+ if(jenis=='1'){luasBangun=luasDasar;tarif=n('estHarga1');rincian=`Luas bangunan 1 lantai = ${f(P,1)} × ${f(L,1)} = ${f(luasBangun,1)} m²`}
+ else if(jenis=='2'){luasBangun=luasDasar*2;tarif=n('estHarga2');rincian=`Luas bangunan 2 lantai = 2 × ${f(P,1)} × ${f(L,1)} = ${f(luasBangun,1)} m²`}
+ else{let mezz=luasDasar*Math.min(Math.max(n('estMezz'),0),100)/100;luasBangun=luasDasar+mezz;tarif=n('estHarga1');rincian=`Lantai dasar ${f(luasDasar,1)} m² + mezzanine ${f(mezz,1)} m² (${f(n('estMezz'),0)}%) = ${f(luasBangun,1)} m²`}
+ let totalJM=luasBangun*tarif,totalJasa=totalJM*n('estJasaPersen')/100;
+ let utama=skema=='jm'?`ESTIMASI JASA + MATERIAL mulai ${rp(totalJM)}`:`ESTIMASI JASA SAJA mulai ${rp(totalJasa)}`;
+ $('estimasiOut').innerText=`${utama}\n${rincian}\nTarif jasa+material mulai ${rp(tarif)}/m² luas bangunan\nJasa + material = ${rp(totalJM)}\nJasa saja (${f(n('estJasaPersen'),0)}% editable) = ${rp(totalJasa)}\nMaterial saja (selisih) ≈ ${rp(totalJM-totalJasa)}\nBelum termasuk: tanah, perizinan, pagar, furnitur, dan pekerjaan khusus. Harga final sesudah survei, gambar, dan spesifikasi disepakati.`;}
  // baja mm -> cm2, cm4
  let H=n('bajaH'),B=n('bajaB'),tw=n('bajaTw'),tf=n('bajaTf'),type=$('bajaT').value,A,Ix;
  if(type=='wf'){A=(2*B*tf+(H-2*tf)*tw)/100;Ix=(B*H**3-(B-tw)*(H-2*tf)**3)/12/10000}
