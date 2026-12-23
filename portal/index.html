@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Portal Jago Tukang — Terlengkap & Presisi</title><!-- portal v11 estimasi harga rumah 2026-12-23 --><style>
+<title>Portal Jago Tukang — Terlengkap & Presisi</title><!-- portal v12 estimasi sinkron denah 3D 2026-12-23 --><style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f4f6f8;color:#17212b}
 header{background:linear-gradient(135deg,#0b3d5c,#0e7c86);color:#fff;padding:20px}header h1{margin:0 0 4px;font-size:26px}header p{margin:0;opacity:.94;line-height:1.45;font-size:15px}
 .modulNav{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:1180px;margin:14px auto 0;padding:0 14px}
@@ -46,7 +46,7 @@ footer{padding:26px;text-align:center;color:#5b6b78;line-height:1.6}@media print
 <header><h1>Portal Jago Tukang</h1><p>25 modul perencanaan &amp; konstruksi. Ketuk modul di bawah untuk langsung membuka — denah 2D/3D, RAB, sampai kalkulator SNI.</p></header>
 <nav class="modulNav" aria-label="Modul utama">
 <a class="modulBtn" href="#estimasi"><b>Estimasi Harga Rumah</b><span>1 lantai, 2 lantai, mezzanine: jasa+material atau jasa saja</span></a>
-<a class="modulBtn" href="#gambar"><b>Denah 2D &amp; 3D</b><span>Rumah 2 lantai: denah editable, perabot digeser, jalan di dalam 3D</span></a>
+<a class="modulBtn" href="#gambar"><b>Denah 2D &amp; 3D</b><span id="gambarNavSub">Mengikuti pilihan estimasi: 1 lantai, 2 lantai, atau mezzanine</span></a>
 <a class="modulBtn" href="#rab"><b>RAB &amp; RAP</b><span>Anggaran editable, overhead, PPN, ekspor CSV</span></a>
 <a class="modulBtn" href="#balokSni"><b>Balok SNI</b><span>SNI 2847: aman/boros + saran tulangan hemat</span></a>
 <a class="modulBtn" href="#telapakSni"><b>Pondasi Telapak</b><span>Daya dukung tanah, geser pons, saran ukuran</span></a>
@@ -62,18 +62,18 @@ footer{padding:26px;text-align:center;color:#5b6b78;line-height:1.6}@media print
 const $=id=>document.getElementById(id),n=id=>parseFloat($(id).value)||0,
 f=(x,d=2)=>Number(x).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d}),
 rp=x=>'Rp'+Math.round(x).toLocaleString('id-ID'),PI=Math.PI;
-function sec(id,t,s,b){let ld=$('gridLoading');if(ld)ld.remove();$('grid').insertAdjacentHTML('beforeend',`<section id="${id}"><h2>${t}</h2><div class="sub">${s}</div>${b}<div class="out" id="${id}Out"></div></section>`)}
+function sec(id,t,s,b){let ld=$('gridLoading');if(ld)ld.remove();$('grid').insertAdjacentHTML('beforeend',`<section id="${id}"><h2>${t}</h2><div class="sub" id="${id}Sub">${s}</div>${b}<div class="out" id="${id}Out"></div></section>`)}
 const I=(id,l,v)=>`<label>${l}</label><input id="${id}" type="number" step="any" value="${v}" oninput="calc()">`;
 const S=(id,l,o)=>`<label>${l}</label><select id="${id}" onchange="calc()">${o.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select>`;
 const R=(a,b)=>`<div class="row"><div>${a}</div><div>${b}</div></div>`;
 
 // 0 ESTIMASI HARGA RUMAH
 sec('estimasi','Estimasi Harga Pembangunan Rumah','Dari ukuran bangunan di denah (panjang × lebar). Pilih 1 lantai, 2 lantai, atau mezzanine, lalu jasa+material atau jasa saja. Harga mulai Jago Tukang, editable; hasil estimasi awal, bukan penawaran final — spesifikasi, lokasi, dan kondisi lahan menentukan harga akhir.',
-S('estJenis','Jenis rumah',[['1','1 lantai'],['2','2 lantai'],['mezz','Mezzanine']])+
+`<label>Jenis rumah (denah & 3D mengikuti pilihan ini)</label><select id="estJenis" onchange="calc();denahSyncMode(true)"><option value="1">1 lantai</option><option value="2">2 lantai</option><option value="mezz">Mezzanine</option></select>`+
 S('estSkema','Skema harga',[['jm','Jasa + material'],['jasa','Jasa saja']])+
-R(I('estMezz','Luas mezzanine dari lantai dasar (%)',50),I('estJasaPersen','Porsi jasa dari harga jasa+material (%, editable)',35))+
+R(`<label>Luas mezzanine dari lantai dasar (%)</label><input id="estMezz" type="number" step="any" value="50" oninput="calc();denahSyncMode(false)">`,I('estJasaPersen','Porsi jasa dari harga jasa+material (%, editable)',35))+
 R(I('estHarga1','Harga mulai 1 lantai jasa+material (Rp/m²)',3800000),I('estHarga2','Harga mulai 2 lantai jasa+material (Rp/m²)',5500000))+
-'<p class="sub">Ukuran mengikuti Panjang/Lebar bangunan pada modul Denah di bawah. Mezzanine dihitung lantai dasar penuh + luas mezzanine. Jasa saja memakai porsi jasa editable di atas (asumsi awal, sesuaikan kesepakatan). Hubungi WhatsApp 0812-1034-7751 untuk penawaran pasti setelah survei & spesifikasi.</p>');
+'<p class="sub">Ukuran mengikuti Panjang/Lebar bangunan pada modul Denah di bawah, dan tampilan denah 2D/3D langsung mengikuti pilihan jenis rumah ini. Mezzanine dihitung lantai dasar penuh + luas mezzanine. Jasa saja memakai porsi jasa editable di atas (asumsi awal, sesuaikan kesepakatan). Hubungi WhatsApp 0812-1034-7751 untuk penawaran pasti setelah survei & spesifikasi.</p>');
 // 1 BAJA
 sec('baja','Profil Baja','WF/I, UNP, siku, hollow, pipa. Properti dari geometri penampang; berat = luas × 0,785 kg/m per cm².',
 S('bajaT','Jenis profil',[['wf','WF / I-Beam'],['unp','UNP / Channel'],['siku','Siku sama kaki'],['hollow','Hollow persegi'],['pipa','Pipa bulat']])+
@@ -151,7 +151,7 @@ R(I('lapTukang','Tukang',8),I('lapPekerja','Pekerja',6))+`<label>Material masuk<
 sec('cco','CCO / Addendum','Pekerjaan tambah, kurang, nilai kontrak baru, persentase perubahan.',
 R(I('ccoAwal','Nilai kontrak awal (Rp)',1000000000),I('ccoTambah','Pekerjaan tambah (Rp)',75000000))+R(I('ccoKurang','Pekerjaan kurang (Rp)',25000000),I('ccoPPN','PPN (%)',11)));
 // 18 GAMBAR + STRUKTUR
-sec('gambar','Gambar Kerja Denah — Editor 2D, Perabot & Jalan 3D','Contoh rumah 2 lantai (lantai 1 & 2, tangga, kamar mandi 1,6×2,2 m proporsional) di grid meter, langsung jadi tampilan 3D dua lantai. Isi perabot lalu geser posisinya di denah, putar 90°, ubah ukurannya — perabot tampil di 3D. Tekan "Jalan di dalam rumah" untuk masuk dan berjalan di dalam rumah 3D (seret untuk menoleh, tombol panah untuk melangkah, naik/turun lantai). Dinding, pondasi, pintu, jendela, kolom, tangga, atap, lantai semua berdimensi dan volume materialnya terhitung.',
+sec('gambar','Gambar Kerja Denah — Editor 2D, Perabot & Jalan 3D','Tampilan mengikuti pilihan Estimasi Harga Rumah: 1 lantai, 2 lantai, atau mezzanine. Contoh denah di grid meter langsung jadi tampilan 3D yang sama. Isi perabot lalu geser posisinya di denah, putar 90°, ubah ukurannya — perabot tampil di 3D. Tekan "Jalan di dalam rumah" untuk masuk dan berjalan di dalam rumah 3D (seret untuk menoleh, tombol panah untuk melangkah, naik/turun lantai). Dinding, pondasi, pintu, jendela, kolom, tangga, atap, lantai semua berdimensi dan volume materialnya terhitung.',
 R(I('gamP','Panjang bangunan (m)',10),I('gamL','Lebar bangunan (m)',8))+I('gamTebal','Tebal dinding baru (m)',0.15)+'<div id="denahEditor"></div>');
 sec('struktur','Kalkulator Struktur','Balok baja/beton, momen, geser, tegangan, lendutan, kolom. Estimasi awal.',
 R(I('strBentang','Bentang balok (m)',6),I('strBeban','Beban merata (kN/m)',12))+R(I('strE','Modulus E (GPa)',200),I('strI','Momen inersia I (cm⁴)',2000))+
@@ -218,7 +218,8 @@ function calc(){
  else{let mezz=luasDasar*Math.min(Math.max(n('estMezz'),0),100)/100;luasBangun=luasDasar+mezz;tarif=n('estHarga1');rincian=`Lantai dasar ${f(luasDasar,1)} m² + mezzanine ${f(mezz,1)} m² (${f(n('estMezz'),0)}%) = ${f(luasBangun,1)} m²`}
  let totalJM=luasBangun*tarif,totalJasa=totalJM*n('estJasaPersen')/100;
  let utama=skema=='jm'?`ESTIMASI JASA + MATERIAL mulai ${rp(totalJM)}`:`ESTIMASI JASA SAJA mulai ${rp(totalJasa)}`;
- $('estimasiOut').innerText=`${utama}\n${rincian}\nTarif jasa+material mulai ${rp(tarif)}/m² luas bangunan\nJasa + material = ${rp(totalJM)}\nJasa saja (${f(n('estJasaPersen'),0)}% editable) = ${rp(totalJasa)}\nMaterial saja (selisih) ≈ ${rp(totalJM-totalJasa)}\nBelum termasuk: tanah, perizinan, pagar, furnitur, dan pekerjaan khusus. Harga final sesudah survei, gambar, dan spesifikasi disepakati.`;}
+ let tampilan=jenis=='1'?'1 lantai (lantai 2 & tangga disembunyikan)':jenis=='2'?'2 lantai (kedua lantai ditampilkan)':'mezzanine '+f(Math.min(Math.max(n('estMezz'),0),100),0)+'% (plat mezzanine sebagian + railing ditampilkan)';
+ $('estimasiOut').innerText=`${utama}\nTampilan denah & 3D: ${tampilan}\n${rincian}\nTarif jasa+material mulai ${rp(tarif)}/m² luas bangunan\nJasa + material = ${rp(totalJM)}\nJasa saja (${f(n('estJasaPersen'),0)}% editable) = ${rp(totalJasa)}\nMaterial saja (selisih) ≈ ${rp(totalJM-totalJasa)}\nBelum termasuk: tanah, perizinan, pagar, furnitur, dan pekerjaan khusus. Harga final sesudah survei, gambar, dan spesifikasi disepakati.`;}
  // baja mm -> cm2, cm4
  let H=n('bajaH'),B=n('bajaB'),tw=n('bajaTw'),tf=n('bajaTf'),type=$('bajaT').value,A,Ix;
  if(type=='wf'){A=(2*B*tf+(H-2*tf)*tw)/100;Ix=(B*H**3-(B-tw)*(H-2*tf)**3)/12/10000}
@@ -302,7 +303,33 @@ function drawKurva(plan,actual){let c=$('kurvaCv'),x=c.getContext('2d');c.width=
 // ===== EDITOR DENAH INTERAKTIF JAGO TUKANG =====
 // Grid meter, dinding melintang & memanjang, pondasi, pintu, jendela, kolom,
 // ruangan, dimensi, pilih/geser, hapus, undo/redo, simpan lokal, ekspor PNG/SVG/JSON.
-let denahEls=[],denahTool='dinding',denahSel=-1,denahDrag=null,denahUndo=[],denahRedo=[],denahLot={p:0,l:0},denahFloor=1;
+let denahEls=[],denahTool='dinding',denahSel=-1,denahDrag=null,denahUndo=[],denahRedo=[],denahLot={p:0,l:0},denahFloor=1,denahMode='1';
+function denahModeNow(){let e=$('estJenis');return e&&['1','2','mezz'].includes(e.value)?e.value:denahMode}
+function denahMezzPct(){let e=$('estMezz'),v=e?parseFloat(e.value):50;return Math.min(Math.max(isNaN(v)?50:v,0),100)}
+function denahModeLabel(mode){return mode=='1'?'1 lantai':mode=='2'?'2 lantai':'mezzanine '+Math.round(denahMezzPct())+'%'}
+function denahIsOuterWall(el,P,L){if(el.type!='wall')return false;let e=0.06;return (Math.abs(el.x1)<e&&Math.abs(el.x2)<e)||(Math.abs(el.x1-P)<e&&Math.abs(el.x2-P)<e)||(Math.abs(el.y1)<e&&Math.abs(el.y2)<e)||(Math.abs(el.y1-L)<e&&Math.abs(el.y2-L)<e)}
+function denahVisibleEls(els,P,L,mode){mode=mode||denahModeNow();P=P||10;L=L||8;
+ if(mode=='2')return els.slice();
+ if(mode=='1')return els.filter(el=>(el.floor||1)==1&&el.type!='stair'&&!(el.type=='room'&&/^tangga$/i.test(el.name||'')));
+ return els.filter(el=>{let fl=el.floor||1;if(fl==1)return true;
+  if(el.type=='stair'||el.type=='dim'||el.type=='column')return true;
+  if(el.type=='wall')return denahIsOuterWall(el,P,L);
+  if(el.type=='window')return el.x<0.45||el.x>P-0.45||el.y<0.45||el.y>L-0.45;
+  return false})}
+function denahSyncMode(announce){denahMode=denahModeNow();
+ if(denahMode=='1')denahFloor=1;
+ if(typeof denahCam!='undefined'&&denahMode=='1')denahCam.walk.floor=1;
+ let label=denahModeLabel(denahMode);
+ let nav=$('gambarNavSub');if(nav)nav.textContent='Tampilan sekarang: '+label+' — mengikuti pilihan estimasi';
+ let sub=$('gambarSub');if(sub)sub.textContent='Tampilan sekarang '+label+', mengikuti pilihan Estimasi Harga Rumah di atas. Denah editable di grid meter, perabot bisa digeser, dan mode jalan mengikuti lantai yang tampil. Ganti jenis rumah pada modul Estimasi untuk mengubah tampilan 1 lantai / 2 lantai / mezzanine.';
+ let note=$('denahModeNote');if(note)note.textContent='Jenis rumah: '+label+'. Denah 2D, 3D, statistik, dan mode jalan sinkron dengan pilihan estimasi.';
+ document.querySelectorAll('[data-floor]').forEach(b=>{let f=+b.dataset.floor;
+  b.style.display=(denahMode=='1'&&f==2)?'none':'';
+  b.textContent=f==1?'🏠 Lantai 1':denahMode=='mezz'?'🏠 Mezzanine':'🏠 Lantai 2';
+  b.classList.toggle('denActive',f==denahFloor)});
+ let wf=$('denWalkFloor2');if(wf){wf.style.display=denahMode=='1'?'none':'';wf.textContent=denahMode=='mezz'?'Naik ke Mezzanine':'Naik ke Lantai 2'}
+ if($('denahSvg')){denahRender();denahStats()}
+ if(announce)denahMsg('Tampilan denah & 3D sekarang '+label+', sinkron dengan pilihan estimasi. Gambar lantai lain tidak dihapus, hanya disembunyikan bila tidak sesuai jenis rumah.')}
 const DENAH_KEY='portalJagoDenahV4',DENAH_FH=3.2;
 const DENAH_FURN={
  sofa:{label:'Sofa',w:2.0,d:0.85,h:0.85,color:[70,130,160]},
@@ -372,7 +399,7 @@ function denahPreset(){let P=n('gamP')||10,L=n('gamL')||8,t=n('gamTebal')||0.15;
   {type:'dim',floor:2,z:Z(2),x1:-0.7,y1:0,x2:-0.7,y2:L}
  ]}
 function denahPushUndo(){denahUndo.push(JSON.stringify(denahEls));if(denahUndo.length>60)denahUndo.shift();denahRedo=[]}
-function denahSave(silent){try{localStorage.setItem(DENAH_KEY,JSON.stringify({p:n('gamP'),l:n('gamL'),floor:denahFloor,els:denahEls}))}catch(e){}
+function denahSave(silent){try{localStorage.setItem(DENAH_KEY,JSON.stringify({p:n('gamP'),l:n('gamL'),floor:denahFloor,mode:denahModeNow(),mezzPct:denahMezzPct(),els:denahEls}))}catch(e){}
  if(!silent)denahMsg('Denah tersimpan di perangkat ini.')}
 function denahMsg(t){let e=$('denahMsg');if(e)e.textContent=t}
 function initDenah(){
@@ -380,7 +407,7 @@ function initDenah(){
  <div class="denTools" role="tablist" aria-label="Pilih lantai">
   <button type="button" data-floor="1" onclick="denahSetFloor(1)">🏠 Lantai 1</button>
   <button type="button" data-floor="2" onclick="denahSetFloor(2)">🏠 Lantai 2</button>
-  <span class="sub" style="align-self:center">Contoh: rumah 2 lantai + tangga. Tampilan 3D selalu menampilkan kedua lantai.</span>
+  <span class="sub" id="denahModeNote" style="align-self:center">Jenis rumah mengikuti pilihan estimasi.</span>
  </div>
  <div class="denTools" role="toolbar" aria-label="Alat gambar denah">
   ${[['pilih','↖ Pilih/Geser'],['dinding','▬ Dinding'],['pondasi','┄ Pondasi'],['pintu','🚪 Pintu'],['jendela','▦ Jendela'],['kolom','■ Kolom'],['ruangan','▭ Ruangan'],['perabot','🛋 Perabot'],['tangga','🪜 Tangga'],['dimensi','↔ Dimensi'],['hapus','⌫ Hapus']].map(t=>`<button type="button" data-tool="${t[0]}" onclick="denahSetTool('${t[0]}')">${t[1]}</button>`).join('')}
@@ -449,7 +476,7 @@ function initDenah(){
   </div>
   <div class="walkFloor">
    <button type="button" onclick="denahWalkFloor(1)">Lantai 1</button>
-   <button type="button" onclick="denahWalkFloor(2)">Naik ke Lantai 2</button>
+   <button type="button" id="denWalkFloor2" onclick="denahWalkFloor(2)">Naik ke Lantai 2</button>
    <button type="button" onclick="denahWalkToggle()">Keluar mode jalan</button>
   </div>
  </div>
@@ -486,7 +513,7 @@ function initDenah(){
  svg.addEventListener('pointermove',denahMove);
  svg.addEventListener('pointerup',denahUp);
  svg.addEventListener('pointercancel',()=>{denahDrag=null;denahRender()});
- denah3dInit();
+ denah3dInit();denahSyncMode(false);
  document.addEventListener('keydown',e=>{
   if(!document.getElementById('gambar'))return;
   let tag=(e.target||{}).tagName;if(tag=='INPUT'||tag=='TEXTAREA'||tag=='SELECT')return;
@@ -498,9 +525,10 @@ function initDenah(){
  });
  if(location.hash=='#uji-denah')setTimeout(denahSelfTest,300);
 }
-function denahSetFloor(f){denahFloor=f;denahSel=-1;
+function denahSetFloor(f){denahMode=denahModeNow();if(denahMode=='1')f=1;denahFloor=f;denahSel=-1;
  document.querySelectorAll('[data-floor]').forEach(b=>b.classList.toggle('denActive',+b.dataset.floor==f));
- denahRender();denahMsg('Menampilkan denah Lantai '+f+'. Elemen baru masuk ke lantai ini; tampilan 3D menampilkan kedua lantai.')}
+ denahRender();let nama=f==1?'Lantai 1':denahMode=='mezz'?'Mezzanine':'Lantai 2';
+ denahMsg('Menampilkan denah '+nama+' ('+denahModeLabel(denahMode)+'). Elemen baru masuk ke lantai ini; tampilan 3D sinkron dengan pilihan estimasi.')}
 function denahSetTool(t){denahTool=t;document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('denActive',b.dataset.tool==t));
  denahShowGroup(['dinding','pondasi','pintu','jendela','kolom','ruangan','perabot'].includes(t)?t:'info');
  const hint={pilih:'Ketuk elemen untuk memilih, seret untuk menggeser.',dinding:'Seret di grid untuk menggambar dinding, melintang atau memanjang.',pondasi:'Seret mengikuti garis dinding untuk menggambar pondasi (garis putus-putus).',pintu:'Ketuk pada dinding untuk menaruh pintu, lalu Putar 90° bila perlu.',jendela:'Ketuk pada dinding untuk menaruh jendela, lalu Putar 90° bila perlu.',kolom:'Ketuk titik grid untuk menaruh kolom.',ruangan:'Isi nama ruangan, lalu seret membentuk kotak ruangan.',perabot:'Pilih jenis perabot, lalu ketuk denah untuk menaruhnya. Geser dengan Pilih/Geser.',tangga:'Ketuk untuk menaruh tangga lurus 1,6×4,8 m di lantai ini.',dimensi:'Seret dari titik ke titik untuk garis dimensi berlabel panjang.',hapus:'Ketuk elemen yang mau dihapus.'};
@@ -512,7 +540,8 @@ function denahPt(e){let svg=$('denahSvg'),r=svg.getBoundingClientRect(),v=denahV
 function denahConstrain(a,b){if($('denSiku')&&$('denSiku').checked){
  if(Math.abs(b.x-a.x)>=Math.abs(b.y-a.y))b.y=a.y;else b.x=a.x}return b}
 function denahHit(p){let best=-1,bd=0.45;
- denahEls.forEach((el,i)=>{if((el.floor||1)!=denahFloor)return;let d=9;
+ let vis=new Set(denahVisibleEls(denahEls,n('gamP')||10,n('gamL')||8));
+ denahEls.forEach((el,i)=>{if(!vis.has(el)||(el.floor||1)!=denahFloor)return;let d=9;
   if(el.type=='wall'||el.type=='found'||el.type=='dim')d=denahSegDist(p,el);
   else if(el.type=='furn'){let a=(el.ang||0)*Math.PI/180,dx=p.x-el.x,dy=p.y-el.y;
    let lx=dx*Math.cos(a)+dy*Math.sin(a),ly=-dx*Math.sin(a)+dy*Math.cos(a);
@@ -580,7 +609,7 @@ function denahRotateSel(){let el=denahEls[denahSel];
  if(!el||(el.type!='door'&&el.type!='window'&&el.type!='furn')){denahMsg('Pilih pintu/jendela/perabot dulu, lalu putar.');return}
  denahPushUndo();el.ang=((el.ang||0)+90)%(el.type=='furn'?360:180);denahAfter('Diputar 90°.')}
 function denahClear(){denahPushUndo();denahEls=[];denahSel=-1;denahAfter('Denah dikosongkan. Undo untuk mengembalikan.')}
-function denahPresetLoad(){denahPushUndo();denahEls=denahPreset();denahSel=-1;denahFloor=1;denahSetFloor(1);denahAfter('Contoh rumah 2 lantai + perabot dimuat. Geser perabotnya, atau tekan Jalan di dalam rumah.')}
+function denahPresetLoad(){denahPushUndo();denahEls=denahPreset();denahSel=-1;denahFloor=1;denahSetFloor(1);denahSyncMode(false);denahAfter('Contoh denah dimuat sebagai '+denahModeLabel(denahModeNow())+' mengikuti pilihan estimasi. Geser perabotnya, atau tekan Jalan di dalam rumah.')}
 function denahElSVG(el,i,forExport){let sel=i==denahSel&&!forExport,sc=sel?'#e07a2f':null;
  if(el.type=='room'){let fs=Math.max(0.16,Math.min(0.34,(el.w-0.24)/Math.max(el.name.length*0.62,1),el.h*0.2));
   let sub=el.w<2?`${dFmt(el.w)}×${dFmt(el.h)} m`:`${dFmt(el.w)} × ${dFmt(el.h)} m · ${dFmt(el.w*el.h)} m²`,fs2=Math.max(0.11,Math.min(0.27,(el.w-0.24)/Math.max(sub.length*0.55,1)));
@@ -628,12 +657,19 @@ function denahSVGString(forExport){let v=denahView(),g='';
   g+=`<line x1="0" y1="${y}" x2="${v.P}" y2="${y}" stroke="${major?'#cfdde6':'#e8f0f4'}" stroke-width="${major?0.025:0.015}"/>`;
   if(major)g+=`<text x="-1.05" y="${y+0.1}" font-size="0.3" fill="#5b6b78" text-anchor="middle" font-family="system-ui,Arial">${Math.round(y)}</text>`}
  let order={room:0,stair:1,found:2,wall:3,window:4,door:5,column:6,furn:6.5,dim:7};
- let body=denahEls.map((el,i)=>({el,i})).filter(o=>(o.el.floor||1)==denahFloor).sort((a,b)=>(order[a.el.type]??9)-(order[b.el.type]??9)).map(o=>denahElSVG(o.el,o.i,forExport)).join('');
+ let vis=new Set(denahVisibleEls(denahEls,v.P,v.L));
+ let body=denahEls.map((el,i)=>({el,i})).filter(o=>vis.has(o.el)&&(o.el.floor||1)==denahFloor).sort((a,b)=>(order[a.el.type]??9)-(order[b.el.type]??9)).map(o=>denahElSVG(o.el,o.i,forExport)).join('');
  let prev='';
  if(denahDrag&&denahDrag.mode=='draw'){let a=denahDrag.start,b=denahDrag.cur;
   if(denahDrag.tool=='ruangan')prev=`<rect x="${Math.min(a.x,b.x)}" y="${Math.min(a.y,b.y)}" width="${Math.abs(b.x-a.x)}" height="${Math.abs(b.y-a.y)}" fill="#e07a2f33" stroke="#e07a2f" stroke-width="0.04" stroke-dasharray="0.15 0.1"/>`;
   else prev=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#e07a2f" stroke-width="0.12" stroke-dasharray="0.2 0.12"/><text x="${(a.x+b.x)/2}" y="${(a.y+b.y)/2-0.2}" font-size="0.34" font-weight="700" fill="#e07a2f" text-anchor="middle" font-family="system-ui,Arial">${dFmt(Math.hypot(b.x-a.x,b.y-a.y))} m</text>`}
- return `<rect x="${v.x}" y="${v.y}" width="${v.w}" height="${v.h}" fill="#fbfdff"/><rect x="0" y="0" width="${v.P}" height="${v.L}" fill="#ffffff" stroke="#0b3d5c" stroke-width="0.05"/>${g}${body}${prev}<text x="${v.P/2}" y="${v.L+1.15}" font-size="0.36" font-weight="700" fill="#17212b" text-anchor="middle" font-family="system-ui,Arial">Denah Lantai ${denahFloor} · ${dFmt(v.P)} × ${dFmt(v.L)} m — Jago Tukang</text>`}
+ let mezz='';if(denahModeNow()=='1'){let st=denahEls.find(e=>e.type=='stair'&&(e.floor||1)==1);
+  if(st&&denahFloor==1)mezz=`<rect x="${st.x}" y="${st.y}" width="${st.w}" height="${st.h}" fill="#eef7f7" stroke="#9fc6c9" stroke-width="0.03"/><text x="${st.x+st.w/2}" y="${st.y+st.h/2}" font-size="0.3" font-weight="700" fill="#0b3d5c" text-anchor="middle" font-family="system-ui,Arial" transform="rotate(-90 ${st.x+st.w/2} ${st.y+st.h/2})">Ruang Santai</text>`}
+ else if(denahModeNow()=='mezz'){let pct=denahMezzPct(),depth=v.L*pct/100,y0=v.L-depth;
+  if(denahFloor==2)mezz=`<rect x="0" y="${y0}" width="${v.P}" height="${depth}" fill="#ffe1a8" fill-opacity="0.55" stroke="#c47b12" stroke-width="0.06"/><line x1="0" y1="${y0}" x2="${v.P}" y2="${y0}" stroke="#7a4a08" stroke-width="0.09" stroke-dasharray="0.28 0.14"/><text x="${v.P/2}" y="${y0+Math.max(depth/2,0.35)}" font-size="0.42" font-weight="800" fill="#7a4a08" text-anchor="middle" font-family="system-ui,Arial">MEZZANINE ${Math.round(pct)}% · ${dFmt(v.P*depth)} m²</text><text x="${v.P/2}" y="${y0-0.18}" font-size="0.28" font-weight="700" fill="#7a4a08" text-anchor="middle" font-family="system-ui,Arial">RAILING / VOID KE LANTAI 1</text>`;
+  else mezz=`<rect x="0" y="${y0}" width="${v.P}" height="${depth}" fill="#ffe1a8" fill-opacity="0.22" stroke="#c47b12" stroke-width="0.05" stroke-dasharray="0.3 0.18"/><text x="${v.P/2}" y="${y0+0.42}" font-size="0.32" font-weight="800" fill="#7a4a08" text-anchor="middle" font-family="system-ui,Arial">MEZZANINE DI ATAS ${Math.round(pct)}%</text>`}
+ let floorName=denahFloor==1?'Lantai 1':denahModeNow()=='mezz'?'Mezzanine':'Lantai 2';
+ return `<rect x="${v.x}" y="${v.y}" width="${v.w}" height="${v.h}" fill="#fbfdff"/><rect x="0" y="0" width="${v.P}" height="${v.L}" fill="#ffffff" stroke="#0b3d5c" stroke-width="0.05"/>${g}${body}${mezz}${prev}<text x="${v.P/2}" y="${v.L+1.15}" font-size="0.36" font-weight="700" fill="#17212b" text-anchor="middle" font-family="system-ui,Arial">Denah ${floorName} (${denahModeLabel(denahModeNow())}) · ${dFmt(v.P)} × ${dFmt(v.L)} m — Jago Tukang</text>`}
 function denahRender(){let svg=$('denahSvg');if(!svg)return;let v=denahView();
  denahLot={p:v.P,l:v.L};
  svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);
@@ -641,14 +677,14 @@ function denahRender(){let svg=$('denahSvg');if(!svg)return;let v=denahView();
 function denahStats(){if(!$('gambarOut'))return;let P=n('gamP')||10,L=n('gamL')||8;
  if(P!=denahLot.p||L!=denahLot.l)denahRender();
  let opts=denahOpts(),v=denahVolumes(denahEls,P,L,opts);
- let rooms=denahEls.filter(e=>e.type=='room');
+ let rooms=denahVisibleEls(denahEls,P,L,opts.mode).filter(e=>e.type=='room');
  let wallLines=Object.keys(v.wall).map(m=>{let w=v.wall[m],mat=DENAH_MAT[m]||DENAH_MAT.bata;
   return `Dinding ${mat.label}: panjang ${dFmt(w.len)} m, luas bersih ${dFmt(w.area)} m², volume pasangan ${dFmt(w.vol)} m³, kebutuhan ≈ ${Math.ceil(w.units).toLocaleString('id-ID')} ${mat.unitLabel}`}).join('\n');
- $('gambarOut').innerText=`Luas tapak = ${f(P*L)} m² (${dFmt(P)} × ${dFmt(L)} m) · ${v.floors} lantai · luas lantai total ≈ ${f(v.floorArea)} m²
+ $('gambarOut').innerText=`Luas tapak = ${f(P*L)} m² (${dFmt(P)} × ${dFmt(L)} m) · jenis ${denahModeLabel(opts.mode)} · luas lantai total ≈ ${f(v.floorArea)} m²
 ${wallLines||'Dinding: belum ada'}
 Pondasi: panjang ${dFmt(v.found.len)} m, volume pasangan ${dFmt(v.found.vol)} m³, galian ≈ ${dFmt(v.found.galian)} m³, urugan kembali ≈ ${dFmt(v.found.urugan)} m³
 Kolom ${v.column.n} buah, beton kolom ≈ ${dFmt(v.column.vol)} m³ · Pintu ${v.door} · Jendela ${v.window} · Luas bukaan ${dFmt(v.opening)} m²
-Perabot: ${v.furn} buah (geser/putar di denah, tampil di 3D & mode jalan)\nPlat lantai 1 + dak lantai 2: volume plat ≈ ${dFmt(v.floorVol)} m³ · Tangga ${v.stair} titik, beton tangga ≈ ${dFmt(v.stairVol)} m³
+Perabot: ${v.furn} buah (geser/putar di denah, tampil di 3D & mode jalan)\n${opts.mode=='1'?'Plat lantai 1':opts.mode=='mezz'?'Plat lantai 1 + plat mezzanine':'Plat lantai 1 + dak lantai 2'}: volume plat ≈ ${dFmt(v.floorVol)} m³ · Tangga ${v.stair} titik, beton tangga ≈ ${dFmt(v.stairVol)} m³
 Atap: luas miring ≈ ${dFmt(v.roofArea)} m²${v.genteng?`, genteng ≈ ${v.genteng.toLocaleString('id-ID')} keping`:''}
 Ruangan: ${rooms.length?rooms.map(r=>`${r.name} (Lt${r.floor||1}) ${dFmt(r.w*r.h)} m²`).join(', '):'belum ada'}
 Kebutuhan material belum termasuk waste 5–10% dan mortar/plester. Denah skematik editable, bukan gambar IMB/PBG resmi. Tersimpan otomatis di perangkat ini.`}
@@ -667,7 +703,7 @@ function denahExportPNG(){let v=denahView(),scale=160;
 function denahExportJSON(){denahDownload(new Blob([JSON.stringify({p:n('gamP'),l:n('gamL'),floor:denahFloor,els:denahEls},null,2)],{type:'application/json'}),'denah-jago-tukang.json');denahMsg('JSON denah diunduh, bisa diimpor lagi.')}
 function denahImportJSON(inp){let file=inp.files&&inp.files[0];if(!file)return;
  file.text().then(t=>{let d=JSON.parse(t);if(!Array.isArray(d.els))throw new Error('format');
-  denahPushUndo();denahEls=d.els;denahEls.forEach(e=>{e.floor=e.floor||1;if(e.z==null)e.z=(e.floor-1)*DENAH_FH});if(d.p)$('gamP').value=d.p;if(d.l)$('gamL').value=d.l;denahSel=-1;denahFloor=d.floor||1;denahSetFloor(denahFloor);
+  denahPushUndo();denahEls=d.els;denahEls.forEach(e=>{e.floor=e.floor||1;if(e.z==null)e.z=(e.floor-1)*DENAH_FH});if(d.p)$('gamP').value=d.p;if(d.l)$('gamL').value=d.l;denahSel=-1;if(d.mode&&$('estJenis'))$('estJenis').value=d.mode;if(d.mezzPct!=null&&$('estMezz'))$('estMezz').value=d.mezzPct;denahFloor=d.floor||1;denahSyncMode(false);denahSetFloor(denahFloor);calc();
   denahAfter('Denah JSON diimpor.')}).catch(()=>denahMsg('File JSON tidak valid.'));
  inp.value=''}
 
@@ -752,16 +788,18 @@ function denahFurnFaces(el){let c=DENAH_FURN[el.kind]||DENAH_FURN.sofa,w=el.w,d=
  else if(el.kind=='kitchen'){B(0,0,w/2,d/2,0,h-0.05,col);B(0,0,w/2,d/2,h-0.05,h,[60,66,70])}
  else B(0,0,w/2,d/2,0,h,col);
  faces.forEach(f=>f.tag=3);return faces}
-function denah3DFaces(els,P,L,opts){els.forEach(denahElDef);let faces=[];
+function denah3DFaces(els,P,L,opts){let stairEls=els.filter(e=>e.type=='stair'&&(e.floor||1)==1);els=denahVisibleEls(els,P,L,opts.mode);els.forEach(denahElDef);let faces=[];
  const tag=(arr,t)=>{arr.forEach(f=>f.tag=t);return arr};
  let fc=opts.floorMat=='granit'?[105,108,112]:opts.floorMat=='semen'?[175,172,165]:[222,214,196];
  faces.push(...tag(denahBoxFaces(P/2,L/2,P/2,L/2,0,-opts.floorT,0,fc,1),2)); // plat lantai
  let pal=[[240,214,170],[190,225,200],[200,215,240],[245,205,205],[225,210,240],[210,235,225]];
  els.filter(e=>e.type=='room').forEach((r,i)=>faces.push(...tag(denahBoxFaces(r.x+r.w/2,r.y+r.h/2,r.w/2,r.h/2,0,(r.z||0),(r.z||0)+0.015,pal[i%pal.length],0.18),2.2)));
+ if(opts.mode=='1')stairEls.forEach(st=>faces.push(...tag(denahBoxFaces(st.x+st.w/2,st.y+st.h/2,st.w/2,st.h/2,0,0,0.015,[210,235,225],0.35),2.2)));
  let maxFloor=els.reduce((a,e)=>Math.max(a,e.floor||1),1);
- if(maxFloor>1){ // dak lantai 2 dengan lubang tangga (void)
+ if(opts.mode=='mezz'||maxFloor>1){ // dak lantai 2 / plat mezzanine sebagian, dengan lubang tangga (void)
   let slabT=Math.max(opts.floorT,0.15),z1=DENAH_FH,z0=z1-slabT,voids=els.filter(e=>e.type=='stair'&&(e.floor||1)>1);
-  let pieces=[{x:0,y:0,w:P,h:L}];
+  let mezzDepth=opts.mode=='mezz'?L*Math.min(Math.max(opts.mezzPct==null?50:opts.mezzPct,0),100)/100:L;
+  let pieces=mezzDepth>0.01?[{x:0,y:L-mezzDepth,w:P,h:mezzDepth}]:[];
   voids.forEach(vd=>{let next=[];pieces.forEach(pc=>{
    if(vd.x>=pc.x+pc.w||vd.x+vd.w<=pc.x||vd.y>=pc.y+pc.h||vd.y+vd.h<=pc.y){next.push(pc);return}
    if(vd.x>pc.x)next.push({x:pc.x,y:pc.y,w:vd.x-pc.x,h:pc.h});
@@ -770,7 +808,11 @@ function denah3DFaces(els,P,L,opts){els.forEach(denahElDef);let faces=[];
    if(vd.y>pc.y)next.push({x:ix0,y:pc.y,w:ix1-ix0,h:vd.y-pc.y});
    if(vd.y+vd.h<pc.y+pc.h)next.push({x:ix0,y:vd.y+vd.h,w:ix1-ix0,h:pc.y+pc.h-vd.y-vd.h})});
    pieces=next});
-  pieces.forEach(pc=>{if(pc.w>0.01&&pc.h>0.01)faces.push(...tag(denahBoxFaces(pc.x+pc.w/2,pc.y+pc.h/2,pc.w/2,pc.h/2,0,z0,z1,fc,1),2.1))})}
+  pieces.forEach(pc=>{if(pc.w>0.01&&pc.h>0.01)faces.push(...tag(denahBoxFaces(pc.x+pc.w/2,pc.y+pc.h/2,pc.w/2,pc.h/2,0,z0,z1,fc,1),2.1))});
+  if(opts.mode=='mezz'&&mezzDepth>0.01&&mezzDepth<L-0.01){let ry=L-mezzDepth;
+   faces.push(...tag(denahBoxFaces(P/2,ry,P/2,0.035,0,z1+0.88,z1+0.95,[90,110,125],1),3));
+   faces.push(...tag(denahBoxFaces(P/2,ry,P/2,0.02,0,z1+0.08,z1+0.88,[140,200,235],0.28),3));
+   for(let x=0.25;x<P;x+=1)faces.push(...tag(denahBoxFaces(x,ry,0.035,0.035,0,z1,z1+0.95,[90,110,125],1),3))}}
  els.filter(e=>e.type=='stair'&&(e.floor||1)==1).forEach(st=>{ // tangga lurus naik ke lantai 2
   let steps=18,run=st.h/steps,rise=DENAH_FH/steps,sw=Math.min(st.w-0.5,1.1),sx=st.x+st.w/2;
   for(let i=0;i<steps;i++){let top=(i+1)*rise;
@@ -790,7 +832,7 @@ function denah3DFaces(els,P,L,opts){els.forEach(denahElDef);let faces=[];
  els.filter(e=>e.type=='furn').forEach(e=>faces.push(...denahFurnFaces(e)));
  faces.push(...denahRoofFaces(P,L,opts));
  return faces}
-function denahVolumes(els,P,L,opts){els.forEach(denahElDef);
+function denahVolumes(els,P,L,opts){els=denahVisibleEls(els,P,L,opts.mode);els.forEach(denahElDef);
  let v={wall:{},found:{len:0,vol:0,galian:0,urugan:0},column:{n:0,vol:0},door:0,window:0,opening:0,
   floorArea:P*L,floorVol:P*L*opts.floorT,roofArea:0,genteng:0,floors:1,stair:0,stairVol:0,furn:0};
  let assign=denahAssignOpenings(els),openByWall={};
@@ -808,10 +850,13 @@ function denahVolumes(els,P,L,opts){els.forEach(denahElDef);
   else if(el.type=='stair'&&(el.floor||1)==1){v.stair++;v.stairVol+=1.1*el.h*0.18}
   else if(el.type=='furn')v.furn++});
  v.found.urugan=Math.max(v.found.galian-v.found.vol,0);
- v.floors=els.reduce((a,e)=>Math.max(a,e.floor||1),1);
- if(v.floors>1){let voidArea=els.filter(e=>e.type=='stair'&&(e.floor||1)>1).reduce((a,e)=>a+e.w*e.h,0);
-  v.floorArea=P*L*v.floors-voidArea;
+ v.floors=opts.mode=='1'?1:opts.mode=='mezz'?'1+mezz':2;
+ if(opts.mode=='2'){let voidArea=els.filter(e=>e.type=='stair'&&(e.floor||1)>1).reduce((a,e)=>a+e.w*e.h,0);
+  v.floorArea=P*L*2-voidArea;
   v.floorVol=P*L*opts.floorT+(P*L-voidArea)*Math.max(opts.floorT,0.15)}
+ else if(opts.mode=='mezz'){let mezzArea=P*L*Math.min(Math.max(opts.mezzPct==null?50:opts.mezzPct,0),100)/100;
+  v.floorArea=P*L+mezzArea;
+  v.floorVol=P*L*opts.floorT+mezzArea*Math.max(opts.floorT,0.15)}
  if(opts.roofShow){let ov=opts.roofOv;
   if(opts.roofType=='datar')v.roofArea=(P+2*ov)*(L+2*ov);
   else{let a=Math.max(P,L),b=Math.min(P,L),slope=Math.hypot(b/2+ov,opts.roofH);
@@ -822,8 +867,9 @@ function denahVolumes(els,P,L,opts){els.forEach(denahElDef);
 function denahOpts(){const gv=(id,d)=>{let e=$(id),x=e?parseFloat(e.value):NaN;return isNaN(x)?d:x};
  const gc=(id,d)=>{let e=$(id);return e?e.checked:d};
  const gs=(id,d)=>{let e=$(id);return e?e.value:d};
- let wallH=denahEls.filter(e=>e.type=='wall').reduce((a,e)=>Math.max(a,(e.z||0)+(e.h||3)),0);
- return{roofShow:gc('denRoofShow',true),roofType:gs('denRoofType','pelana'),roofH:gv('denRoofH',1.5),
+ let mode=denahModeNow(),vis=denahVisibleEls(denahEls,n('gamP')||10,n('gamL')||8,mode);
+ let wallH=vis.filter(e=>e.type=='wall').reduce((a,e)=>Math.max(a,(e.z||0)+(e.h||3)),0);
+ return{mode,mezzPct:denahMezzPct(),roofShow:gc('denRoofShow',true),roofType:gs('denRoofType','pelana'),roofH:gv('denRoofH',1.5),
   roofOv:gv('denRoofOv',0.5),roofMat:gs('denRoofMat','genteng'),roofBase:wallH||3,
   floorT:gv('denFloorT',0.12),floorMat:gs('denFloorMat','keramik'),showFound:gc('denShowFound',true)}}
 function denahShowGroup(g){document.querySelectorAll('.denGroup').forEach(el=>el.classList.toggle('denShow',el.dataset.group==g))}
@@ -891,19 +937,20 @@ function denah3dRender(){let c=$('denah3d');if(!c)return;let v=denahView(),P=v.P
   x.fillStyle=`rgba(${r},${g2},${b2},${fc.alpha})`;x.fill();
   x.strokeStyle='rgba(23,33,43,0.10)';x.lineWidth=0.7;x.stroke()})}
 function denahWalkEyeZ(){let wk=denahCam.walk,z=(wk.floor-1)*DENAH_FH+1.6;
- if(wk.floor==1){let st=denahEls.find(e=>e.type=='stair'&&(e.floor||1)==1&&wk.x>=e.x&&wk.x<=e.x+e.w&&wk.y>=e.y&&wk.y<=e.y+e.h);
+ if(wk.floor==1&&denahModeNow()!='1'){let st=denahEls.find(e=>e.type=='stair'&&(e.floor||1)==1&&wk.x>=e.x&&wk.x<=e.x+e.w&&wk.y>=e.y&&wk.y<=e.y+e.h);
   if(st)z=1.6+Math.max(0,Math.min(1,(wk.y-st.y)/st.h))*DENAH_FH}
  return z}
 function denahWalkCollide(x,y,floor){let v=denahView();
  if(x<0.3||x>v.P-0.3||y<0.3||y>v.L-0.3)return true;
- let nearDoor=denahEls.some(e=>e.type=='door'&&(e.floor||1)==floor&&Math.hypot(x-e.x,y-e.y)<0.6);
- if(!nearDoor&&denahEls.some(e=>e.type=='wall'&&(e.floor||1)==floor&&denahSegDist({x,y},e)<0.27))return true;
- return denahEls.some(e=>{if(e.type!='furn'||(e.floor||1)!=floor)return false;
+ let vis=denahVisibleEls(denahEls,v.P,v.L);
+ let nearDoor=vis.some(e=>e.type=='door'&&(e.floor||1)==floor&&Math.hypot(x-e.x,y-e.y)<0.6);
+ if(!nearDoor&&vis.some(e=>e.type=='wall'&&(e.floor||1)==floor&&denahSegDist({x,y},e)<0.27))return true;
+ return vis.some(e=>{if(e.type!='furn'||(e.floor||1)!=floor)return false;
   let a=(e.ang||0)*Math.PI/180,dx=x-e.x,dy=y-e.y;
   let lx=dx*Math.cos(a)+dy*Math.sin(a),ly=-dx*Math.sin(a)+dy*Math.cos(a);
   return Math.abs(lx)<e.w/2+0.16&&Math.abs(ly)<e.d/2+0.16})}
 function denahWalkStatus(){let wk=denahCam.walk,el=$('denWalkStatus');
- if(el)el.textContent='🚶 Di dalam rumah — Lantai '+wk.floor+' · posisi '+dFmt(wk.x)+', '+dFmt(wk.y)+' m · seret untuk menoleh'}
+ if(el)el.textContent='🚶 Di dalam rumah — '+(wk.floor==1?'Lantai 1':denahModeNow()=='mezz'?'Mezzanine':'Lantai 2')+' · posisi '+dFmt(wk.x)+', '+dFmt(wk.y)+' m · seret untuk menoleh'}
 function denahWalkToggle(){let on=denahCam.mode!='walk';denahCam.mode=on?'walk':'orbit';denahCam.auto=false;
  let b=$('denWalkBtn');if(b)b.textContent=on?'🏠 Keluar mode jalan':'🚶 Jalan di dalam rumah';
  let ctl=$('denWalkCtl');if(ctl)ctl.classList.toggle('denShow',on);
@@ -911,7 +958,7 @@ function denahWalkToggle(){let on=denahCam.mode!='walk';denahCam.mode=on?'walk':
   denahMsg('Mode jalan aktif: seret layar 3D untuk menoleh, tombol panah untuk melangkah. Atap disembunyikan supaya interior terlihat.')}
  else denahMsg('Kembali ke tampilan 3D luar.');
  denah3dRender()}
-function denahWalkFloor(f){denahCam.walk.floor=f;denahSetFloor(f);denahWalkStatus();denah3dRender()}
+function denahWalkFloor(f){if(denahModeNow()=='1')f=1;denahCam.walk.floor=f;denahSetFloor(f);denahWalkStatus();denah3dRender()}
 function denahWalkStep(dir){if(denahCam.mode!='walk')return;let wk=denahCam.walk,step=0.45;
  let fx=Math.sin(wk.yaw),fy=Math.cos(wk.yaw),rx=-Math.cos(wk.yaw),ry=Math.sin(wk.yaw);
  let dx=0,dy=0;
@@ -919,9 +966,9 @@ function denahWalkStep(dir){if(denahCam.mode!='walk')return;let wk=denahCam.walk
  else if(dir=='kanan'){dx=rx*step;dy=ry*step}else{dx=-rx*step;dy=-ry*step}
  if(!denahWalkCollide(wk.x+dx,wk.y,wk.floor))wk.x+=dx;
  if(!denahWalkCollide(wk.x,wk.y+dy,wk.floor))wk.y+=dy;
- let st=denahEls.find(e=>e.type=='stair'&&(e.floor||1)==1);
+ let st=denahModeNow()=='1'?null:denahEls.find(e=>e.type=='stair'&&(e.floor||1)==1);
  if(wk.floor==1&&st&&wk.x>=st.x&&wk.x<=st.x+st.w&&wk.y>st.y+st.h*0.93){wk.floor=2;denahSetFloor(2);
-  denahMsg('Sampai di Lantai 2.')}
+  denahMsg(denahModeNow()=='mezz'?'Sampai di Mezzanine.':'Sampai di Lantai 2.')}
  denahWalkStatus();denah3dRender()}
 function denahWalkRender(x,W,H,P,L,opts){let wk=denahCam.walk;
  let grad=x.createLinearGradient(0,0,0,H);grad.addColorStop(0,'#cfe8f5');grad.addColorStop(1,'#e8f0e4');
@@ -957,7 +1004,7 @@ function denahWalkRender(x,W,H,P,L,opts){let wk=denahCam.walk;
   x.strokeStyle='rgba(23,33,43,0.08)';x.lineWidth=0.6;x.stroke()});
  x.fillStyle='rgba(11,61,92,0.85)';x.beginPath();x.arc(W/2,H/2,3,0,7);x.fill();
  x.font='700 13px system-ui,Arial';x.textAlign='left';
- let label='🚶 Lantai '+wk.floor+' — seret untuk menoleh';
+ let label='🚶 '+(wk.floor==1?'Lantai 1':denahModeNow()=='mezz'?'Mezzanine':'Lantai 2')+' — seret untuk menoleh';
  let tw=x.measureText(label).width+18;
  x.fillStyle='rgba(11,61,92,0.78)';x.fillRect(10,10,tw,28);
  x.fillStyle='#fff';x.fillText(label,19,29)}
@@ -1021,7 +1068,12 @@ function denahSelfTest(){let out=[];
   denahCam.mode='walk';denahCam.walk={x:1.4,y:0.75,floor:1,yaw:0,pitch:0};
   let y0=denahCam.walk.y;denahWalkStep('maju');out.push('jalanMaju:'+(denahCam.walk.y>y0));
   out.push('tabrakDinding:'+denahWalkCollide(0.1,4,1)+' bebas:'+!denahWalkCollide(2,2.6,1));
-  denahCam.mode='orbit';denahAfter('Uji selesai, contoh rumah 2 lantai + perabot dimuat.');
+  let baseOpts=Object.assign({},denahOpts(),{roofShow:false});
+  let maxZ=mode=>Math.max(...denah3DFaces(denahPreset(),10,8,Object.assign({},baseOpts,{mode,mezzPct:50})).flatMap(fc=>fc.pts.map(pt=>pt[2])));
+  out.push('sinkron1lt:maxZ'+maxZ('1').toFixed(2)+' luas'+denahVolumes(denahPreset(),10,8,Object.assign({},baseOpts,{mode:'1'})).floorArea);
+  out.push('sinkron2lt:maxZ'+maxZ('2').toFixed(2)+' luas'+Math.round(denahVolumes(denahPreset(),10,8,Object.assign({},baseOpts,{mode:'2'})).floorArea));
+  out.push('sinkronMezz:maxZ'+maxZ('mezz').toFixed(2)+' luas'+denahVolumes(denahPreset(),10,8,Object.assign({},baseOpts,{mode:'mezz',mezzPct:50})).floorArea);
+  denahCam.mode='orbit';denahSyncMode(false);denahAfter('Uji selesai, contoh denah dimuat sebagai '+denahModeLabel(denahModeNow())+'.');
  }catch(err){out.push('ERROR:'+err.message)}
  let d=document.createElement('div');d.id='ujiDenahHasil';d.textContent='UJI-DENAH '+out.join(' | ');
  document.body.appendChild(d);document.title='UJI-DENAH '+out.join(' | ');
