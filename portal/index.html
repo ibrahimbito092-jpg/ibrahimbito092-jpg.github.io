@@ -51,6 +51,24 @@ section#gambar{grid-column:1/-1}
 footer{padding:26px;text-align:center;color:#5b6b78;line-height:1.6}@media print{nav,button{display:none}body{background:#fff}section{box-shadow:none;break-inside:avoid}}
 </style></head><body>
 <header><h1>Portal Jago Tukang</h1><p>Urutannya sederhana: <b>1) gambar denah &amp; lihat 2D/3D</b>, <b>2) lihat estimasi gambaran RAB</b>, lalu <b>3) perhitungan kebutuhan material</b>, <b>4) struktur SNI</b>, dan <b>5) jadwal &amp; laporan proyek</b>. Semua 26 modul tetap ada.</p></header>
+<section id="mode-pemilik" style="max-width:960px;margin:16px auto;padding:20px;background:#fff;border:2px solid #f59e0b;border-radius:16px;font-family:system-ui">
+<h2 style="margin:0 0 8px">Mode Pemilik Rumah — Estimasi Cepat</h2>
+<p style="margin:0 0 14px;color:#444">Isi 3 hal saja. Hasilnya kisaran estimasi bangun, bukan RAB final.</p>
+<label>Luas bangunan (m²) <input id="mp-luas" type="number" value="90" min="20" style="padding:10px;width:110px"></label>
+<label style="margin-left:12px">Lantai <select id="mp-lantai" style="padding:10px"><option value="1">1 lantai</option><option value="2">2 lantai</option></select></label>
+<label style="margin-left:12px">Kota / kualitas <select id="mp-kota" style="padding:10px"><option value="3800000">Standar — mulai Rp3,8 jt/m²</option><option value="4500000">Menengah — Rp4,5 jt/m²</option><option value="5500000">Premium / 2 lantai — Rp5,5 jt/m²</option></select></label>
+<p id="mp-hasil" style="font-size:22px;font-weight:700;margin:16px 0"></p>
+<a id="mp-wa" href="#" target="_blank" rel="noopener" style="display:inline-block;background:#16a34a;color:#fff;padding:14px 22px;border-radius:12px;text-decoration:none;font-weight:700">Konsultasi Gratis via WhatsApp</a>
+<button id="mp-toggle" style="margin-left:12px;padding:14px 18px;border-radius:12px">Tampilkan 26 Modul Pro</button>
+</section>
+<script>
+(function(){var pro=document.querySelector('header').nextElementSibling;var wrap=document.createElement('div');wrap.id='modul-pro';var nodes=[];var n=document.getElementById('mode-pemilik').nextSibling;while(n){var nx=n.nextSibling;nodes.push(n);n=nx}nodes.forEach(function(x){wrap.appendChild(x)});document.body.appendChild(wrap);wrap.style.display='none';
+function fmt(v){return 'Rp'+Math.round(v).toLocaleString('id-ID')}
+function hitung(){var luas=+document.getElementById('mp-luas').value||0;var lantai=+document.getElementById('mp-lantai').value;var rate=+document.getElementById('mp-kota').value;if(lantai===2&&rate<5500000)rate=5500000;var total=luas*rate;document.getElementById('mp-hasil').textContent='Kisaran estimasi: '+fmt(total*0.9)+' – '+fmt(total*1.1);document.getElementById('mp-wa').href='https://wa.me/6281210347751?text='+encodeURIComponent('Halo, saya dari portal Jago Tukang. Luas '+luas+' m2, '+lantai+' lantai, kisaran estimasi '+fmt(total*0.9)+' - '+fmt(total*1.1)+'. Mau konsultasi gratis.')}
+['mp-luas','mp-lantai','mp-kota'].forEach(function(id){document.getElementById(id).addEventListener('input',hitung)});hitung();
+document.getElementById('mp-toggle').onclick=function(){var show=wrap.style.display==='none';wrap.style.display=show?'':'none';this.textContent=show?'Sembunyikan Modul Pro':'Tampilkan 26 Modul Pro'}})();
+</script>
+
 <nav class="grupNav" aria-label="Kelompok modul portal">
 <div class="grupNavBox"><h2>1. Denah &amp; Tampilan Rumah</h2><p>Mulai dari sini: pilih jenis rumah, gambar denah, isi perabot, lihat tampilan 2D dan 3D, atau jalan di dalam rumah.</p><div class="grupLinks"><a class="utama" href="#gambar">Denah 2D &amp; 3D + Perabot + Jalan di Dalam Rumah</a><a href="#rekomStruktur">Rekomendasi Elemen Rumah: Balok, Kolom, Ring, Praktis, Pondasi, Atap, Sanitasi</a></div></div>
 <div class="grupNavBox"><h2>2. Estimasi Biaya — Gambaran RAB</h2><p>Sesudah denah, lihat gambaran biayanya: estimasi cepat per m², rincian RAB/RAP, dan analisa harga satuan.</p><div class="grupLinks"><a class="utama" href="#estimasi">Estimasi Harga Rumah</a><a href="#rab">RAB &amp; RAP</a><a href="#ahsp">AHSP / Analisa Harga Satuan</a></div></div>
